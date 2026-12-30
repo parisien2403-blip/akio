@@ -2,7 +2,7 @@
 import * as T from 'three';
 import * as W from './world.js';
 import {MONU} from './monu.js';
-import{atelier}from'./ville.js';
+import{atelier}from'./ville.js';import{boutique}from'./etals.js';
 function stat(D){const b=Uint8Array.from(atob(D.data),c=>c.charCodeAt(0)).buffer,n=D.nv,P=new Int16Array(b,0,n*3);let o=n*6;if(n%2)o+=2;const N=new Int8Array(b,o,n*4);o+=n*4;const F=new Uint16Array(b,o,D.nf*3),p=new Float32Array(n*3),q=new Float32Array(n*3);for(let i=0;i<n;i++)for(let k=0;k<3;k++){p[i*3+k]=P[i*3+k]/8000;q[i*3+k]=N[i*4+k]/127}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(q,3));g.setIndex(new T.BufferAttribute(F,1));if(D.ao){const a=Uint8Array.from(atob(D.ao),c=>c.charCodeAt(0)),c=new Float32Array(n*3);for(let i=0;i<n;i++)c[i*3]=c[i*3+1]=c[i*3+2]=a[i]/230;g.setAttribute('color',new T.BufferAttribute(c,3))}return g}
 export const jizos=()=>[stat(MONU.jizo),stat(MONU.jizo1)];
 export function decor(G,house,lantern,put){
@@ -72,7 +72,7 @@ export function decor(G,house,lantern,put){
   {let n=0;for(let t=0;t<1500&&n<7;t++){const L=W.LANES[r()*W.LANES.length|0],[x,z]=L[1+(r()*(L.length-2)|0)],a=r()*6.283,X=x+Math.cos(a)*(2.7+r()),Z=z+Math.sin(a)*(2.7+r());if(near(X,Z,1.5)||lane(X,Z)<2.3||X>-52)continue;ombrelle(X,Z,n%3?'#c0342a':'#d98a3c');H.push([X,Z,1.7]);n++}}
   for(const L of W.LANES)for(let i=2;i<L.length-1;i+=1)for(const s of[1,-1]){const[x,z]=L[i],[a,b]=L[i+1],l=Math.hypot(a-x,b-z),nx=(b-z)/l*s,nz=-(a-x)/l*s,big=r()<.35,w=big?3.9+r()*1.1:2.7+r()*.9,d=big?2.7+r()*.5:2.1+r()*.5,o=d+3.1+r()*1.2,X=x+nx*o,Z=z+nz*o,R=Math.max(w,d)+1.5;if(near(X,Z,R)||lane(X,Z)<d+2.0||W.river(X,Z)<17||X>-49||Math.abs(Z-82)<4&&X>-56||W.slope(X,Z)>.32||Math.hypot(X+78,Z-73)>60)continue;add(X,Z,Math.atan2(-nx,-nz)+(r()-.5)*.16,w,d,2.3+r()*.4,(big?2.7:2.2)+r()*.5,r()<.62?'chaume':'tuile')}
   const ok=(x,z,R)=>!near(x,z,R)&&lane(x,z)>1.9&&W.river(x,z)>16;
-  let n=0;for(let t=0;t<900&&n<9;t++){const L=W.LANES[r()*W.LANES.length|0],i=1+(r()*(L.length-3)|0),[x,z]=L[i],[a,b]=L[i+1],l=Math.hypot(a-x,b-z),s=r()<.5?1:-1,nx=(b-z)/l*s,nz=-(a-x)/l*s,X=x+nx*3.0,Z=z+nz*3.0;if(!ok(X,Z,1.4)||X>-52)continue;stall(X,Z,Math.atan2(-nx,-nz),C(['#b8402f','#4f7f8f','#c9882f','#6f8a4a','#7b5a8a'][n%5]));H.push([X,Z,1.7]);n++}
+  let n=0;for(let t=0;t<4000&&n<8;t++){const L=W.LANES[t<1800?r()*3|0:r()*W.LANES.length|0],i=1+(r()*(L.length-3)|0),[x,z]=L[i],[a,b]=L[i+1],l=Math.hypot(a-x,b-z),s=r()<.5?1:-1,nx=(b-z)/l*s,nz=-(a-x)/l*s,X=x+nx*3.5,Z=z+nz*3.5;if(!ok(X,Z,2.3)||lane(X,Z)<2.9||X>-52)continue;{const K=['c_brochettes','c_vapeur','c_fruits','c_soupes','c_poissons','c_douceurs','c_riz','c_legumes'][n],ry=Math.atan2(-nx,-nz);for(const q of boutique(G,A,r,X,ground(X,Z),Z,ry,K))Bo.sp.push([q.x,q.y,q.z,q.yaw,q.m,1]);put(X,Z,2.4)}H.push([X,Z,2.6]);n++}
   n=0;for(let t=0;t<900&&n<26;t++){const L=W.LANES[r()*W.LANES.length|0],[x,z]=L[1+(r()*(L.length-2)|0)],a=r()*6.283,X=x+Math.cos(a)*(2.6+r()*2.5),Z=z+Math.sin(a)*(2.6+r()*2.5);if(!ok(X,Z,.7)||X>-51)continue;const k=n%4;if(k==0){barrel(at(X,Z,0),.9+.3*r());barrel(at(X+.62,Z+.2,0),.8)}else if(k==1)logs(at(X,Z,r()*3),3,.9);else if(k==2)basket(at(X,Z,0),1.1,['#d9702e','#8fae4a','#e2b64a'][n%3]);else lantern(X,Z,.95,r());H.push([X,Z,1.0]);put(X,Z,1);n++}
   n=0;for(let t=0;t<600&&n<2;t++){const a=r()*6.283,R=r()*26,X=-80+Math.cos(a)*R,Z=73+Math.sin(a)*R;if(!ok(X,Z,1.9)||lane(X,Z)>5)continue;well(X,Z);H.push([X,Z,2]);n++}
   // potagers, vergers, grands arbres, bêtes attachées
