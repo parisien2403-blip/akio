@@ -1,4 +1,4 @@
-# Akio
+# Akio, entre deux mondes
 
 Jeu d'aventure 3D dans la contrée asiatique imaginaire de Shenrai, au XVe siècle : Akio, enfant de deux sangs, traverse la forêt aux corbeaux pour retrouver sa sœur Lin.
 
