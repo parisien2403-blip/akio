@@ -73,7 +73,8 @@ export function buildHeights(){for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)H[j*(N+
 export function ground(x,z){let u=(x+SIZE/2)/step,v=(z+SIZE/2)/step;u=Math.min(N-1e-3,Math.max(0,u));v=Math.min(N-1e-3,Math.max(0,v));const i=u|0,j=v|0,a=u-i,b=v-j,k=j*(N+1)+i,A=H[k],B=H[k+1],C=H[k+N+1],D=H[k+N+2];return a+b<1?A+(B-A)*a+(C-A)*b:D+(C-D)*(1-a)+(B-D)*(1-b)}
 export const deckY=x=>{const t=(x-BRIDGE.x1)/(BRIDGE.x0-BRIDGE.x1);return t<0||t>1?-99:mix(DECK[1],DECK[0],t)+Math.sin(t*Math.PI)*2.35};
 export const DECK=[0,0];
-export function walkY(x,z){let g=ground(x,z);if(Math.abs(z-BRIDGE.z)<BRIDGE.w){const d=deckY(x);if(d>g-.6)g=Math.max(g,d)}if(x<-68&&x>-80&&z<-90&&z>-106){const d=ppY(x,z);if(d>g-.6)g=Math.max(g,d)}return g}
+export const SOL={y:null}; // sol imposé pendant la cinématique
+export function walkY(x,z){if(SOL.y!==null)return SOL.y;let g=ground(x,z);if(Math.abs(z-BRIDGE.z)<BRIDGE.w){const d=deckY(x);if(d>g-.6)g=Math.max(g,d)}if(x<-68&&x>-80&&z<-90&&z>-106){const d=ppY(x,z);if(d>g-.6)g=Math.max(g,d)}return g}
 export const ppY=(x,z)=>{const t=(x-PP.x0)/(PP.x1-PP.x0),c=PP.z-(t-.5)*1.5;return t<0||t>1||Math.abs(z-c)>PP.w?-99:mix(PP.y0,PP.y1,t)+Math.sin(t*Math.PI)*PP.h};
 export const slope=(x,z)=>{const e=.7;return Math.hypot(ground(x+e,z)-ground(x-e,z),ground(x,z+e)-ground(x,z-e))/(2*e)};
 // ---------- matériaux : Lambert + brume aérienne, vent, translucidité
