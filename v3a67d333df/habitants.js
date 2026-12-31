@@ -4,11 +4,12 @@ import * as W from './world.js';
 import{INK}from'./hero3d.js';
 import{SPECTRES}from'./spectres.js';
 const SPOTS=[],HAUTS=[],TOUR=[0,-900],GARE=[6,-900,0],TUNNEL=[0,-900,0];
-const {U,FU,V,C,ss,mix,Geo,M4,patch,TEX,box,cyl,VS,vF,lamps,rng}=W;
+const {U,FU,V,C,ss,mix,Geo,M4,patch,TEX,box,cyl,lamps,rng}=W;
 const TOON='{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r2=smoothstep(.12,.20,dot(reflectedLight.directDiffuse,vec3(.333))/ky);reflectedLight.directDiffuse=diffuseColor.rgb*uKeyC*mix(vec3(.30,.31,.35),vec3(.64,.62,.57),r2);reflectedLight.indirectDiffuse*=1.12*(1.+.8*uLi);}';
 const DIS=k=>`{float e_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(e_>${k})discard;}`;
 const an=a=>Math.atan2(Math.sin(a),Math.cos(a));
-export function makeHabitants(CT,me,solids){
+// V_ : le tracé suivi par la foule, sol : hauteur du pavé
+export function makeHabitants(CT,me,V_,sol,FX=[],FO=1){const VS=V_||W.VS,vF=sol||W.vF;
   const r=rng(303),N3=new T.Vector3();
   const arc=(()=>{const l=[0];for(let i=1;i<VS.length;i++)l.push(l[i-1]+Math.hypot(VS[i][0]-VS[i-1][0],VS[i][1]-VS[i-1][1]));return l})(),LG=arc[arc.length-1];
   const rue=(s,o)=>{s=Math.max(0,Math.min(LG-.01,s));let i=0;while(arc[i+1]<s)i++;const t=(s-arc[i])/(arc[i+1]-arc[i]),[a,b]=VS[i],[c,d]=VS[i+1],l=Math.hypot(c-a,d-b),dx=(c-a)/l,dz=(d-b)/l,x=mix(a,c,t)-dz*o,z=mix(b,d,t)+dx*o;return[x,vF(z)+.05,z,Math.atan2(dx,dz)]};
@@ -52,10 +53,11 @@ export function makeHabitants(CT,me,solids){
     out:'{vec3 Vv=normalize(vViewPosition);float r_=1.-abs(dot(normal,Vv)),b_=smoothstep(.42,.0,vP.y)*(1.-vS.w),m_=1.-vS.y;vec3 cy=vec3(.30,1.05,1.15);outgoingLight+=vColor.rgb*vE*(vS.w>.5?.55:1.5);outgoingLight=mix(outgoingLight,cy*(.35+.5*b_),clamp(b_*.62+m_*.42,0.,.80));outgoingLight+=cy*pow(r_,2.2)*(.34+.5*m_+.35*vS.w);}',tail:'gl_FragColor.rgb*=gA;gl_FragColor.a=1.-gA;'});
   {const o=sm.onBeforeCompile;sm.onBeforeCompile=s=>{o(s);s.uniforms.uT_=U.time}}
   const KD=['chat','cochon','cerf','lapin','hibou','renard','dame','vieux','ombre'],pp=[],add=(k,o)=>pp.push({k,s:.94+.14*r(),ph:r()*9,a:0,sp:0,tilt:0,...o});let ki=0;const nk=()=>KD[(ki++*4+(r()*2|0))%9];
+  for(const q of FX)add(nk(),{m:'fixe',x:q[0],y:q[1],z:q[2],yaw:q[3],haut:q[4]});
   for(const q of SPOTS){const e=new T.Euler().setFromRotationMatrix(q[4](0,0,0),'YXZ').y,v=q[3]=='v';add(nk(),{m:'fixe',x:q[0],y:q[1],z:q[2],yaw:v?e:e+3.14+(r()-.5)*.8,j:v?1:0})}
   HAUTS.forEach((q,i)=>{if(i%2==0||q[4])add(nk(),{m:'fixe',x:q[0],y:q[1],z:q[2],yaw:q[3],haut:1})});
-  for(let i=0;i<17;i++){const s=2+r()*(LG-4),o=(r()-.5)*4.6,d=r()<.5?1:-1,k=nk();add(k,{m:'rue',t:s,o,d,v:.45+.45*r()});if(i%6==2)add(k=='ombre'?'chat':k,{m:'rue',t:s+.1,o:o+.62,d,v:pp[pp.length-1].v,s:.58})}
-  for(let i=0;i<10;i++)add('esprit'+(i%2),{m:'vol',t:2+r()*(LG-4),o:-1.5+r()*4,h:1.9+r()*3.2,d:r()<.5?1:-1,v:.5+r()*.8,s:.8+.6*r(),e:1});
+  for(let i=0;i<17*FO;i++){const s=2+r()*(LG-4),o=(r()-.5)*4.6,d=r()<.5?1:-1,k=nk();add(k,{m:'rue',t:s,o,d,v:.45+.45*r()});if(i%6==2)add(k=='ombre'?'chat':k,{m:'rue',t:s+.1,o:o+.62,d,v:pp[pp.length-1].v,s:.58})}
+  for(let i=0;i<10*FO;i++)add('esprit'+(i%2),{m:'vol',t:2+r()*(LG-4),o:-1.5+r()*4,h:1.9+r()*3.2,d:r()<.5?1:-1,v:.5+r()*.8,s:.8+.6*r(),e:1});
   const MS={};for(const k of[...KD,'esprit0','esprit1']){const n=pp.filter(q=>q.k==k).length||1;MS[k]=[k,k+'_'].map((q,l)=>{const g=geoS(SPECTRES[q]),st=new T.InstancedBufferAttribute(new Float32Array(n*4),4);st.setUsage(T.DynamicDrawUsage);g.setAttribute('st',st);const m=new T.InstancedMesh(g,sm,n);m.instanceMatrix.setUsage(T.DynamicDrawUsage);m.frustumCulled=false;m.count=0;CT.add(m);return m})}
   // ---------- engrenages de la tour
   const gear=(R,n,w)=>{const s=new T.Shape(),h=.13*R;for(let i=0;i<n;i++){const a=i/n*6.2832,d=6.2832/n;for(const[t,q]of[[0,R],[.22,R],[.32,R+h],[.62,R+h],[.72,R]]){const x=Math.cos(a+d*t)*q,y=Math.sin(a+d*t)*q;i||t?s.lineTo(x,y):s.moveTo(x,y)}}for(let k=0;k<6;k++){const a0=k*1.047+.16,a1=(k+1)*1.047-.16,p=new T.Path();p.absarc(0,0,R*.78,a0,a1,false);p.absarc(0,0,R*.30,a1-.1,a0+.1,true);s.holes.push(p)}return new T.ExtrudeGeometry(s,{depth:w,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:1,curveSegments:10})};
