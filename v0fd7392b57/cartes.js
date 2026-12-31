@@ -55,6 +55,11 @@ export const LIEUX={
   portes:[G_(-11,'bois1',[10.9,-4.2],[9.8,-4.1]),D_(11,'chemin',[-11,-4.75],[-9.9,-4.55])],
   gens:[{k:'aieule',x:6.2,y:-2.4,a:-.5},{k:'gamin',m:'va',v:2.1,l:[[9.4,-4.2],[7.0,-3.7],[5.2,-4.6],[8.0,-5.2]]}],
   gardiens:[['bleu',-7.6,-1.8,1.0,1.0],['vert',-5.2,-5.6,.75,.9]]},
+ // derrière la maison d'Akio : la rivière et l'arbre couché d'où l'on pêche
+ peche:{...BOIS,brume:[.36,.42,.40,24,26,.86],lampes:[[-5.2,-3.1,1.72,1.4]],
+  portes:[{r:[-30,30,-30,-6.5],d:[0,-1],vers:'maison_ext',p:[6.2,3.7],a:[6.1,2.5],yaw:0}],
+  gens:[{k:'loutre',x:4.9,y:-2.5,a:-.7},{k:'grenouille',x:-7.6,y:-2.1,a:.6,s:.9}],
+  gardiens:[['rose',7.6,-4.6,.85,.9]]},
  riviere:{...BOIS,brume:[.36,.42,.40,24,26,.86],
   portes:[G_(-11,'foret',[10.8,-3.9],[9.7,-3.9]),D_(11,'cascade',[-10.9,-4.2],[-9.8,-4.2])],
   gens:[{k:'ancien',x:-7.6,y:-1.9,a:.5},{k:'fermiere',x:8.6,y:-2.4,a:-.6}],
@@ -73,7 +78,7 @@ export const LIEUX={
   gardiens:[['violet',-5.0,-4.0,1.05,1.1],['corail',4.8,-3.8,.9,1.0]]},
  maison_ext:{soleil:[-.62,-.50,.42],coul:'#ffca92',i:3.7,ciel:'#a9bbd4',sol:'#6c6442',hi:1.05,li:0,ex:.95,ombre:1,vent:1,marche:1.7,course:4.6,zoom:1.2,om:9,brume:[.40,.37,.32,21,30,.75],
   petales:[-4,9,-8,3,0,5],feuilles:1,vapeurs:[[.95,.25,6.05,1]],
-  portes:[{r:[-.38,.78,-1.82,9],d:[0,1],vers:'maison_int',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0},{r:[6.75,30,-8,-2],d:[1,0],vers:'bois1',p:[-10.9,-4.4],a:[-9.8,-4.6],yaw:PI/2}]},
+  portes:[{r:[-.38,.78,-1.82,9],d:[0,1],vers:'maison_int',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0},{r:[4.4,12,3.45,9],d:[0,1],vers:'peche',p:[-1.0,-6.6],a:[-1.0,-5.6],yaw:PI},{r:[-6.2,-4,3.45,9],d:[0,1],vers:'peche',p:[-1.0,-6.6],a:[-1.0,-5.6],yaw:PI},{r:[6.75,30,-8,-2],d:[1,0],vers:'bois1',p:[-10.9,-4.4],a:[-9.8,-4.6],yaw:PI/2}]},
  maison_int:{...IN,lampes:[[-1.35,-.55,.35,1.7]],feu:[-1.35,-.55,.2,.10],vapeurs:[[-1.35,-.55,.66,.22]],niveaux:mezz,echelles:[{...echMezz,de:0,a:1}],portes:[porteInt('maison_ext',[.2,-1.9],[.2,-2.15])]},
  chemin:{soleil:[-.62,-.38,.40],coul:'#ffca92',i:3.7,ciel:'#a9bbd4',sol:'#6c6442',hi:1.05,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:4.8,zoom:1.25,om:13,brume:[.46,.42,.36,27,95,.80],feuilles:1,petales:[-12,12,-8,2,0,5],vapeurs:[],
   portes:[G_(-11.15,'bois2',[10.9,-4.35],[9.8,-4.2]),D_(11.15,'b_canal',[-12.4,-4.4],[-11.3,-4.3])],
@@ -112,6 +117,18 @@ export const LIEUX={
   portes:[G_(-9.9,'fantomes',[-1,-3.0],[-1,-1.9]),],
   spectres:{l:[[-14,-3.6],[-7,-4.2],[0,-3.0],[7,-4.0],[14,-3.4]],fixes:[[-11.6,.5,,0],[-10.7,.5,,0],[9.2,.45,,0],[12.9,.5,,0],[8.8,-1.9,,PI],[10.1,-1.9,,PI-.2],[12.4,-1.8,,PI+.2],[-11.9,-1.8,,PI],[-5.6,7.6,,PI],[-5.1,4.2,,.3],[-1.4,.6,,PI],[-.7,.65,,PI-.2],[-2.6,5.6,-.68,0],[4.0,4.15,-.68,.4],[11.4,6.4,-.68,-.3]]}},
  // la gare perchée, le train de nuit à quai
+ // le train des âmes et, au bout, la vallée de l'arbre géant
+ f_train:{...IN,train:1,soleil:[-.30,-.72,.62],coul:'#ffd0a0',i:1.7,ciel:'#8f96b8',sol:'#4a2c24',hi:1.05,li:.6,ex:1,om:7,zoom:1.12,marche:1.5,course:3.2,lampes:[[-3.63,-.62,2.3,2.0],[-1.21,-.62,2.3,2.0],[1.21,-.62,2.3,2.0],[3.63,-.62,2.3,2.0]],vapeurs:[],poussiere:[-6,6,-1.6,1.6,.3,2.4],
+  portes:[{r:[5.65,30,-3,3],d:[1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0},{r:[-30,-5.65,-3,3],d:[-1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0}],
+  spectres:{foule:0,l:[[-6,-.9],[0,-.9],[6,-.9]],fixes:[[-5.6,.9,-.42,PI/2],[-4.05,.8,-.42,-PI/2],[-3.2,1.05,-.42,PI/2],[-.8,.9,-.42,PI/2],[.8,.8,-.42,-PI/2],[3.25,1.0,-.42,-PI/2],[4.05,.75,-.42,PI/2],[-3.4,-.30,,.3],[2.6,-.35,,-.2]]}},
+ arbre:{soleil:[-.62,-.46,.62],coul:'#fff0d0',i:3.7,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:5.0,zoom:1.0,om:14,brume:[.46,.68,.92,45,200,.6],feuilles:.3,petales:[-12,12,-8,2,0,5],poussiere:[-11,11,-8,3,.2,4],vapeurs:[],lampes:[],
+  ames:[{p:[7.5,74,5],R:4.6,H:24,n:90}],
+  portes:[{r:[6,14,3.3,30],d:[0,1],vers:'arbre2',p:[.2,-8.2],a:[.2,-7.0],yaw:PI}],
+  spectres:{foule:1.1,l:[[9.6,3.4],[8.4,1.6],[6.0,-.4],[2.6,-2.0],[-1.5,-3.2],[-5.5,-3.6],[-9.0,-3.0]],fixes:[[-13.6,-.7,,PI],[-10.4,-.8,,PI],[-7.4,-2.6,,PI/2]]}},
+ arbre2:{soleil:[-.55,-.60,.60],coul:'#fff0d0',i:3.5,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:4.8,zoom:1.08,om:13,brume:[.46,.68,.92,40,180,.55],feuilles:.5,petales:[-11,11,-7,5,0,8],poussiere:[-10,10,-7,4,.2,6],vapeurs:[],lampes:[],
+  ames:[{p:[0,12.6,0],R:5.4,H:17,n:80}],
+  portes:[{r:[-30,30,-30,-8.35],d:[0,-1],vers:'arbre',p:[9.4,2.9],a:[8.6,1.7],yaw:0}],
+  spectres:{foule:1.1,l:[[0,5.0],[0,2.4],[.2,-1.5],[-.2,-5.0],[.3,-8.8]],fixes:[[-5.2,-2.6,,PI/2-.4],[5.4,-2.9,,-PI/2+.4],[-3.4,2.6,,.5],[3.5,2.3,,-.5]]}},
  // ---------- le palais des corbeaux
  k_porte:{...CORB,flammesol:1,
   portes:[G_(-11,'f_gare',[9.6,-3.0],[8.6,-3.2]),{r:[-2.2,2.2,8.0,30],d:[0,1],vers:'k_statues',p:[0,-5.7],a:[0,-4.6],yaw:PI}],
@@ -155,5 +172,8 @@ for(const n in LIEUX)if(/^k_/.test(n))for(const g of LIEUX[n].gens||[])if(!/serv
 // chez l'empereur, les gardes sont des hommes le jour ; la nuit, ils se changent en corbeaux. Moren et les prisonniers ne changent pas.
 {const HO={corbeau_hache:['lancier','cornu','rempart','lancier'],corbeau_lame:['ecarlate','archer','ombre'],corbeau_chef:['ferme','generale']},CO={cornu:'hache',lancier:'hache',rempart:'hache',banniere:'hache',ferme:'hache',ecarlate:'lame',archer:'lame',ombre:'lame',generale:'chef'};
 for(const n in LIEUX)if(/^k_/.test(n)){let i=0;for(const g of LIEUX[n].gens||[]){const c=HO[g.k];if(c){g.kn=g.k;g.k=c[i++%c.length]}else if(CO[g.k])g.kn='corbeau_'+CO[g.k]}}}
+// l'eau de chaque lieu : f sens du courant (x, y), v vitesse, e écume, z niveau d'un étang sans repère, chutes [x, demi-largeur, y, épaisseur, bas, haut]
+for(const[n,e]of Object.entries({riviere:{v:.62,e:.75},peche:{f:[1,-.04],v:.58,e:.75},cascade:{v:.70,e:.6,chutes:[[-.4,1.25,4.85,.75,-.36,7.10]]},foret:{v:.65,e:.8,chutes:[[-8.74,.75,-.50,.45,-.5,-.33],[-8.95,.75,3.45,.45,-.35,.20],[-10.25,.75,8.85,.45,.24,1.02]]},
+ bois2:{v:.70,e:.8,chutes:[[.91,1.5,.25,.55,-3.0,-2.70],[1.39,1.5,4.25,.55,-2.75,-2.30],[.86,1.5,8.75,.55,-2.32,-1.85]]},b_canal:{v:.24,e:.18},maison_ext:{v:.34,e:.3},chemin:{v:.04},sanctuaire:{v:.05},a_etang:{v:.07,z:-.34},f_quais:{f:[1,0],v:.26,e:.15,z:-1.0},k_jardin:{v:.04,z:-.22}}))if(LIEUX[n]){LIEUX[n].eau=e;if(LIEUX[n+'_j'])LIEUX[n+'_j'].eau=e}
 
-{const M=new Set(["k_caserne"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["f_train", "arbre", "arbre2"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
