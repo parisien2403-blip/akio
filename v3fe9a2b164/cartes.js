@@ -12,7 +12,7 @@ const NUIT={soleil:[.46,-.44,.72],coul:'#a9c0ff',i:1.55,ciel:'#6f86c4',sol:'#3a3
 const JOUR={soleil:[-.52,-.50,.62],coul:'#fff0cc',i:3.4,ciel:'#b8d2e0',sol:'#6c6650',hi:1.10,li:0,ex:.96,ombre:1,brume:[.50,.60,.62,26,48,.80],nuit:0,lampes:[],vapeurs:[],feuilles:.8,petales:[-12,12,-8,7,0,6],poussiere:[-11,11,-7,5,.3,5]};
 // porte d'une maison : on entre dans un intérieur commun, on ressort devant la même porte
 const M_=(x,y,vers='foyer',w=.8,i)=>({r:[x-w,x+w,y,30],d:[0,1],vers,...(i||{p:[-1.07,2.45],a:[-1.07,1.35],yaw:0}),ret:{p:[x,y-.15],a:[x,y-1.1]}});
-const SORTIE={r:[-1.75,-.4,2.50,9],d:[0,1],vers:'<'},BAS={p:[0,-4.1],a:[0,-3.0],yaw:PI};
+const SORTIE={r:[-1.75,-.4,2.36,9],d:[0,1],vers:'<'},BAS={p:[0,-4.1],a:[0,-3.0],yaw:PI};
 const VILLE={soleil:[-.55,-.52,.44],coul:'#ffca92',i:3.6,ciel:'#a9bbd4',sol:'#6a5c48',hi:1.05,li:0,ex:.98,ombre:1,vent:.6,marche:1.7,course:4.8,zoom:1.25,om:13,brume:[.38,.36,.35,32,58,.78],feuilles:1,petales:[-12,12,-8,7,0,6],vapeurs:[]};
 export const LIEUX={
  b_canal:{...VILLE,
@@ -25,8 +25,15 @@ export const LIEUX={
   portes:[G_(-11.2,'animaux',[11,-3.6],[9.9,-3.4]),D_(11.2,'a_marche',[-11.1,-4.2],[-10,-4.0]),M_(-4.6,3.95,'terrier',.5),M_(4.9,4.65,'terrier',.5),M_(.3,6.95,'terrier',.45)],
   gens:[{k:'grenouille',x:-3.2,y:-.6,a:-PI/2},{k:'chat',x:3.6,y:.4,a:PI/2,s:.95},{k:'koala',x:-9.4,y:-2.4,a:.3,s:.95},{k:'panda',x:9.4,y:-2.2,a:-.3,s:1.05},{k:'moineau',x:-1.4,y:2.2,a:0,s:.9},{k:'brebis',x:6.4,y:4.4,a:.2},{k:'coq',x:-6.2,y:3.7,a:-.1},{k:'renard',m:'va',v:1.0,l:[[-10.4,-4.8],[-5,-5.0],[0,-4.7],[5,-4.8],[10.2,-4.5]]},{k:'grenouille',m:'va',v:.9,s:.85,l:[[8.8,-5.6],[4,-5.6],[-1,-5.5],[-6,-5.8]]}],
   gardiens:[['vert',-7.0,-6.4,.9,1.0],['bleu',7.6,-6.4,1.0,1.0]]},
+ // la forêt morte, puis le cimetière des lanternes : plus personne ne vient jusque-là
+ mort1:{...BOIS,coul:'#d8dce0',i:1.9,ciel:'#9aa6ac',sol:'#3a3a36',hi:1.0,brume:[.27,.30,.32,18,17,.94],feuilles:.15,
+  portes:[G_(-11,'a_marche',[11.1,-4.1],[10,-3.9]),D_(11,'mort2',[-10.9,-4.2],[-9.8,-4.0])],
+  gens:[{k:'faucon',x:-7.4,y:-2.4,a:.5},{k:'moineau',x:-6.6,y:-2.1,a:-.5,s:.9}],gardiens:[['violet',7.6,-5.6,.85,.9]]},
+ mort2:{...BOIS,coul:'#b8c6e6',i:1.5,ciel:'#7f90bc',sol:'#34333c',hi:.9,li:.55,brume:[.12,.16,.25,19,20,.92],feuilles:.1,petales:null,
+  portes:[G_(-11,'mort1',[10.9,-4.2],[9.8,-4.1]),D_(11,'fantomes',[-13.0,-1.4],[-11.8,-1.4])],
+  gens:[],gardiens:[['bleu',-6.8,-5.8,.9,.9]],flammes:[[-9.6,-4.2],[-5,-4.0],[0,-3.4],[4.6,-3.9],[9.8,-4.2]]},
  a_marche:{...BOIS,coul:'#ffd2a0',brume:[.36,.36,.29,23,22,.88],
-  portes:[G_(-11.2,'a_etang',[11.1,-4.3],[10,-4.4]),D_(11.2,'fantomes',[-13.0,-1.4],[-11.8,-1.4])],
+  portes:[G_(-11.2,'a_etang',[11.1,-4.3],[10,-4.4]),D_(11.2,'mort1',[-10.9,-4.2],[-9.8,-4.1])],
   gens:[{k:'grenouille',x:-9.3,y:1.05,z:.12,a:.15,s:1.1},{k:'chat',x:-5.45,y:1.75,z:.1,a:.1},{k:'panda',x:-1.9,y:2.6,z:.0,a:.05,s:1.05},{k:'shiba',x:2.0,y:2.6,z:.04,a:-.05},{k:'brebis',x:5.6,y:1.75,z:.0,a:-.1},{k:'renard',x:9.5,y:1.05,z:.05,a:-.15},{k:'koala',x:-9.0,y:-1.0,a:PI,s:.95},{k:'coq',x:-5.2,y:-.4,a:PI+.2},{k:'moineau',x:1.8,y:.4,a:PI,s:.9},{k:'faucon',x:6.0,y:-.4,a:PI-.2},{k:'shiba',x:-3.4,y:-2.15,z:.12,a:PI,as:.14},{k:'renard',m:'va',v:1.0,l:[[-10.4,-4.2],[-5,-3.6],[0,-3.2],[5,-3.6],[10.4,-4.0]]},{k:'grenouille',m:'va',v:.9,s:.9,l:[[9.6,-3.4],[4,-3.0],[-1,-2.8],[-6,-3.0]]}],
   gardiens:[['or',7.4,-6.0,.9,1.0],['violet',-7.6,-6.0,.85,.9]]},
  foyer:{...IN,lampes:[[-1.35,-.55,.35,1.7]],feu:[-1.35,-.55,.2,.10],vapeurs:[[-1.35,-.55,.8,.22]],portes:[SORTIE],gens:[{k:'aieule',x:-1.35,y:-1.55,a:PI,as:.42},{k:'fermiere',x:-2.35,y:-.55,a:PI/2,as:.42},{k:'ancien',x:2.0,y:2.05,a:.2,as:.14},{k:'fillette',x:.75,y:-2.2,a:-.6}]},
@@ -79,12 +86,14 @@ export const LIEUX={
  sanctuaire:{soleil:[-.26,-.42,.78],coul:'#ffe0b4',i:2.4,ciel:'#b4c8c0',sol:'#4a4a36',hi:1.10,li:0,ex:.92,ombre:.75,vent:.6,marche:1.7,course:4.6,zoom:1.15,om:10,brume:[.32,.38,.32,26,17,.92],feuilles:.5,petales:[-9,9,-8,5,0,6],poussiere:[-9,9,-7,4,.3,5],feu:[-5.6,-2.6,.2,.12],vapeurs:[[-5.6,-2.6,.55,.6]],
   portes:[{r:[-30,30,-30,-6.15],d:[0,-1],vers:'magie2',p:[.1,4.2],a:[.1,3.1],yaw:0}],ermite:{x:-3.0,y:-2.3,a:.55}},
  animaux:{soleil:[-.40,-.40,.66],coul:'#ffd2a0',i:2.6,ciel:'#aebccb',sol:'#54493a',hi:1.05,li:0,ex:.95,ombre:.8,vent:.6,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.36,.36,.29,23,19,.90],feuilles:.6,petales:[-12,12,-8,5,0,6],poussiere:[-11,11,-7,4,.3,5],feu:[2.9,-1.4,.3,.14],vapeurs:[[2.9,-1.4,.5,.9],[8.92,1.6,3.2,.8]],
-  portes:[G_(-11.2,'cascade',[10.9,-4.1],[9.8,-4.2]),D_(11.2,'a_etang',[-11.1,-4.6],[-10,-4.7]),M_(-10.85,.15,'terrier',.7),M_(7.8,-.1,'terrier',.7),M_(13.5,-.05,'terrier',.7),{...M_(-3.22,1.45,'terrier',.5),n:1,ret:{p:[-3.22,1.2],a:null,et:1}},{...M_(.77,2.68,'terrier',.5),n:2,ret:{p:[.77,2.45],a:null,et:2}}],
+  portes:[G_(-11.2,'cascade',[10.9,-4.1],[9.8,-4.2]),D_(11.2,'a_etang',[-11.1,-4.6],[-10,-4.7]),M_(-10.85,.15,'terrier',.7),M_(7.8,-.55,'terrier',.7),{...M_(-3.22,1.45,'terrier',.5),n:1,ret:{p:[-3.22,1.2],a:null,et:1}},{...M_(.77,2.68,'terrier',.5),n:2,ret:{p:[.77,2.45],a:null,et:2}}],
   niveaux:[{z:2.831,sol:[[-4.42,1.10,.80,1.74],[-.25,1.10,.80,2.10],[3.32,5.95,1.97,2.98]],pont:[[.62,1.72,3.75,2.72,.40,.10,.26]]},{z:5.581,sol:[[-.78,2.28,2.16,2.98]]}],
   echelles:[{bas:[-.55,-.22],haut:[-.55,1.18],pied:[-.55,-.06,.03],tete:[-.55,.50,2.75],dir:[0,1],n:[1,0],de:0,a:1},{bas:[.62,1.28],haut:[.62,2.55],pied:[.62,1.38,2.831],tete:[.62,1.93,5.5],dir:[0,1],n:[1,0],de:1,a:2}],
   gens:[{k:'panda',x:1.45,y:-.75,a:1.4,s:1.05},{k:'shiba',x:4.35,y:-.7,a:-1.3},{k:'koala',x:3.2,y:-.35,a:.05,s:.95},{k:'chat',x:-3.7,y:1.30,n:1,a:.2},{k:'faucon',x:4.9,y:2.45,n:1,a:-.2},{k:'coq',x:-9.4,y:-1.0,a:.4},{k:'grenouille',x:8.2,y:-.75,a:-.2},{k:'brebis',x:-6.0,y:-1.5,a:.1},{k:'renard',m:'va',v:1.0,l:[[-9.8,-3.8],[-5,-3.8],[-1,-3.4],[4,-3.6],[8.4,-3.4]]},{k:'moineau',m:'va',v:1.1,s:.92,l:[[9.6,-3.7],[6.8,-2.2],[4.6,-3.2],[.6,-3.0]]},{k:'grenouille',m:'va',v:.9,s:.9,l:[[11,-3.4],[12.4,-2.6],[10.2,-3.8]]}]},
  fantomes:{soleil:[.46,-.44,.72],coul:'#a9c0ff',i:1.55,ciel:'#6f86c4',sol:'#3a3442',hi:.85,li:.75,ex:1.0,ombre:.7,vent:.5,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.040,.062,.125,24,40,.85],nuit:1,vapeurs:[[-6.8,5.7,1.35,.35]],lampes:[[-13,5,2.0,1.4],[-7.2,5.4,2.0,1.6],[7.2,5.4,2.0,1.6],[13.4,5,2.0,1.4],[0,8.5,2.8,1.4]],
-  portes:[{r:[-30,-13.15,-9,4],d:[-1,0],vers:'a_marche',p:[11.1,-4.1],a:[10,-3.9],yaw:-PI/2},{r:[13.15,30,-9,4],d:[1,0],vers:'f_rue',p:[0,-5.7],a:[0,-4.6],yaw:PI},{r:[-6,6,-30,-2.95],d:[0,-1],vers:'f_quais',p:[-13.3,-4.2],a:[-12.1,-4.2],yaw:PI/2}],spectres:{maitre:1}},
+  portes:[{r:[-30,-13.15,-9,4],d:[-1,0],vers:'mort2',p:[10.9,-4.2],a:[9.8,-4.1],yaw:-PI/2},{r:[13.15,30,-9,4],d:[1,0],vers:'f_rue',p:[0,-5.7],a:[0,-4.6],yaw:PI},{r:[-6,6,-30,-2.95],d:[0,-1],vers:'f_quais',p:[-13.3,-4.2],a:[-12.1,-4.2],yaw:PI/2},M_(0,15.6,'palais',2.4,BAS)],spectres:{maitre:1}},
+ palais:{...IN,soleil:[-.40,-.66,.62],coul:'#a9c0ff',i:1.6,ciel:'#7f8fc8',sol:'#3a3442',hi:.9,li:.7,ex:1.0,om:8,zoom:1.15,marche:1.6,course:3.6,nuit:1,lampes:[[0,1.0,1.6,2.2],[-2.75,.9,1.6,2.2],[2.75,.9,1.6,2.2]],vapeurs:[[0,1.2,1.4,.18]],poussiere:[-5,5,-4,4,.3,5],
+  portes:[{r:[-30,30,-30,-4.0],d:[0,-1],vers:'<'}],spectres:{foule:0,l:[[0,-3],[0,0],[0,1]],fixes:[[0,3.55,1.15,0],[-1.5,-.45,,PI],[1.5,-.45,,PI],[-2.5,-1.75,,PI],[2.5,-1.75,,PI],[-3.6,1.0,,PI/2],[3.6,1.0,,-PI/2],[-3.9,2.9,.5,.4],[3.9,2.9,.5,-.4]]}},
  abandon:{...IN,soleil:[.34,-.66,.66],coul:'#a9c0ff',i:1.5,ciel:'#7f95cc',sol:'#3a3442',hi:.95,li:.6,ex:1.0,nuit:1,lampes:[[-1.35,-.55,.45,1.8]],poussiere:[-3.8,3.6,-2,2.9,.3,2.6],portes:[SORTIE],spectres:{foule:0,l:[[-1,1.5],[0,0],[0,-2]],fixes:[[1.45,-.55,,0],[2.6,-1.75,-.25,-PI/2],[-2.7,-1.6,,PI/2+.4]]}},
  // la grande rue sous les ponts
  f_rue:{...NUIT,om:12,zoom:1.15,lampes:[[-4.6,-3,2.3,2.4],[4.6,-3,2.3,2.4],[-3.5,5.3,2.3,2.2],[3.5,5.3,2.3,2.2],[0,12.4,2.6,2.2]],
@@ -103,4 +112,4 @@ export const LIEUX={
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
 
-{const M=new Set(["b_temple", "a_etang", "foyer", "terrier", "temple", "abandon", "f_quais", "f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["b_temple", "a_etang", "mort1", "mort2", "temple", "palais", "abandon", "f_quais", "f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
