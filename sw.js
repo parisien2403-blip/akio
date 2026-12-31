@@ -1,5 +1,5 @@
 // Akio : une version = un cache. Le jeu reste jouable sans réseau une fois chargé.
-const C='akio-3fe9a2b164';
+const C='akio-b904115dcc';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('akio-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url),ici=u.origin===location.origin;if(!ici&&!/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))return;
