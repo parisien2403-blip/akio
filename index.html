@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"><head><base href="./v9603c51b79/"><meta charset="utf-8"><title>Akio, entre deux mondes</title>
+<html lang="fr"><head><base href="./v4d222c900d/"><meta charset="utf-8"><title>Akio, entre deux mondes</title>
 <meta name="claude:search" content="Jeu d’aventure : Akio et sa petite sœur Lin, enfants mi-loups, traversent rizières, village des hommes, forêt, village des animaux et village des fantômes dans une Asie imaginaire du XVe siècle.">
 <link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icones/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../icones/192.png"><link rel="apple-touch-icon" href="../icones/apple-180.png"><meta name="theme-color" content="#16281f"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Vollkorn:wght@600;700&display=swap">
@@ -93,7 +93,7 @@ D.addEventListener('visibilitychange',()=>{const c=D.querySelector('#cv.on:not(.
 window.MUSV=(x,ms)=>{V=x;monte(a,x,ms)};
 // une musique par contrée : fondu enchaîné, chacune reprend là où elle s'était arrêtée
 const MU={accueil:a};let mz='accueil';
-window.MUSC=n=>{if(n==mz)return;mz=n;const o=a,b=MU[n]||=Object.assign(new Audio('m_'+n+'.mp3'),{loop:true,preload:'auto'});a=window.MUS=b;b.volume=0;b.play().then(()=>{if(a!==b)return b.pause();monte(b,.42,2600)},()=>{});monte(o,0,1800,()=>{if(a!==o)o.pause()})};
-new MutationObserver((_,o)=>{if(!go())return;o.disconnect();fini=1;E.forEach(e=>removeEventListener(e,touche,true));fini=1;if(a.paused){a.volume=0;a.play().catch(()=>{})}monte(a,.42,2600)}).observe(B,{attributes:true,attributeFilter:['class']})}</script>
+window.MUSC=n=>{if(n==mz)return;mz=n;const o=a,b=MU[n]||=Object.assign(new Audio('m_'+n+'.mp3'),{loop:true,preload:'auto'});a=window.MUS=b;b.volume=0;b.play().then(()=>{if(a!==b)return b.pause();monte(b,.30,2600)},()=>{});monte(o,0,1800,()=>{if(a!==o)o.pause()})};
+new MutationObserver((_,o)=>{if(!go())return;o.disconnect();fini=1;E.forEach(e=>removeEventListener(e,touche,true));fini=1;if(a.paused){a.volume=0;a.play().catch(()=>{})}monte(a,.30,2600)}).observe(B,{attributes:true,attributeFilter:['class']})}</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script type="module" src="./app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register(new URL("../sw.js",document.baseURI)))</script></body></html>
