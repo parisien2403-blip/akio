@@ -11,7 +11,7 @@ const MAGIE={...BOIS,coul:'#cfe4f0',i:1.7,ciel:'#7fa6b4',sol:'#2c3c3a',hi:1.0,li
 const NUIT={soleil:[.46,-.44,.72],coul:'#a9c0ff',i:1.55,ciel:'#6f86c4',sol:'#3a3442',hi:.85,li:.75,ex:1.0,ombre:.7,vent:.5,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.040,.062,.125,24,40,.85],nuit:1,vapeurs:[]};
 const JOUR={soleil:[-.52,-.50,.62],coul:'#fff0cc',i:3.4,ciel:'#b8d2e0',sol:'#6c6650',hi:1.10,li:0,ex:.96,ombre:1,brume:[.50,.60,.62,26,48,.80],nuit:0,lampes:[],vapeurs:[],feuilles:.8,petales:[-12,12,-8,7,0,6],poussiere:[-11,11,-7,5,.3,5]};
 // porte d'une maison : on entre dans un intérieur commun, on ressort devant la même porte
-const M_=(x,y,vers='foyer',w=.8,i)=>({r:[x-w,x+w,y,30],d:[0,1],vers,...(i||{p:[-1.07,2.45],a:[-1.07,1.35],yaw:0}),ret:{p:[x,y-.15],a:[x,y-1.1]}});
+const M_=(x,y,vers='foyer',w=.8,i,e=1.1)=>({r:[x-w,x+w,y,30],d:[0,1],vers,...(i||{p:[-1.07,2.45],a:[-1.07,1.35],yaw:0}),ret:{p:[x,y-.15],a:[x,y-e]}});
 const SORTIE={r:[-1.75,-.4,2.36,9],d:[0,1],vers:'<'},BAS={p:[0,-3.65],a:[0,-2.6],yaw:PI};
 const VILLE={soleil:[-.55,-.52,.44],coul:'#ffca92',i:3.6,ciel:'#a9bbd4',sol:'#6a5c48',hi:1.05,li:0,ex:.98,ombre:1,vent:.6,marche:1.7,course:4.8,zoom:1.25,om:13,brume:[.38,.36,.35,32,58,.78],feuilles:1,petales:[-12,12,-8,7,0,6],vapeurs:[]};
 export const LIEUX={
@@ -22,7 +22,7 @@ export const LIEUX={
   portes:[{r:[-30,-10.1,-9,-1.4],d:[-1,0],vers:'bourg',p:[9.2,-4.2],a:[8.0,-4.2],yaw:-PI/2},{r:[10.1,30,-9,-1.4],d:[1,0],vers:'foret',p:[-10.8,-4.7],a:[-9.75,-4.7],yaw:PI/2},M_(-10.7,.05,'foyer',.7),M_(10.7,.05,'foyer',.7),M_(0,17.6,'temple',1.6,BAS)],
   gens:[{k:'potier',x:-8.0,y:-1.0,a:0},{k:'fermiere',x:8.0,y:-1.1,a:0},{k:'aieule',x:-5.15,y:7.4,a:PI/2},{k:'marchande',x:5.15,y:7.2,a:-PI/2},{k:'servante',x:7.6,y:-3.5,a:PI},{k:'ancien',x:-7.5,y:-3.4,a:PI+.2},{k:'ancien',x:-1.0,y:8.8,a:PI-.4},{k:'aieule',x:1.2,y:8.9,a:PI+.4},{k:'bucheron',x:3.2,y:6.6,a:PI/2},{k:'porteur',m:'va',v:1.05,l:[[-9.6,-4.0],[-5,-4.4],[0,-3.4],[5,-4.4],[9.6,-4.0]]},{k:'servante',m:'va',v:.9,l:[[.8,-3],[.9,3],[1.9,8],[1.8,11.4]]},{k:'gamin',m:'va',v:2.4,b:1,l:[[-2,-1.5],[0,-2.4],[2,-1.2],[1.4,1.2],[-1,1.4]]},{k:'fillette',m:'va',v:2.3,b:1,l:[[2,-1.2],[1.4,1.2],[-1,1.4],[-2,-1.5],[0,-2.4]]}]},
  a_etang:{...BOIS,brume:[.36,.40,.35,24,24,.86],
-  portes:[G_(-11.2,'animaux',[11,-3.6],[9.9,-3.4]),D_(11.2,'a_marche',[-11.1,-4.2],[-10,-4.0]),M_(-4.6,3.95,'terrier',.5),M_(4.9,4.65,'terrier',.5),M_(.3,6.95,'terrier',.45)],
+  portes:[G_(-11.2,'animaux',[11,-3.6],[9.9,-3.4]),D_(11.2,'a_marche',[-11.1,-4.2],[-10,-4.0]),M_(-4.6,3.95,'terrier',.5,null,.5),M_(4.9,4.65,'terrier',.5,null,.4),M_(.3,6.85,'terrier',.45,null,.6)],
   gens:[{k:'grenouille',x:-3.2,y:-.6,a:-PI/2},{k:'chat',x:3.6,y:.4,a:PI/2,s:.95},{k:'koala',x:-9.4,y:-2.4,a:.3,s:.95},{k:'panda',x:9.4,y:-2.2,a:-.3,s:1.05},{k:'moineau',x:-1.4,y:2.2,a:0,s:.9},{k:'brebis',x:6.4,y:4.4,a:.2},{k:'coq',x:-6.2,y:3.7,a:-.1},{k:'renard',m:'va',v:1.0,l:[[-10.4,-4.8],[-5,-5.0],[0,-4.7],[5,-4.8],[10.2,-4.5]]},{k:'grenouille',m:'va',v:.9,s:.85,l:[[8.8,-5.6],[4,-5.6],[-1,-5.5],[-6,-5.8]]}],
   gardiens:[['vert',-7.0,-6.4,.9,1.0],['bleu',7.6,-6.4,1.0,1.0]]},
  // la forêt morte, puis le cimetière des lanternes : plus personne ne vient jusque-là
@@ -112,4 +112,4 @@ export const LIEUX={
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
 
-{const M=new Set(["a_etang", "palais", "abandon", "f_quais", "f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["palais", "f_quais", "f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
