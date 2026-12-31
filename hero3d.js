@@ -1,13 +1,13 @@
 // Le héros : maillage sculpté, matières, accessoires, animation
 import * as T from 'three';
 import {patch,Geo,C,M4,V,ss,mix,walkY,TEX,box,cyl,vn,FU} from './world.js';
-const TOON='{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r=clamp(dot(reflectedLight.directDiffuse,vec3(.333))/ky,0.,1.),r2=smoothstep(.13,.19,r);reflectedLight.directDiffuse=diffuseColor.rgb*uKeyC*mix(vec3(.27,.29,.34),vec3(.66,.63,.57),r2);reflectedLight.indirectDiffuse*=1.2*(1.+1.1*uLi);}';
+const TOON='{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r=clamp(dot(reflectedLight.directDiffuse,vec3(.333))/ky,0.,1.),r2=smoothstep(.02,.92,r);reflectedLight.directDiffuse=diffuseColor.rgb*uKeyC*mix(vec3(.10,.115,.15),vec3(.90,.86,.78),r2);reflectedLight.indirectDiffuse*=1.2*(1.+1.1*uLi);}';
 export const GLOW={value:0};
 const ink_={};export function INK(sk){return ink_[sk]||(ink_[sk]=patch(new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide}),{key:'encre'+sk,world:`{vec3 on_=${sk?'objectNormal':'normal'};
 #ifdef USE_INSTANCING
 on_=mat3(instanceMatrix)*on_;
 #endif
-on_=normalize(mat3(modelMatrix)*on_);float ds_=length(wp_.xyz-cameraPosition);wp_.xyz+=on_*clamp(ds_*.00165,.0012,.02);}`,color:'diffuseColor.rgb=mix(vColor.rgb*.16,vec3(.045,.026,.022),.55)*(.30+.70*uAmb);',tail:'gl_FragColor.a=0.;'}))}
+on_=normalize(mat3(modelMatrix)*on_);float ds_=length(wp_.xyz-cameraPosition);wp_.xyz+=on_*clamp(ds_*.00042,.0010,.0068);}`,color:'diffuseColor.rgb=mix(vColor.rgb*.30,vec3(.060,.034,.026),.40)*(.30+.70*uAmb);',tail:'gl_FragColor.a=0.;'}))}
 const colU=c=>{const v=(a)=>new T.Vector4(...(a||[0,0,0,0])),k=a=>({value:new T.Color(a||'#000')});return{ca:{value:v(c&&c.a)},cb:{value:v(c&&c.b)},cd:{value:v(c&&c.d)},cB:k(c&&c.k[0]),cL:k(c&&c.k[1]),cI:k(c&&c.k[2]),cK:k(c&&c.k[3])}};
 export function makeChar(HERO,cfg){
   const lin=cfg.lin,her=cfg.ermite,crow=cfg.corbeau;
@@ -37,7 +37,7 @@ export function makeChar(HERO,cfg){
  if(gHair>.5){float an=atan(vR.x,vR.z+.02),s=texture2D(nz,vec2(an*1.6,vR.y*.25)).g,s2=texture2D(nz,vec2(an*5.0,vR.y*.30)).g,fa_=smoothstep(.03,.07,length(vR.xz));float hb=vR.y*gHb.x-gHb.y+.05*(s-.5),w_=(s2-.50)*3.2;col=mix(col,col*1.42+vec3(.030,.026,.028),smoothstep(.0,.10,w_-abs(hb-.02)*7.)*fa_*.8);col*=1.-.16*smoothstep(.56,.60,s)*fa_;}
  col=mix(col,vec3(dot(col,vec3(.3,.6,.1))),gSkin>.5?.16:gHair>.5?.10:.12)*(gHair>.5?2.5:gFur>.5?1.32:gMet>.5?1.7:1.5);col*=mix(vec3(1.),vec3(1.,1.05,1.34),gSkin);if(eb.w>-9.&&gFur+gHair>.5)col=mix(col,vec3(dot(col,vec3(.33))),smoothstep(1.2,3.,col.b/max(col.r,.004))*.5);diffuseColor.rgb=col*mix(1.,smoothstep(.15,.75,vE.y),.42);`,
     normal:'',
-    light:`{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r=clamp(dot(reflectedLight.directDiffuse,vec3(.333))/ky,0.,1.),r2=smoothstep(.13,.19,r);reflectedLight.directDiffuse=diffuseColor.rgb*mix(uKeyC,vec3(dot(uKeyC,vec3(.33)))*vec3(1.04,1.,.95),gSkin*.6)*mix(mix(vec3(.27,.29,.34),vec3(.40,.31,.30),gSkin),vec3(.66,.63,.57),r2);reflectedLight.indirectDiffuse*=mix(vec3(1.22,1.20,1.26),vec3(1.16),r2)*(1.+1.1*uLi);}{vec3 Ld=normalize((viewMatrix*vec4(uSun,0.)).xyz),Vv=normalize(vViewPosition);float nl=dot(normal,Ld);
+    light:`{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r=clamp(dot(reflectedLight.directDiffuse,vec3(.333))/ky,0.,1.),r2=smoothstep(.02,.92,r);reflectedLight.directDiffuse=diffuseColor.rgb*mix(uKeyC,vec3(dot(uKeyC,vec3(.33)))*vec3(1.04,1.,.95),gSkin*.6)*mix(mix(vec3(.10,.115,.15),vec3(.22,.15,.14),gSkin),vec3(.90,.86,.78),r2);reflectedLight.indirectDiffuse*=mix(vec3(.80,.80,.88),vec3(1.10),smoothstep(-.02,.95,vR.y))*mix(vec3(1.22,1.20,1.26),vec3(1.16),r2)*(1.+1.1*uLi);}{vec3 Ld=normalize((viewMatrix*vec4(uSun,0.)).xyz),Vv=normalize(vViewPosition);float nl=dot(normal,Ld);
  float rim=pow(1.-max(dot(normal,Vv),0.),3.);reflectedLight.indirectDiffuse+=diffuseColor.rgb*vec3(.75,.88,1.)*smoothstep(.55,.62,rim)*.30*uAmb;
  reflectedLight.indirectDiffuse+=gSkin*diffuseColor.rgb*vec3(1.,.42,.28)*smoothstep(-.45,.1,nl)*smoothstep(.5,.05,nl)*.05*uSunI;
  reflectedLight.indirectDiffuse+=gFur*diffuseColor.rgb*(rim*.7*uAmb+smoothstep(-.6,.3,nl)*.10*uSunI);if(gMet>.5){vec3 r=reflect(-Vv,normal),rw=(vec4(r,0.)*viewMatrix).xyz;float ry=rw.y+(texture2D(nz,vR.xy*2.2+vR.z).g-.5)*.22;vec3 sk=mix(vec3(.13,.13,.145),vec3(.46,.47,.50),smoothstep(-.05,.03,ry));sk=mix(sk,vec3(1.08,1.10,1.14),smoothstep(.44,.50,ry)*(1.-smoothstep(.74,.80,ry)));reflectedLight.indirectDiffuse+=sk*diffuseColor.rgb*1.7*uAmb;reflectedLight.directDiffuse*=.72;reflectedLight.directDiffuse+=uSunC*.42*smoothstep(.935,.945,dot(rw,uSun))*smoothstep(-.1,.3,nl);float ed_=smoothstep(.30,.10,vE.y);reflectedLight.indirectDiffuse*=1.-.35*ed_;}if(gBlk>.5){vec3 h=normalize(Ld+Vv);reflectedLight.directDiffuse+=uSunC*.55*pow(max(dot(normal,h),0.),30.);reflectedLight.indirectDiffuse+=vec3(.05,.06,.07)*uAmb*smoothstep(.2,1.,normal.y);}

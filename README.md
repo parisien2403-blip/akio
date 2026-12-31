@@ -8,9 +8,9 @@ Une production La Maison Bouks.
 
 Le jeu tourne dans le navigateur, sur téléphone ou ordinateur, et s'installe depuis le menu du navigateur (« Installer l'application »).
 
-- **Téléphone :** pouce gauche pour marcher, pouce droit pour la caméra et les boutons
-- **Clavier :** ZQSD ou flèches, Maj pour courir
-- **Manette :** prise en charge
+- **Téléphone :** glisser le doigt pour marcher, plus loin pour courir ; boutons à l'écran pour la forme de loup, parler et acheter
+- **Clavier :** ZQSD ou flèches, Maj pour courir, F pour la forme de loup, Entrée pour parler ou acheter, I pour le sac
+- **Manette :** prise en charge pour les déplacements
 
 Si l'image saccade : Options → Image → La plus fluide.
 

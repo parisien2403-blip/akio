@@ -1,6 +1,6 @@
 // Le monde : relief, sentier, rivière, végétation, constructions
 import * as T from 'three';
-import {decor} from './decor.js';
+const decor=()=>{};
 export const SIZE=380, N=380, WATER=-1.0;
 export const SUN=new T.Vector3(.74,.66,.30).normalize();
 export const FU={uF1:{value:new T.Vector3()},uF2:{value:new T.Vector3()},uF3:{value:new T.Vector3()},uFd:{value:1},uKey:{value:1},uKeyC:{value:new T.Vector3(1,1,1)},uSunC:{value:new T.Vector3(1,.86,.6)},uSunI:{value:1},uAmb:{value:1},uLi:{value:0},uTL:{value:null},uTk:{value:0},uNu:{value:0},uL:{value:Array.from({length:5},()=>new T.Vector4(0,-99,0,0))}};export const lamps=[];
@@ -20,10 +20,10 @@ export const CAB=[-14.5,108],HUT=[-15.5,-22],DIEU=[34,10],CHEF=[-112,59],info={}
 const SITES=[[...CAB,7.5],[...HUT,6],[...DIEU,11]],PC=[[[4,106],[-3,108],[-9.5,107.5]],[[-4.5,-18.5],[-8.5,-20],[-11,-20.6]],[[12.5,37],[18,27],[24,17],[26.5,12.5]]].map(p=>spline(p,14));
 export const LANES=[[[-49,82],[-58,80],[-72,74],[-88,66],[-104,60.5]],[[-64,78],[-69,90],[-80,100],[-94,105]],[[-74,73],[-76,60],[-84,48],[-97,41]],[[-88,66],[-92,79],[-87,92],[-80,100]],[[-72,74],[-65,62],[-60,50]],[[-97,41],[-104,33],[-112,30]],[[-92,79],[-101,76],[-110,76],[-119,82]],[[-80,100],[-69,105],[-58,100]],[[-94,105],[-104,112],[-114,110]]].map((p,i)=>spline(p,[26,16,18,14,14,10,14,13,12][i]));
 // ---- la ville maudite : vallée cachée derrière une crête
-export const VV={x:124,z:14,a:31,b:73,y:12},VP=spline([[13,40],[22,45],[36,47.5],[52,49],[68,54],[84,58],[99,58],[111,53],[119,46],[121,38]],70),VS=spline([[121,42],[121,32],[121.5,20],[123,6],[122,-8],[123,-22],[127,-35],[128,-44]],80);
+export const VV={x:124,z:14,a:31,b:73,y:12},VP=spline([[13,40],[22,45],[36,47.5],[52,49],[68,54],[84,58],[99,58],[111,53],[119,46],[121,38]],70),VS=spline([[-14.3,1.1],[-7,1.3],[0,1.6],[7,1.3],[14.3,1.1]],60);
 export const inV=(x,z)=>{if(x<58)return 9;const a=Math.atan2((z-VV.z)/VV.b,(x-VV.x)/VV.a);return Math.hypot((x-VV.x)/VV.a,(z-VV.z)/VV.b)*(1+.05*Math.sin(a*5+1)+.03*Math.sin(a*11))};
 export const vsX=z=>{let b=VS[0],d=1e9;for(let i=0;i<VS.length-1;i++){const[p,q]=VS[i],[u,v]=VS[i+1];if((z-q)*(z-v)<=0)return p+(u-p)*(z-q)/((v-q)||1)}return z>VS[0][1]?VS[0][0]:VS[VS.length-1][0]};
-export const vF=z=>VV.y+.035*Math.max(0,Math.min(85,40-z));// niveau de la rue
+export const vF=z=>-.05;// niveau de la rue
 export const RIZ={x0:127,w:3.1,h:.78,n:8,z0:49,z1:80};export const rizX=(k,z)=>RIZ.x0+k*RIZ.w+1.0*Math.sin(z*.13+k*.5)+.5*Math.sin(z*.31+k*1.7);
 export const inRiz=(x,z)=>z>RIZ.z0-1&&z<RIZ.z1+1&&x>rizX(0,z)-.6&&inV(x,z)<1.0;
 function villeY(x,z){let h=vF(z);const o=x-vsX(z);if(z<44){const a=Math.abs(o);h+=ss(12.0,13.2,a)*3.4+ss(20.5,22,a)*4.2;h=mix(h,vF(z),ss(40,44,z)*(o<0?1:0))}
@@ -73,8 +73,8 @@ export function buildHeights(){for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)H[j*(N+
 export function ground(x,z){let u=(x+SIZE/2)/step,v=(z+SIZE/2)/step;u=Math.min(N-1e-3,Math.max(0,u));v=Math.min(N-1e-3,Math.max(0,v));const i=u|0,j=v|0,a=u-i,b=v-j,k=j*(N+1)+i,A=H[k],B=H[k+1],C=H[k+N+1],D=H[k+N+2];return a+b<1?A+(B-A)*a+(C-A)*b:D+(C-D)*(1-a)+(B-D)*(1-b)}
 export const deckY=x=>{const t=(x-BRIDGE.x1)/(BRIDGE.x0-BRIDGE.x1);return t<0||t>1?-99:mix(DECK[1],DECK[0],t)+Math.sin(t*Math.PI)*2.35};
 export const DECK=[0,0];
-export const SOL={y:null}; // sol imposé pendant la cinématique
-export function walkY(x,z){if(SOL.y!==null)return SOL.y;let g=ground(x,z);if(Math.abs(z-BRIDGE.z)<BRIDGE.w){const d=deckY(x);if(d>g-.6)g=Math.max(g,d)}if(x<-68&&x>-80&&z<-90&&z>-106){const d=ppY(x,z);if(d>g-.6)g=Math.max(g,d)}return g}
+export const SOL={y:null,f:null}; // sol imposé pendant la cinématique
+export function walkY(x,z){if(SOL.f)return SOL.f(x,z);if(SOL.y!==null)return SOL.y;let g=ground(x,z);if(Math.abs(z-BRIDGE.z)<BRIDGE.w){const d=deckY(x);if(d>g-.6)g=Math.max(g,d)}if(x<-68&&x>-80&&z<-90&&z>-106){const d=ppY(x,z);if(d>g-.6)g=Math.max(g,d)}return g}
 export const ppY=(x,z)=>{const t=(x-PP.x0)/(PP.x1-PP.x0),c=PP.z-(t-.5)*1.5;return t<0||t>1||Math.abs(z-c)>PP.w?-99:mix(PP.y0,PP.y1,t)+Math.sin(t*Math.PI)*PP.h};
 export const slope=(x,z)=>{const e=.7;return Math.hypot(ground(x+e,z)-ground(x-e,z),ground(x,z+e)-ground(x,z-e))/(2*e)};
 // ---------- matériaux : Lambert + brume aérienne, vent, translucidité
