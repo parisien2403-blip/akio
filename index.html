@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>Akio, entre deux mondes</title>
+<html lang="fr"><head><base href="./vac1a8d7b34/"><meta charset="utf-8"><title>Akio, entre deux mondes</title>
 <meta name="claude:search" content="Jeu d’aventure : Akio et sa petite sœur Lin, enfants mi-loups, traversent rizières, village des hommes, forêt, village des animaux et village des fantômes dans une Asie imaginaire du XVe siècle.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icones/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="icones/192.png"><link rel="apple-touch-icon" href="icones/apple-180.png"><meta name="theme-color" content="#16281f"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icones/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="../icones/192.png"><link rel="apple-touch-icon" href="../icones/apple-180.png"><meta name="theme-color" content="#16281f"><meta name="mobile-web-app-capable" content="yes"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Vollkorn:wght@600;700&display=swap">
 <style>
 #in{position:fixed;inset:0;z-index:60;overflow:hidden;display:grid;grid-template:100%/100%;place-items:center;background:#eeece4 radial-gradient(75vmax 75vmax at 48% 46%,#f1efe8 20%,#e9e6db);cursor:pointer;transition:opacity 1.1s ease,visibility 0s 1.1s;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -89,4 +89,4 @@ if(et==2){I.classList.add('non');joue()}else lance();
 D.addEventListener('visibilitychange',()=>{if(D.hidden){a.pause();if(et==1)v.pause()}else if(et==1)v.play().catch(garde);else joue()});
 new MutationObserver((_,o)=>{if(!go())return;o.disconnect();fini=1;E.forEach(e=>removeEventListener(e,touche,true));monte(a,0,2600,()=>{a.pause();a.removeAttribute('src');a.load()})}).observe(B,{attributes:true,attributeFilter:['class']})}</script>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script type="module" src="./app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script></body></html>
+<script type="module" src="./app.js"></script><script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register(new URL("../sw.js",document.baseURI)))</script></body></html>
