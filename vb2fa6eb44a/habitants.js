@@ -43,7 +43,7 @@ export function makeHabitants(CT,me,V_,sol,FX=[],FO=1){const VS=V_||W.VS,vF=sol|
     return{b:G.build(),q:{g:Q.g.build(),f:Q.f},H,cu:cu.build(),ti:ti.build(),ph,c}});
   const ink=INK(false),msh=(g,o)=>{const m=new T.Mesh(g,fm),l=new T.Mesh(g,ink);m.castShadow=true;m.add(l);o.add(m);return m};
   const RV=[],feux=(q,o,R)=>{const g=new T.Mesh(q.g,glass);g.renderOrder=4;o.add(g);for(const f of q.f){const m=new T.Mesh(flamme,flm);m.applyMatrix4(f);m.userData.s=m.scale.x;o.add(m);R.f.push(m);const h=new T.Mesh(pg,halo);h.position.copy(m.position);h.renderOrder=6;h.frustumCulled=false;o.add(h)}};
-  for(let i=0;i<6;i++){const t=TYP[i%5],R={t,root:new T.Group(),b:new T.Group(),f:[],s:2+i*(LG-4)/5+rr2(r)*1.2,o:(i%2?1:-1)*(1.2+.9*r()),dir:i%2?1:-1,ph:r()*6,v:0,w:0,k:1.12+.16*r(),l:[0,-50,0,2.6]};R.root.add(R.b);msh(t.b,R.b);feux(t.q,R.b,R);if(t.H){R.h=new T.Group();R.h.position.set(.34,2.10,0);msh(t.H.g,R.h);feux(t.H.q,R.h,R);R.b.add(R.h)}
+  for(let i=0;i<(FO?6:0);i++){const t=TYP[i%5],R={t,root:new T.Group(),b:new T.Group(),f:[],s:2+i*(LG-4)/5+rr2(r)*1.2,o:(i%2?1:-1)*(1.2+.9*r()),dir:i%2?1:-1,ph:r()*6,v:0,w:0,k:1.12+.16*r(),l:[0,-50,0,2.6]};R.root.add(R.b);msh(t.b,R.b);feux(t.q,R.b,R);if(t.H){R.h=new T.Group();R.h.position.set(.34,2.10,0);msh(t.H.g,R.h);feux(t.H.q,R.h,R);R.b.add(R.h)}
     R.L=[-1,1].map(s=>{const a=new T.Group(),b=new T.Group();a.position.set(s*.065,.70,0);b.position.y=-.35;msh(t.cu,a);msh(t.ti,b);a.add(b);R.root.add(a);return[a,b]});R.root.scale.setScalar(R.k);CT.add(R.root);lamps.push(R.l);RV.push(R)}
   function rr2(q){return q()-.5}
   // ---------- spectres
