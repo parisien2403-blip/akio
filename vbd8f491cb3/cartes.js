@@ -118,17 +118,17 @@ export const LIEUX={
   spectres:{l:[[-14,-3.6],[-7,-4.2],[0,-3.0],[7,-4.0],[14,-3.4]],fixes:[[-11.6,.5,,0],[-10.7,.5,,0],[9.2,.45,,0],[12.9,.5,,0],[8.8,-1.9,,PI],[10.1,-1.9,,PI-.2],[12.4,-1.8,,PI+.2],[-11.9,-1.8,,PI],[-5.6,7.6,,PI],[-5.1,4.2,,.3],[-1.4,.6,,PI],[-.7,.65,,PI-.2],[-2.6,5.6,-.68,0],[4.0,4.15,-.68,.4],[11.4,6.4,-.68,-.3]]}},
  // la gare perchée, le train de nuit à quai
  // le train des âmes et, au bout, la vallée de l'arbre géant
- f_train:{...IN,train:1,soleil:[-.30,-.72,.62],coul:'#ffd0a0',i:1.7,ciel:'#8f96b8',sol:'#4a2c24',hi:1.05,li:.6,ex:1,om:7,zoom:1.12,marche:1.5,course:3.2,lampes:[[-3.63,-.62,2.3,2.0],[-1.21,-.62,2.3,2.0],[1.21,-.62,2.3,2.0],[3.63,-.62,2.3,2.0]],vapeurs:[],poussiere:[-6,6,-1.6,1.6,.3,2.4],
-  portes:[{r:[5.65,30,-3,3],d:[1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0},{r:[-30,-5.65,-3,3],d:[-1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0}],
-  spectres:{foule:0,l:[[-6,-.9],[0,-.9],[6,-.9]],fixes:[[-5.6,.9,-.42,PI/2],[-4.05,.8,-.42,-PI/2],[-3.2,1.05,-.42,PI/2],[-.8,.9,-.42,PI/2],[.8,.8,-.42,-PI/2],[3.25,1.0,-.42,-PI/2],[4.05,.75,-.42,PI/2],[-3.4,-.30,,.3],[2.6,-.35,,-.2]]}},
- arbre:{soleil:[-.62,-.46,.62],coul:'#fff0d0',i:3.7,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:5.0,zoom:1.0,om:14,brume:[.46,.68,.92,45,200,.6],feuilles:.3,petales:[-12,12,-8,2,0,5],poussiere:[-11,11,-8,3,.2,4],vapeurs:[],lampes:[],
-  ames:[{p:[7.5,74,5],R:4.6,H:24,n:90}],
-  portes:[{r:[6,14,3.3,30],d:[0,1],vers:'arbre2',p:[.2,-8.2],a:[.2,-7.0],yaw:PI}],
-  spectres:{foule:1.1,l:[[9.6,3.4],[8.4,1.6],[6.0,-.4],[2.6,-2.0],[-1.5,-3.2],[-5.5,-3.6],[-9.0,-3.0]],fixes:[[-13.6,-.7,,PI],[-10.4,-.8,,PI],[-7.4,-2.6,,PI/2]]}},
- arbre2:{soleil:[-.55,-.60,.60],coul:'#fff0d0',i:3.5,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:4.8,zoom:1.08,om:13,brume:[.46,.68,.92,40,180,.55],feuilles:.5,petales:[-11,11,-7,5,0,8],poussiere:[-10,10,-7,4,.2,6],vapeurs:[],lampes:[],
-  ames:[{p:[0,12.6,0],R:5.4,H:17,n:80}],
-  portes:[{r:[-30,30,-30,-8.35],d:[0,-1],vers:'arbre',p:[9.4,2.9],a:[8.6,1.7],yaw:0}],
-  spectres:{foule:1.1,l:[[0,5.0],[0,2.4],[.2,-1.5],[-.2,-5.0],[.3,-8.8]],fixes:[[-5.2,-2.6,,PI/2-.4],[5.4,-2.9,,-PI/2+.4],[-3.4,2.6,,.5],[3.5,2.3,,-.5]]}},
+ f_train:{...IN,train:1,nuit:1,sieges:[-1.05,3.15],soleil:[-.30,-.72,.62],coul:'#ffd0a0',i:1.7,ciel:'#8f96b8',sol:'#4a2c24',hi:1.05,li:.6,ex:1,om:7,zoom:1.12,marche:1.5,course:3.2,lampes:[[-3.15,-.42,1.95,1.9],[-1.05,-.42,1.95,1.9],[1.05,-.42,1.95,1.9],[3.15,-.42,1.95,1.9]],vapeurs:[],poussiere:[-4,4,-1.6,1.6,.3,2.4],
+  portes:[{r:[3.82,30,-3,3],d:[1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0},{r:[-30,-3.82,-3,3],d:[-1,0],vers:'arbre',p:[-9.4,-.95],a:[-8.6,-2.6],yaw:0}],
+  spectres:{foule:0,l:[[-6,-.9],[0,-.9],[6,-.9]],fixes:[[-3.87,.42,-.27,PI/2],[-3.87,1.10,-.27,PI/2],[-2.43,.42,-.27,-PI/2],[.33,.42,-.27,PI/2],[1.77,1.10,-.27,-PI/2],[1.05,.55,,.25],[3.87,1.10,-.27,-PI/2]]}},
+ arbre:{nuit:1,soleil:[-.62,-.46,.62],coul:'#fff0d0',i:3.7,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:5.0,zoom:1.0,om:14,brume:[.46,.68,.92,45,200,.6],feuilles:.3,petales:[-12,12,-8,2,0,5],poussiere:[-11,11,-8,3,.2,4],vapeurs:[],lampes:[],
+  ames:[{p:[6.5,62,4],R:5.4,H:36,n:130}],
+  portes:[{r:[6,14,3.3,30],d:[0,1],vers:'arbre2',p:[.2,-3.0],a:[.2,-1.9],yaw:PI}],
+  spectres:{foule:1.1,nu:1,l:[[9.6,3.4],[8.4,1.6],[6.0,-.4],[2.6,-2.0],[-1.5,-3.2],[-5.5,-3.6],[-9.0,-3.0]],fixes:[[-13.6,-.7,,PI],[-10.4,-.8,,PI],[-7.4,-2.6,,PI/2]]}},
+ arbre2:{nuit:1,soleil:[-.55,-.60,.60],coul:'#fff0d0',i:3.5,ciel:'#bcd8f0',sol:'#7c8a4c',hi:1.15,li:0,ex:1.0,ombre:1,vent:1,marche:1.7,course:4.8,zoom:1.08,om:13,brume:[.46,.68,.92,40,180,.55],feuilles:.5,petales:[-11,11,-7,5,0,8],poussiere:[-10,10,-7,4,.2,6],vapeurs:[],lampes:[],
+  ames:[{p:[0,12.6,0],R:5.0,H:21,n:70}],
+  portes:[{r:[-30,30,-30,-2.75],d:[0,-1],vers:'arbre',p:[9.4,2.9],a:[8.6,1.7],yaw:0}],
+  spectres:{foule:.75,nu:1,l:[[0,5.0],[0,3.2],[1.2,1.6],[.2,-.4],[-1.4,-1.9],[-4.5,-2.0]],fixes:[[-5.2,-2.6,,PI/2-.4],[5.4,-2.9,,-PI/2+.4],[-3.4,2.6,,.5],[3.5,2.3,,-.5]]}},
  // ---------- le palais des corbeaux
  k_porte:{...CORB,flammesol:1,
   portes:[G_(-11,'f_gare',[9.6,-3.0],[8.6,-3.2]),{r:[-2.2,2.2,8.0,30],d:[0,1],vers:'k_statues',p:[0,-5.7],a:[0,-4.6],yaw:PI}],
@@ -175,5 +175,26 @@ for(const n in LIEUX)if(/^k_/.test(n)){let i=0;for(const g of LIEUX[n].gens||[])
 // l'eau de chaque lieu : f sens du courant (x, y), v vitesse, e écume, z niveau d'un étang sans repère, chutes [x, demi-largeur, y, épaisseur, bas, haut]
 for(const[n,e]of Object.entries({riviere:{v:.62,e:.75},peche:{f:[1,-.04],v:.58,e:.75},cascade:{v:.70,e:.6,chutes:[[-.4,1.25,4.85,.75,-.36,7.10]]},foret:{v:.65,e:.8,chutes:[[-8.74,.75,-.50,.45,-.5,-.33],[-8.95,.75,3.45,.45,-.35,.20],[-10.25,.75,8.85,.45,.24,1.02]]},
  bois2:{v:.70,e:.8,chutes:[[.91,1.5,.25,.55,-3.0,-2.70],[1.39,1.5,4.25,.55,-2.75,-2.30],[.86,1.5,8.75,.55,-2.32,-1.85]]},b_canal:{v:.24,e:.18},maison_ext:{v:.34,e:.3},chemin:{v:.04},sanctuaire:{v:.05},a_etang:{v:.07,z:-.34},f_quais:{f:[1,0],v:.26,e:.15,z:-1.0},k_jardin:{v:.04,z:-.22}}))if(LIEUX[n]){LIEUX[n].eau=e;if(LIEUX[n+'_j'])LIEUX[n+'_j'].eau=e}
+// ---------- un intérieur par maison : i_nom, porte au fond (x, y), habitants, lampes
+{const D={
+ poissonnerie:{o:[3.35,2.7],z:1.05,ex:1.02,lampes:[[-3,-.1,1.95,1.6],[-.2,-.1,1.95,1.6],[2.6,-.1,1.95,1.6]],gens:[{k:'marchande',x:-1.2,y:2.15,a:0},{k:'ancien',x:1.6,y:-.9,a:2.6},{k:'fermiere',m:'va',v:.8,l:[[2.9,.8],[2.3,-.6],[.2,-.3],[-2.6,-.3]]}]},
+ pecheur:{o:[-2.2,3.4],z:1.28,feu:[-1.2,-.7,.2,.10],vapeurs:[[-1.2,-.7,.75,.22]],lampes:[[-1.2,1.2,2.1,1.6],[1.8,.8,2.1,1.6]],gens:[{k:'bucheron',x:1.0,y:-1.55,a:PI-.3},{k:'aieule',x:-2.15,y:-.7,a:PI/2,as:.42},{k:'gamin',x:.1,y:1.6,a:-.6}]},
+ the:{o:[-2.95,2.9],z:1.12,feu:[.1,-.25,.2,.06],vapeurs:[[.1,-.25,.62,.18]],lampes:[[-2.3,-.3,1.7,1.5],[2.4,-.3,1.7,1.5]],gens:[{k:'servante',x:.1,y:.75,a:0,as:.42},{k:'ancien',x:-1.25,y:-.35,a:PI/2,as:.42},{k:'moissonneur',x:1.45,y:-.35,a:-PI/2,as:.42}]},
+ herboriste:{o:[2.55,3.0],z:1.2,lampes:[[-2.4,-.6,1.9,1.5],[.3,-.6,1.9,1.5],[2.7,-.6,1.9,1.5]],gens:[{k:'aieule',x:-1.0,y:1.15,a:0},{k:'fermiere',x:1.7,y:-.55,a:-2.4},{k:'fillette',x:-1.9,y:-1.6,a:.8}]},
+ grenouille:{o:[0,3.9],z:1.12,lampes:[[-1.7,1.7,1.8,1.5],[0,1.0,1.8,1.5],[1.7,1.7,1.8,1.5]],eau:{v:.05,z:-.14},gens:[{k:'grenouille',x:2.5,y:-.9,a:-.7},{k:'grenouille',x:-2.2,y:-1.7,a:.6,s:.85},{k:'lezard',x:-2.5,y:2.0,a:.5}]},
+ loutre:{o:[.2,3.0],z:1.18,feu:[-.75,-.95,.2,.10],vapeurs:[[-.75,-.95,.75,.22]],lampes:[[-1.4,.8,1.7,1.5],[1.5,.3,1.7,1.5]],eau:{v:.06,z:.02},gens:[{k:'loutre',x:1.05,y:-.9,a:PI/2},{k:'martre',x:-1.75,y:-.85,a:PI/2,as:.38},{k:'loutre',x:-1.4,y:1.9,a:.2,s:.8}]},
+ tanuki:{o:[-1.1,3.0],z:1.08,lampes:[[-2.3,-.4,1.7,1.7],[.6,-.7,1.7,1.7],[2.7,-.4,1.7,1.7]],gens:[{k:'tanuki',x:2.25,y:.15,a:-.2},{k:'sanglier',x:-.45,y:-.65,a:1.9,as:.12},{k:'tanuki',x:1.45,y:-1.6,a:-2.3,s:.9},{k:'pandaroux',m:'va',v:.8,l:[[-1.0,1.4],[-1.6,-.2],[-1.9,-1.6]]}]},
+ ecureuil:{o:[-.9,3.07],z:1.2,lampes:[[-1.2,.5,2.1,1.5],[.9,-.8,1.5,1.5]],gens:[{k:'ecureuil',x:.9,y:-.45,a:-1.1},{k:'ecureuil',x:-1.35,y:-1.5,a:.7,s:.8}]},
+ lapin:{o:[1.3,3.89],z:1.12,lampes:[[-1.3,.9,1.5,1.6],[1.2,.5,1.5,1.6],[-.1,-.5,1.5,1.4]],gens:[{k:'brebis',x:1.15,y:-1.75,a:-.5},{k:'koala',x:-1.55,y:.3,a:1.0,s:.9},{k:'macaque',x:2.55,y:.55,a:-1.2}]},
+ hibou:{o:[0,3.0],z:1.15,lampes:[[-1.6,.7,2.0,1.5],[1.6,.7,2.0,1.5],[0,.1,2.5,1.8]],gens:[{k:'hibou',x:-.1,y:-.02,a:0},{k:'cerf',x:1.35,y:-1.5,a:-2.4}]},
+ auberge:{o:[0,3.6],z:1.0,ret:{p:[-7.7,6.6],a:[-7.7,5.7]},feu:[3.3,1.5,.6,.07],vapeurs:[[3.3,1.75,1.1,.28],[4.3,1.75,1.1,.28]],lampes:[[-3.7,-.4,2,1.6],[-1.9,-1,2.2,1.6],[0,.2,2.3,1.6],[3.8,-.4,2,1.6]],gens:[{k:'marchande',x:3.9,y:1.17,a:0},{k:'bucheron',x:-3.3,y:-.12,a:0,as:.24},{k:'ancien',x:-2.5,y:-1.68,a:PI,as:.24},{k:'porteur',x:.0,y:-.57,a:0,as:.24},{k:'moissonneur',x:.7,y:-2.13,a:PI,as:.24},{k:'fermiere',x:3.6,y:-.97,a:0,as:.24},{k:'servante',m:'va',v:.9,l:[[2.1,-.2],[-.9,.3],[-1.35,-1.4],[1.85,-1.5]]}]},
+ echoppe:{o:[-2.35,3.3],z:1.2,ret:{p:[7.85,6.6],a:[7.85,5.7]},feu:[2.15,-.4,.3,.12],lampes:[[-2.2,.3,2,1.5],[.3,-.2,2,1.5]],gens:[{k:'potier',x:-.6,y:.35,a:0},{k:'fermiere',x:1.4,y:-.95,a:PI-.3},{k:'gamin',x:-1.9,y:-1.5,a:.7}]}};
+for(const n in D){const d=D[n],[x,y]=d.o;LIEUX['i_'+n]={...IN,vapeurs:[],...d,zoom:d.z,om:8,poussiere:[-3.4,3.4,-2.6,2.4,.3,2.4],portes:[{r:[x-.55,x+.55,y-.35,9],d:[0,1],vers:'<'}]};delete LIEUX['i_'+n].o}
+const V=(p,n)=>{const[x,y]=D[n].o;Object.assign(p,{vers:'i_'+n,p:[x,y-.42],a:[x,y-1.55],yaw:0});if(D[n].ret)p.ret={...D[n].ret,yaw:0}},F=(l,v)=>LIEUX[l].portes.filter(p=>p.vers==v);
+[['b_canal','foyer',['poissonnerie','pecheur']],['b_temple','foyer',['the','herboriste']],['a_etang','terrier',['grenouille','loutre','tanuki']],['bourg','auberge',['auberge']],['bourg','echoppe',['echoppe']]].forEach(([l,v,N])=>F(l,v).forEach((p,i)=>N[i]&&V(p,N[i])));
+{const P=F('animaux','terrier');V(P[0],'lapin');V(P[2],'ecureuil');V(P[3],'hibou')}}
 
-{const M=new Set(["f_train", "arbre", "arbre2"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+// heures calculées
+for(const v of 'arbre2_nuit k_cour_jour'.split(' ')){const i=v.lastIndexOf('_');if(LIEUX[v.slice(0,i)])LIEUX[v.slice(0,i)]['v_'+v.slice(i+1)]=1}
+
+{const M=new Set(["i_poissonnerie", "i_pecheur", "i_the", "i_herboriste", "i_grenouille", "i_loutre", "i_tanuki", "i_ecureuil", "i_lapin", "i_hibou", "i_auberge", "i_echoppe"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}

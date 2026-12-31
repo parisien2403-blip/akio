@@ -15,7 +15,7 @@ const T={
  fixe:[0,1,2,3].map(()=>P([1,1,1],1,[0,0,0],0,0,CJ,CB,0))};
 T.magie=T.foret.map((q,i)=>{const r=[...q];if(i==3){r[0]=.30;r[1]=.44;r[2]=.70;r[3]=.85;r[7]=.35}return r});
 T.mort=T.foret.map((q,i)=>{const r=[...q];if(i==3){r[0]=.22;r[1]=.30;r[2]=.50}return r});
-const DE=n=>/^arbre/.test(n)?'jour':/_j$/.test(n)?'jour':/^(fantomes|f_|palais|abandon)/.test(n)?'fixe':/^k_(porte|statues|cour|jardin)$/.test(n)?'couchant':/^k_/.test(n)?'ombre':/^(maison_int|auberge|echoppe|foyer|terrier|temple)$/.test(n)?'dedans':/^(bourg|b_|chemin|maison_ext)/.test(n)?'soleil':/^magie/.test(n)?'magie':n=='mort2'?'magie':n=='mort1'?'mort':'foret';
+const DE=n=>/^arbre/.test(n)?'jour':/_j$/.test(n)?'jour':/^(fantomes|f_|palais|abandon)/.test(n)?'fixe':/^k_(porte|statues|cour|jardin)$/.test(n)?'couchant':/^k_/.test(n)?'ombre':/^(maison_int|auberge|echoppe|foyer|terrier|temple|i_\w+)$/.test(n)?'dedans':/^(bourg|b_|chemin|maison_ext)/.test(n)?'soleil':/^magie/.test(n)?'magie':n=='mort2'?'magie':n=='mort1'?'mort':'foret';
 export const temps={t:240,get phase(){return Math.floor(this.t/DUREE)%4},get nuit(){return this.phase==3},avance(dt){this.t=(this.t+dt)%(DUREE*4)},va(p,r=1){this.t=((p%4)+4)%4*DUREE+r},
  fondu(){const r=this.t%DUREE,p=this.phase,f=x=>x*x*(3-2*x)*.5,k=Math.max(0,(r-(DUREE-FONDU))/FONDU),q=Math.max(0,1-r/FONDU);return k>0?[p,(p+1)%4,f(k)]:[p,(p+3)%4,f(q)]},get vers(){return this.t%DUREE/DUREE},
  grade(n){const A=T[DE(n)],p=this.phase,r=this.t%DUREE,k=Math.max(0,(r-(DUREE-FONDU))/FONDU),u=k*k*(3-2*k)*.5,r0=Math.max(0,1-r/FONDU),v=r0*r0*(3-2*r0)*.5;

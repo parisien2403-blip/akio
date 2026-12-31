@@ -9,7 +9,7 @@ const TOON='{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r2=smooths
 const DIS=k=>`{float e_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(e_>${k})discard;}`;
 const an=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // V_ : le tracé suivi par la foule, sol : hauteur du pavé
-export function makeHabitants(CT,me,V_,sol,FX=[],FO=1){const VS=V_||W.VS,vF=sol||W.vF;
+export function makeHabitants(CT,me,V_,sol,FX=[],FO=1,NU=0){const VS=V_||W.VS,vF=sol||W.vF;
   const r=rng(303),N3=new T.Vector3();
   const arc=(()=>{const l=[0];for(let i=1;i<VS.length;i++)l.push(l[i-1]+Math.hypot(VS[i][0]-VS[i-1][0],VS[i][1]-VS[i-1][1]));return l})(),LG=arc[arc.length-1];
   const rue=(s,o)=>{s=Math.max(0,Math.min(LG-.01,s));let i=0;while(arc[i+1]<s)i++;const t=(s-arc[i])/(arc[i+1]-arc[i]),[a,b]=VS[i],[c,d]=VS[i+1],l=Math.hypot(c-a,d-b),dx=(c-a)/l,dz=(d-b)/l,x=mix(a,c,t)-dz*o,z=mix(b,d,t)+dx*o;return[x,vF(z)+.05,z,Math.atan2(dx,dz)]};
@@ -43,7 +43,7 @@ export function makeHabitants(CT,me,V_,sol,FX=[],FO=1){const VS=V_||W.VS,vF=sol|
     return{b:G.build(),q:{g:Q.g.build(),f:Q.f},H,cu:cu.build(),ti:ti.build(),ph,c}});
   const ink=INK(false),msh=(g,o)=>{const m=new T.Mesh(g,fm),l=new T.Mesh(g,ink);m.castShadow=true;m.add(l);o.add(m);return m};
   const RV=[],feux=(q,o,R)=>{const g=new T.Mesh(q.g,glass);g.renderOrder=4;o.add(g);for(const f of q.f){const m=new T.Mesh(flamme,flm);m.applyMatrix4(f);m.userData.s=m.scale.x;o.add(m);R.f.push(m);const h=new T.Mesh(pg,halo);h.position.copy(m.position);h.renderOrder=6;h.frustumCulled=false;o.add(h)}};
-  for(let i=0;i<(FO?6:0);i++){const t=TYP[i%5],R={t,root:new T.Group(),b:new T.Group(),f:[],s:2+i*(LG-4)/5+rr2(r)*1.2,o:(i%2?1:-1)*(1.2+.9*r()),dir:i%2?1:-1,ph:r()*6,v:0,w:0,k:1.12+.16*r(),l:[0,-50,0,2.6]};R.root.add(R.b);msh(t.b,R.b);feux(t.q,R.b,R);if(t.H){R.h=new T.Group();R.h.position.set(.34,2.10,0);msh(t.H.g,R.h);feux(t.H.q,R.h,R);R.b.add(R.h)}
+  for(let i=0;i<(FO&&!NU?6:0);i++){const t=TYP[i%5],R={t,root:new T.Group(),b:new T.Group(),f:[],s:2+i*(LG-4)/5+rr2(r)*1.2,o:(i%2?1:-1)*(1.2+.9*r()),dir:i%2?1:-1,ph:r()*6,v:0,w:0,k:1.12+.16*r(),l:[0,-50,0,2.6]};R.root.add(R.b);msh(t.b,R.b);feux(t.q,R.b,R);if(t.H){R.h=new T.Group();R.h.position.set(.34,2.10,0);msh(t.H.g,R.h);feux(t.H.q,R.h,R);R.b.add(R.h)}
     R.L=[-1,1].map(s=>{const a=new T.Group(),b=new T.Group();a.position.set(s*.065,.70,0);b.position.y=-.35;msh(t.cu,a);msh(t.ti,b);a.add(b);R.root.add(a);return[a,b]});R.root.scale.setScalar(R.k);CT.add(R.root);lamps.push(R.l);RV.push(R)}
   function rr2(q){return q()-.5}
   // ---------- spectres
@@ -73,7 +73,7 @@ export function makeHabitants(CT,me,V_,sol,FX=[],FO=1){const VS=V_||W.VS,vF=sol|
       R.l[0]=q[0];R.l[1]=n>.05?q[1]+2.7:-50;R.l[2]=q[2];R.l[3]=2.3*n;R.x=q[0];R.z=q[2];const d=near;if(d<.42&&d>.01){me.p.x=q[0]+(me.p.x-q[0])/d*.42;me.p.z=q[2]+(me.p.z-q[2])/d*.42}}
     for(const k in MS)for(const m of MS[k])m.count=0;
     if(n>.02)for(const o of pp){let y;if(o.m=='rue'||o.m=='vol'){const v=o.v;o.t+=o.d*v*dt;if(o.t>LG-1)o.d=-1;if(o.t<1)o.d=1;const q=rue(o.t,o.o+Math.sin(o.t*.35+o.ph)*.55),ty=q[3]+(o.d<0?3.1416:0);o.yaw=o.yaw===undefined?ty:o.yaw+an(ty-o.yaw)*Math.min(1,dt*2);o.x=q[0];o.z=q[2];o.y=q[1]+(o.e?o.h+.35*Math.sin(t*.9+o.ph):.02);const dx=o.x-me.p.x,dz=o.z-me.p.z,d=Math.hypot(dx,dz);if(d<.9&&!o.e&&d>.01){o.x+=dx/d*(.9-d);o.z+=dz/d*(.9-d)}}
-      const D=Math.hypot(o.x-cp.x,o.z-cp.z);let L=99;for(const R of RV)L=Math.min(L,Math.hypot(R.x-o.x,R.z-o.z));const li=o.e?1:mix(.55,1,ss(17,8.5,L));o.a=mix(o.a,li,Math.min(1,dt*1.5));const al=n*o.a;if(al<.03)continue;const hop=o.m=='rue'?Math.abs(Math.sin(t*4*o.v+o.ph))*.028:o.e?0:.010*Math.sin(t*1.6+o.ph),sw=o.m=='rue'?.045*Math.sin(t*4*o.v+o.ph):.02*Math.sin(t*.8+o.ph),M=MS[o.k][0],c=M.count++;
+      const D=Math.hypot(o.x-cp.x,o.z-cp.z);let L=99;for(const R of RV)L=Math.min(L,Math.hypot(R.x-o.x,R.z-o.z));const li=o.e?1:RV.length?mix(.55,1,ss(17,8.5,L)):.84;o.a=mix(o.a,li,Math.min(1,dt*1.5));const al=n*o.a;if(al<.03)continue;const hop=o.m=='rue'?Math.abs(Math.sin(t*4*o.v+o.ph))*.028:o.e?0:.010*Math.sin(t*1.6+o.ph),sw=o.m=='rue'?.045*Math.sin(t*4*o.v+o.ph):.02*Math.sin(t*.8+o.ph),M=MS[o.k][0],c=M.count++;
       eu.set((o.m=='rue'?.05:o.e?.22:0)+(o.m=='fixe'&&!o.haut?.06*Math.max(0,Math.sin(t*.7+o.ph)):0),(o.yaw||0)+(o.m=='fixe'?.22*Math.sin(t*.31+o.ph):0),sw,'YXZ');mx.compose(N3.set(o.x,o.y+hop,o.z),qq.setFromEuler(eu),V(o.s,o.s,o.s));M.setMatrixAt(c,mx);M.geometry.attributes.st.setXYZW(c,o.ph,al,o.e?1:o.m=='rue'?.7:0,o.e?1:0)}
     for(const k in MS)for(const m of MS[k]){m.visible=m.count>0;if(m.visible){m.instanceMatrix.needsUpdate=true;m.geometry.attributes.st.needsUpdate=true}}
     for(const[m,v]of EG)m.rotation.z+=v*dt*n;
