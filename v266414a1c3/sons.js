@@ -1,6 +1,7 @@
 // Les bruits du monde : nature, pas, villages, armée. Vrais enregistrements libres de droits (voir s/CREDITS.md)
 const SOLS=['terre','herbe','feuilles','pierre','bois','eau','tatami'],TAU=Math.PI*2;
-let ac=null,maitre=null,rev=null;const BUF={},EN={};
+// la musique reste devant : fonds de nature et bruits isolés en retrait
+const FOND=.36,ISOL=.55;let ac=null,maitre=null,rev=null;const BUF={},EN={};
 const charge=n=>BUF[n]||=fetch('s/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null);
 const al=a=>a[Math.random()*a.length|0],entre=(a,b)=>a+Math.random()*(b-a);
 // boucles : [nom, volume] ; isolés : [liste, volume, attente min, attente max] ; points : [nom, x, y, volume, portée]
@@ -16,9 +17,9 @@ export const SON={
     document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());const r=()=>{if(ac.state!='running'&&!document.hidden)ac.resume()};['pointerup','touchend','keydown'].forEach(e=>addEventListener(e,r,true));for(const s of SOLS)if(s!='eau'&&s!='tatami')for(let i=1;i<7;i++)charge('pas_'+s+i)},
   // un bruit, éventuellement placé dans la largeur de l'image
   joue(n,v=.5,pan=0,r=1){if(!ac)return;charge(n).then(b=>{if(!b||!ac)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;s.connect(g);if(ac.createStereoPanner&&pan){const p=ac.createStereoPanner();p.pan.value=Math.max(-.9,Math.min(.9,pan));g.connect(p);p.connect(maitre)}else g.connect(maitre);s.start()})},
-  lieu(n){if(!ac)return;const j=/_j$/.test(n),b=n.replace(/_j$/,''),A=j&&JOURV[b]?{b:[['vent',.55],['foret',.30]],i:[COR]}:AMB[b]||{b:[]};SON.a=A;SON.t=(A.i||[]).map(q=>entre(q[2]*.4,q[3]*.7));const v={};for(const[k,x]of A.b)v[k]=x;
+  lieu(n){if(!ac)return;const j=/_j$/.test(n),b=n.replace(/_j$/,''),A=j&&JOURV[b]?{b:[['vent',.55],['foret',.30]],i:[COR]}:AMB[b]||{b:[]};SON.a=A;SON.t=(A.i||[]).map(q=>entre(q[2]*.4,q[3]*.7));const v={};for(const[k,x]of A.b)v[k]=x*FOND;
     for(const k in EN)if(!v[k]){const e=EN[k];delete EN[k];e.mort=1;if(e.g){e.g.gain.cancelScheduledValues(0);e.g.gain.setTargetAtTime(0,ac.currentTime,.45);setTimeout(()=>{try{e.s.stop()}catch(_){}},2600)}}
     for(const k in v){let e=EN[k];if(e){if(e.g)e.g.gain.setTargetAtTime(v[k],ac.currentTime,.5);e.v=v[k];continue}e=EN[k]={v:v[k]};charge(k).then(buf=>{if(!buf||e.mort)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;s.loopStart=.5;s.loopEnd=Math.min(buf.duration-.02,Math.floor(buf.duration-.9)+.5);g.gain.value=0;s.connect(g);g.connect(maitre);s.start(0,.5+Math.random()*(s.loopEnd-1));g.gain.setTargetAtTime(e.v,ac.currentTime,.7);e.s=s;e.g=g})}},
-  pas(sol,v=1,pan=0){const n=SOLS[sol]||'terre';let i;do i=1+(Math.random()*6|0);while(i===SON.d);SON.d=i;SON.joue('pas_'+n+i,{terre:.34,herbe:.30,feuilles:.32,pierre:.42,bois:.42,eau:.46,tatami:.38}[n]*v*entre(.8,1.08),pan,entre(.93,1.07))},
-  maj(dt){if(!ac||!SON.a||ac.state!='running')return;(SON.a.i||[]).forEach((q,k)=>{if((SON.t[k]-=dt)>0)return;SON.t[k]=entre(q[2],q[3]);SON.joue(al(q[0]),q[1]*entre(.55,1.05),entre(-.75,.75),entre(.95,1.05))})}
+  pas(sol,v=1,pan=0){const n=SOLS[sol]||'terre';let i;do i=1+(Math.random()*6|0);while(i===SON.d);SON.d=i;SON.joue('pas_'+n+i,{terre:.34,herbe:.30,feuilles:.32,pierre:.42,bois:.42,eau:.46,tatami:.38}[n]*v*.8*entre(.8,1.08),pan,entre(.93,1.07))},
+  maj(dt){if(!ac||!SON.a||ac.state!='running')return;(SON.a.i||[]).forEach((q,k)=>{if((SON.t[k]-=dt)>0)return;SON.t[k]=entre(q[2],q[3]);SON.joue(al(q[0]),q[1]*ISOL*entre(.55,1.05),entre(-.75,.75),entre(.95,1.05))})}
 };

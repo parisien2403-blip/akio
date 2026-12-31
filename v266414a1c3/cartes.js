@@ -14,6 +14,13 @@ const JOUR={soleil:[-.52,-.50,.62],coul:'#fff0cc',i:3.4,ciel:'#b8d2e0',sol:'#6c6
 const M_=(x,y,vers='foyer',w=.8,i,e=1.1)=>({r:[x-w,x+w,y,30],d:[0,1],vers,...(i||{p:[-1.07,2.45],a:[-1.07,1.35],yaw:0}),ret:{p:[x,y-.15],a:[x,y-e]}});
 const SORTIE={r:[-1.75,-.4,2.36,9],d:[0,1],vers:'<'},BAS={p:[0,-3.65],a:[0,-2.6],yaw:PI};
 const VILLE={soleil:[-.55,-.52,.44],coul:'#ffca92',i:3.6,ciel:'#a9bbd4',sol:'#6a5c48',hi:1.05,li:0,ex:.98,ombre:1,vent:.6,marche:1.7,course:4.8,zoom:1.25,om:13,brume:[.38,.36,.35,32,58,.78],feuilles:1,petales:[-12,12,-8,7,0,6],vapeurs:[]};
+const CORB={soleil:[-.60,-.48,.42],coul:'#ffb48c',i:2.0,ciel:'#9a92b0',sol:'#4a3a38',hi:1.05,li:.35,ex:.96,ombre:.8,vent:.5,marche:1.7,course:4.9,zoom:1.15,om:14,brume:[.235,.165,.185,27,40,.80],vapeurs:[]};
+const NOIR={...IN,soleil:[-.40,-.66,.62],coul:'#ffc79a',i:1.7,ciel:'#9088a4',sol:'#4a3430',hi:.92,li:.6,ex:.98,om:8,zoom:1.1,marche:1.6,course:3.8,vapeurs:[],poussiere:[-5,5,-4,4,.3,5]};
+const KC=13.9;// haut du grand escalier
+// l'armée au garde-à-vous, de part et d'autre de l'allée
+const RANGS=(()=>{const L=[],A=[['banniere','lancier','lancier','lancier','banniere'],['corbeau_hache','corbeau_hache','corbeau_hache','corbeau_hache','corbeau_hache'],['rempart','ecarlate','rempart','ecarlate','rempart']],B=[['banniere','archer','archer','archer','banniere'],['corbeau_hache','corbeau_hache','corbeau_hache','corbeau_hache','corbeau_hache'],['cornu','ferme','cornu','ferme','cornu']];
+ for(const[s,G]of[[-1,A],[1,B]])for(let r=0;r<3;r++)for(let c=0;c<5;c++)L.push({k:G[r][c],x:s*(5.0+c*1.55),y:4.6-r*2.0,a:0,b:((r*5+c)*.137+(s>0?.4:0))%1});
+ return[...L,{k:'generale',x:0,y:7.3,a:0,s:1.06},{k:'corbeau_chef',x:-3.6,y:7.4,a:.2,s:1.15},{k:'corbeau_chef',x:3.6,y:7.4,a:-.2,s:1.15},{k:'corbeau_lame',m:'va',v:1.1,l:[[-12,-3.2],[-6,-2.8],[0,-3.2],[6,-2.8],[12,-3.2]]},{k:'corbeau_lame',x:-4.4,y:-1.6,a:PI/2+.4},{k:'corbeau_lame',x:4.4,y:-1.6,a:-PI/2-.4}]})();
 export const LIEUX={
  b_canal:{...VILLE,
   portes:[G_(-12.6,'chemin',[11,-3.9],[9.9,-4.0]),D_(12.6,'bourg',[-9.2,-4.0],[-8.0,-3.9]),M_(-11.05,.45),M_(11.35,.45)],
@@ -105,11 +112,41 @@ export const LIEUX={
   portes:[G_(-9.9,'fantomes',[-1,-3.0],[-1,-1.9]),],
   spectres:{l:[[-14,-3.6],[-7,-4.2],[0,-3.0],[7,-4.0],[14,-3.4]],fixes:[[-11.6,.5,,0],[-10.7,.5,,0],[9.2,.45,,0],[12.9,.5,,0],[8.8,-1.9,,PI],[10.1,-1.9,,PI-.2],[12.4,-1.8,,PI+.2],[-11.9,-1.8,,PI],[-5.6,7.6,,PI],[-5.1,4.2,,.3],[-1.4,.6,,PI],[-.7,.65,,PI-.2],[-2.6,5.6,-.68,0],[4.0,4.15,-.68,.4],[11.4,6.4,-.68,-.3]]}},
  // la gare perchée, le train de nuit à quai
+ // ---------- le palais des corbeaux
+ k_porte:{...CORB,flammesol:1,
+  portes:[G_(-11,'f_gare',[9.6,-3.0],[8.6,-3.2]),{r:[-2.2,2.2,8.0,30],d:[0,1],vers:'k_cour',p:[0,-8.6],a:[0,-7.4],yaw:PI}],
+  gens:[{k:'corbeau_hache',x:-2.25,y:6.7,a:.12},{k:'corbeau_hache',x:2.25,y:6.7,a:-.12},{k:'corbeau_chef',x:4.0,y:-1.0,a:-.5,s:1.12},{k:'lancier',x:-6.0,y:-.3,a:.1},{k:'lancier',x:-8.2,y:-.4,a:-.1},{k:'cornu',x:6.9,y:-.5,a:0},{k:'rempart',x:8.6,y:-.6,a:-.15},{k:'banniere',x:-3.9,y:-1.2,a:.3},{k:'corbeau_lame',m:'va',v:1.15,l:[[-10.6,-4.4],[-4,-3.9],[3,-4.1],[10.8,-4.3]]},{k:'ecarlate',m:'va',v:1.1,l:[[9.6,-2.6],[4.6,-2.9],[-1.5,-2.6],[-8.6,-2.4]]},{k:'ombre',x:10.6,y:-1.6,a:-.8}]},
+ k_cour:{...CORB,zoom:1.05,om:17,
+  portes:[{r:[-30,30,-30,-8.3],d:[0,-1],vers:'k_porte',p:[0,8.2],a:[0,6.9],yaw:0},{r:[-2,2,KC,60],d:[0,1],vers:'k_galerie',p:[0,-4.2],a:[0,-3.1],yaw:PI},G_(-14.4,'k_jardin',[13.4,-4.2],[12.2,-4.2]),D_(14.4,'k_caserne',[0,-4.2],[0,-3.1])],
+  gens:[...RANGS]},
+ k_jardin:{...CORB,coul:'#ffc0a0',feuilles:1,petales:[-12,12,-8,7,0,6],
+  portes:[D_(13.6,'k_cour',[-14.0,-4.0],[-12.8,-4.0])],
+  gens:[{k:'moren',x:2.9,y:3.2,a:-.5,s:1.12},{k:'generale',x:-3.4,y:-2.2,a:.3},{k:'corbeau_chef',x:-9.8,y:-2.9,a:.4,s:1.12},{k:'ombre',x:9.0,y:-2.8,a:-.4},{k:'corbeau_lame',m:'va',v:.95,l:[[-11,-5.4],[-4,-5.6],[4,-5.5],[11,-5.3]]}]},
+ k_galerie:{...NOIR,om:9.5,zoom:1.12,lampes:[[0,1.2,1.8,2.6],[-2.75,.0,1.4,1.6],[2.75,.0,1.4,1.6]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_cour',p:[0,KC-.2],a:[0,KC-1.3],yaw:0},{r:[-1.5,1.5,4.75,30],d:[0,1],vers:'k_trone',p:[0,-4.2],a:[0,-3.1],yaw:PI},{r:[-7.6,-5.6,4.75,30],d:[0,1],vers:'k_armes',p:[0,-4.2],a:[0,-3.1],yaw:PI},{r:[5.6,7.6,4.75,30],d:[0,1],vers:'k_cachots',p:[0,-4.2],a:[0,-3.1],yaw:PI}],
+  gens:[{k:'ferme',x:-1.75,y:4.55,a:0},{k:'ferme',x:1.75,y:4.55,a:0},{k:'corbeau_hache',x:-5.3,y:4.4,a:.1},{k:'corbeau_hache',x:7.75,y:4.35,a:-.2},{k:'generale',x:3.2,y:-.9,a:-.5},{k:'cornu',x:2.0,y:-1.4,a:PI/2-.2},{k:'archer',x:-6.6,y:.4,a:.5},{k:'corbeau_lame',m:'va',v:1.1,l:[[-6.4,-3.0],[-2,-2.6],[2,-2.9],[6.4,-2.7]]}]},
+ k_trone:{...NOIR,om:9.5,zoom:1.12,lampes:[[0,2.6,2,2.8],[-2.6,1.2,1.4,1.6],[2.6,1.2,1.4,1.6]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[0,4.7],a:[0,3.5],yaw:0},{r:[-7.6,-6.7,-1.4,1.0],d:[-1,0],vers:'k_chambre',p:[0,-4.2],a:[0,-3.1],yaw:PI}],
+  gens:[{k:'moren',x:0,y:4.75,a:0,s:1.15},{k:'generale',x:-1.7,y:4.0,a:.15},{k:'corbeau_chef',x:1.75,y:4.0,a:-.15,s:1.12},{k:'corbeau_hache',x:-1.5,y:1.6,a:PI/2},{k:'corbeau_hache',x:1.5,y:1.6,a:-PI/2},{k:'ferme',x:-1.5,y:-.3,a:PI/2},{k:'ferme',x:1.5,y:-.3,a:-PI/2},{k:'corbeau_hache',x:-1.5,y:-2.2,a:PI/2},{k:'corbeau_hache',x:1.5,y:-2.2,a:-PI/2},{k:'banniere',x:-3.4,y:2.2,a:.2},{k:'banniere',x:3.4,y:2.2,a:-.2},{k:'ombre',x:5.2,y:-1.2,a:-.7}]},
+ k_armes:{...NOIR,lampes:[[-3.3,3.0,1.6,3.0],[1.6,-.4,2.6,1.6]],feu:[-3.3,3.9,1.2,.10],vapeurs:[[-3.3,4.0,2.4,.3]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[-6.55,4.6],a:[-6.4,3.4],yaw:0}],
+  gens:[{k:'potier',x:-2.2,y:2.0,a:PI/2+.3},{k:'corbeau_lame',x:2.4,y:-.35,a:PI},{k:'rempart',x:4.4,y:.9,a:-.6},{k:'archer',x:-4.4,y:-1.6,a:.6},{k:'cornu',x:3.4,y:-2.2,a:-.8}]},
+ k_caserne:{...NOIR,lampes:[[0,.4,2,2.4],[-3.6,-.4,.6,1.8]],feu:[-3.6,-.4,.12,.10],vapeurs:[[-3.6,-.4,1.0,.24]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_cour',p:[13.6,-4.0],a:[12.4,-4.0],yaw:-PI/2}],
+  gens:[{k:'lancier',x:-1.4,y:-.75,a:PI-.1},{k:'archer',x:.2,y:-.75,a:PI},{k:'ecarlate',x:1.6,y:-.75,a:PI+.2},{k:'corbeau_lame',x:-.8,y:1.95,a:0},{k:'rempart',x:1.1,y:1.95,a:.1},{k:'cornu',x:-2.7,y:-1.0,a:-.9},{k:'corbeau_hache',x:3.0,y:.4,a:-.6},{k:'ombre',x:4.9,y:1.6,a:-.5}]},
+ k_chambre:{...NOIR,lampes:[[0,1.2,1.8,2.0],[-5.0,1.4,1,1.4]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_trone',p:[-6.9,-.2],a:[-5.8,-.2],yaw:PI/2}],
+  gens:[{k:'servante',x:2.3,y:.6,a:-.4},{k:'corbeau_chef',x:-2.2,y:-2.3,a:.4,s:1.1}]},
+ k_cachots:{...NOIR,coul:'#a9b8e0',ciel:'#8a94b8',lampes:[[-2.28,1.9,2.2,2.0],[2.28,1.9,2.2,2.0],[4.0,.4,1.2,1.8]],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[6.55,4.6],a:[6.4,3.4],yaw:0}],
+  gens:[{k:'lezard',x:-4.9,y:3.7,a:.2},{k:'macaque',x:-3.9,y:4.1,a:-.2},{k:'renard',x:4.2,y:3.8,a:.1},{k:'brebis',x:5.2,y:4.0,a:-.3},{k:'ferme',x:-1.9,y:1.6,a:.2},{k:'corbeau_hache',x:2.0,y:1.5,a:-.2},{k:'cornu',x:-4.6,y:-2.4,a:.3}]},
  f_gare:{...NUIT,lampes:[[-9.4,-2.6,2.4,2.0],[-3.1,-2.6,2.4,2.0],[3.1,-2.6,2.4,2.0],[9.4,-2.6,2.4,2.0],[0,1.2,1.6,2.6]],
-  portes:[{r:[-30,30,-30,-5.6],d:[0,-1],vers:'f_rue',p:[0,14.2],a:[0,13.0],yaw:0}],
+  portes:[{r:[-30,30,-30,-5.6],d:[0,-1],vers:'f_rue',p:[0,14.2],a:[0,13.0],yaw:0},D_(9.75,'k_porte',[-10.9,-3.6],[-9.6,-3.8])],
   spectres:{l:[[-14,-4.6],[-7,-4.0],[0,-5.0],[7,-4.2],[14,-4.8]],fixes:[[-9.2,-2.75,,.1],[9.3,-2.85,,-.1],[-8.6,-5.2,,PI],[8.5,-5.3,,PI],[-10.4,.5,,PI],[-7.2,.6,,PI],[-6.5,.5,,PI-.3],[-1.4,.6,,PI],[.9,.55,,PI],[1.7,.5,,PI+.3],[5.4,.6,,PI],[7.4,.5,,PI],[11.6,.6,,PI]]}}};
 // le jour, la ville est abandonnée : ni spectres ni flammes, les lampadaires dorment
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
+// les soldats sont plus grands qu'Akio
+for(const n in LIEUX)if(/^k_/.test(n))for(const g of LIEUX[n].gens||[])if(!/servante|potier|lezard|macaque|renard|brebis/.test(g.k))g.s=(g.s||1)*1.14;
 
-{const M=new Set([]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["k_cour", "k_jardin", "k_galerie", "k_trone", "k_armes", "k_caserne", "k_chambre", "k_cachots"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
