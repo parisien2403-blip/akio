@@ -152,4 +152,8 @@ for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEU
 // les soldats sont plus grands qu'Akio
 for(const n in LIEUX)if(/^k_/.test(n))for(const g of LIEUX[n].gens||[])if(!/servante|potier|lezard|macaque|renard|brebis/.test(g.k))g.s=(g.s||1)*1.14;
 
-{const M=new Set(["k_jardin", "k_armes", "k_caserne", "k_chambre"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+// chez l'empereur, les gardes sont des hommes le jour ; la nuit, ils se changent en corbeaux. Moren et les prisonniers ne changent pas.
+{const HO={corbeau_hache:['lancier','cornu','rempart','lancier'],corbeau_lame:['ecarlate','archer','ombre'],corbeau_chef:['ferme','generale']},CO={cornu:'hache',lancier:'hache',rempart:'hache',banniere:'hache',ferme:'hache',ecarlate:'lame',archer:'lame',ombre:'lame',generale:'chef'};
+for(const n in LIEUX)if(/^k_/.test(n)){let i=0;for(const g of LIEUX[n].gens||[]){const c=HO[g.k];if(c){g.kn=g.k;g.k=c[i++%c.length]}else if(CO[g.k])g.kn='corbeau_'+CO[g.k]}}}
+
+{const M=new Set(["k_caserne"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}

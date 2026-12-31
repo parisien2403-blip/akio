@@ -12,7 +12,7 @@ export const OBJETS={
  brochette:{n:'Brochettes grillées',e:"Viande laquée à la sauce de soja",p:3,d:"Akio en garderait bien deux de plus."},
  tofu:{n:'Pain de tofu',e:"Pressé ce matin sur sa planchette",p:2,d:"Akio le coupe en dés dans la marmite."},
  oeufs:{n:'Œufs frais',e:"Un petit panier de quatre",p:2,d:"Akio en garde deux pour demain."},
- poisson:{n:'Poisson de rivière',e:"Pêché ce matin",p:4,d:"Akio le fait griller sur la braise.",pend:1},
+ poisson:{n:'Poisson de rivière',e:"Pêché ce matin. À cuire à la maison",p:4,d:"Akio le fait griller sur trois brindilles.",pend:1},
  carpe:{n:'Carpe rouge',e:"Lourde, l’œil encore clair",p:6,d:"Lin voulait la relâcher. Trop tard.",pend:1},
  anguille:{n:'Anguilles',e:"Deux belles, bien nerveuses",p:5,d:"Lin refuse de regarder pendant qu’Akio les prépare.",pend:1},
  crevettes:{n:'Crevettes de rivière',e:"Une pleine corbeille",p:3,d:"Lin les mange avec la tête."},
@@ -71,5 +71,5 @@ export function makeBoutiques({me,lieu,occupe,dire,sauver}){
   $('bl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a){const o=OBJETS[b.dataset.a],k=b.dataset.a;if(B.pieces<o.p){const m=o.p-B.pieces;dit(`Il te manque ${m} pièce${m>1?'s':''}.`);return}if((B.sac[k]||0)>=9){dit('Ton sac en est déjà plein.');return}B.pieces-=o.p;B.sac[k]=(B.sac[k]||0)+1;B.main=k;dit('Merci, et bonne route !');lignes();$('bl').querySelector(`[data-a="${k}"]`)?.focus({preventScroll:true});sauver()}else if(b.dataset.t){const k=b.dataset.t;B.main=B.main==k?'':k;lignes();$('bl').querySelector(`[data-t="${k}"]`)?.focus({preventScroll:true});sauver()}else{const k=b.dataset.m;if(!B.sac[k])return;B.sac[k]--;if(!B.sac[k]&&B.main==k)B.main='';dit(OBJETS[k].d);lignes();sauver()}});
   $('ma').onclick=B.acheter;$('sac').onclick=B.voirSac;$('bx').onclick=B.ferme;bo.addEventListener('click',e=>{if(e.target===bo)B.ferme()});addEventListener('keydown',e=>{if(e.key=='Escape')B.ferme()});for(const e of document.querySelectorAll('.pc'))e.innerHTML=PC;
   B.maj=()=>{let p=null,d0=9;if(!occupe()&&!B.ouverte)for(const v of VENDEURS[lieu()]||[]){const d=Math.hypot(me.x-v.x,me.y-v.y);if(d<v.r&&d<d0&&(me.n||0)==0){p=v;d0=d}}if(p!==B.pres){B.pres=p;$('ma').classList.toggle('on',!!p)}};
-  B.gagne=n=>{B.pieces+=n;SON.joue('piece1',.4);bourse()};
+  B.gagne=(n,muet)=>{B.pieces+=n;muet||SON.joue('piece1',.4);bourse()};
   B.reprise=(n,s,m)=>{B.main=OBJETS[m]?m:'';B.pieces=Math.max(0,n|0);B.sac={};for(const k in s||{})if(OBJETS[k])B.sac[k]=Math.max(0,Math.min(9,s[k]|0));bourse()};bourse();return B}
