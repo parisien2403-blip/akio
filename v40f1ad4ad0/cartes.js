@@ -129,8 +129,8 @@ export const LIEUX={
   portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_cour',p:[0,KC-.2],a:[0,KC-1.3],yaw:0},{r:[-1.5,1.5,4.75,30],d:[0,1],vers:'k_trone',p:[0,-4.2],a:[0,-3.1],yaw:PI},{r:[-7.6,-5.6,4.75,30],d:[0,1],vers:'k_armes',p:[0,-4.2],a:[0,-3.1],yaw:PI},{r:[5.6,7.6,4.75,30],d:[0,1],vers:'k_cachots',p:[0,-4.2],a:[0,-3.1],yaw:PI}],
   gens:[{k:'ferme',x:-1.75,y:4.55,a:0},{k:'ferme',x:1.75,y:4.55,a:0},{k:'corbeau_hache',x:-5.3,y:4.4,a:.1},{k:'corbeau_hache',x:7.75,y:4.35,a:-.2},{k:'generale',x:3.2,y:-.9,a:-.5},{k:'cornu',x:2.0,y:-1.4,a:PI/2-.2},{k:'archer',x:-6.6,y:.4,a:.5},{k:'corbeau_lame',m:'va',v:1.1,l:[[-6.4,-3.0],[-2,-2.6],[2,-2.9],[6.4,-2.7]]}]},
  k_trone:{...NOIR,om:9.5,zoom:1.12,lampes:[[0,2.6,2,2.8],[-2.6,1.2,1.4,1.6],[2.6,1.2,1.4,1.6]],
-  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[0,4.7],a:[0,3.5],yaw:0},{r:[-7.6,-6.7,-1.4,1.0],d:[-1,0],vers:'k_chambre',p:[0,-4.2],a:[0,-3.1],yaw:PI}],
-  gens:[{k:'moren',x:0,y:4.75,a:0,s:1.15},{k:'generale',x:-1.7,y:4.0,a:.15},{k:'corbeau_chef',x:1.75,y:4.0,a:-.15,s:1.12},{k:'corbeau_hache',x:-1.5,y:1.6,a:PI/2},{k:'corbeau_hache',x:1.5,y:1.6,a:-PI/2},{k:'ferme',x:-1.5,y:-.3,a:PI/2},{k:'ferme',x:1.5,y:-.3,a:-PI/2},{k:'corbeau_hache',x:-1.5,y:-2.2,a:PI/2},{k:'corbeau_hache',x:1.5,y:-2.2,a:-PI/2},{k:'banniere',x:-3.4,y:2.2,a:.2},{k:'banniere',x:3.4,y:2.2,a:-.2},{k:'ombre',x:5.2,y:-1.2,a:-.7}]},
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[0,4.7],a:[0,3.5],yaw:0},{r:[-30,-2.35,3.9,30],d:[-1,0],vers:'k_chambre',p:[0,-4.2],a:[0,-3.1],yaw:PI}],
+  gens:[{k:'moren',x:.15,y:4.72,a:0,s:1.05},{k:'generale',x:-1.75,y:3.05,a:.15},{k:'corbeau_chef',x:1.8,y:3.05,a:-.15,s:1.06},{k:'corbeau_hache',x:-1.5,y:1.3,a:PI/2-.5},{k:'corbeau_hache',x:1.5,y:1.3,a:-PI/2+.5},{k:'ferme',x:-1.5,y:-.3,a:PI/2},{k:'ferme',x:1.5,y:-.3,a:-PI/2},{k:'corbeau_hache',x:-1.5,y:-2.2,a:PI/2},{k:'corbeau_hache',x:1.5,y:-2.2,a:-PI/2},{k:'banniere',x:-3.4,y:2.2,a:.2},{k:'banniere',x:3.4,y:2.2,a:-.2},{k:'ombre',x:5.2,y:-1.2,a:-.7}]},
  k_armes:{...NOIR,lampes:[[-3.3,3.0,1.6,3.0],[1.6,-.4,2.6,1.6]],feu:[-3.3,3.9,1.2,.10],vapeurs:[[-3.3,4.0,2.4,.3]],
   portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[-6.55,4.6],a:[-6.4,3.4],yaw:0}],
   gens:[{k:'potier',x:-2.2,y:2.0,a:PI/2+.3},{k:'corbeau_lame',x:2.4,y:-.35,a:PI},{k:'rempart',x:4.4,y:.9,a:-.6},{k:'archer',x:-4.4,y:-1.6,a:.6},{k:'cornu',x:3.4,y:-2.2,a:-.8}]},
@@ -138,7 +138,7 @@ export const LIEUX={
   portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_cour',p:[13.2,-3.2],a:[12.0,-3.2],yaw:-PI/2}],
   gens:[{k:'lancier',x:-1.4,y:-.75,a:PI-.1},{k:'archer',x:.2,y:-.75,a:PI},{k:'ecarlate',x:1.6,y:-.75,a:PI+.2},{k:'corbeau_lame',x:-.8,y:1.95,a:0},{k:'rempart',x:1.1,y:1.95,a:.1},{k:'cornu',x:-2.7,y:-1.0,a:-.9},{k:'corbeau_hache',x:3.0,y:.4,a:-.6},{k:'ombre',x:4.9,y:1.6,a:-.5}]},
  k_chambre:{...NOIR,lampes:[[0,1.2,1.8,2.0],[-5.0,1.4,1,1.4]],
-  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_trone',p:[-6.9,-.2],a:[-5.8,-.2],yaw:PI/2}],
+  portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_trone',p:[-2.2,4.6],a:[-1.2,4.3],yaw:PI/2}],
   gens:[{k:'servante',x:2.3,y:.6,a:-.4},{k:'corbeau_chef',x:-2.2,y:-2.3,a:.4,s:1.1}]},
  k_cachots:{...NOIR,coul:'#a9b8e0',ciel:'#8a94b8',lampes:[[-2.28,1.9,2.2,2.0],[2.28,1.9,2.2,2.0],[4.0,.4,1.2,1.8]],
   portes:[{r:[-30,30,-30,-3.9],d:[0,-1],vers:'k_galerie',p:[6.55,4.6],a:[6.4,3.4],yaw:0}],
@@ -152,4 +152,4 @@ for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEU
 // les soldats sont plus grands qu'Akio
 for(const n in LIEUX)if(/^k_/.test(n))for(const g of LIEUX[n].gens||[])if(!/servante|potier|lezard|macaque|renard|brebis/.test(g.k))g.s=(g.s||1)*1.14;
 
-{const M=new Set(["k_statues", "k_jardin", "k_galerie", "k_trone", "k_armes", "k_caserne", "k_chambre", "k_cachots"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["k_statues", "k_jardin", "k_armes", "k_caserne", "k_chambre", "k_cachots"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
