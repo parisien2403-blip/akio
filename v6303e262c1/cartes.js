@@ -197,4 +197,4 @@ const V=(p,n)=>{const[x,y]=D[n].o;Object.assign(p,{vers:'i_'+n,p:[x,y-.42],a:[x,
 // heures calculées
 for(const v of 'arbre2_nuit arbre_nuit k_cour_jour'.split(' ')){const i=v.lastIndexOf('_');if(LIEUX[v.slice(0,i)])LIEUX[v.slice(0,i)]['v_'+v.slice(i+1)]=1}
 
-{const M=new Set(["i_ecureuil", "i_lapin", "i_hibou", "i_auberge", "i_echoppe"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set([]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
