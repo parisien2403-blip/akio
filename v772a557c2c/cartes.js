@@ -97,7 +97,7 @@ export const LIEUX={
  abandon:{...IN,soleil:[.34,-.66,.66],coul:'#a9c0ff',i:1.5,ciel:'#7f95cc',sol:'#3a3442',hi:.95,li:.6,ex:1.0,nuit:1,lampes:[[-1.35,-.55,.45,1.8]],poussiere:[-3.8,3.6,-2,2.9,.3,2.6],portes:[SORTIE],spectres:{foule:0,l:[[-1,1.5],[0,0],[0,-2]],fixes:[[1.45,-.55,,0],[2.6,-1.75,-.25,-PI/2],[-2.7,-1.6,,PI/2+.4]]}},
  // la grande rue sous les ponts
  f_rue:{...NUIT,om:12,zoom:1.15,lampes:[[-4.6,-3,2.3,2.4],[4.6,-3,2.3,2.4],[-3.5,5.3,2.3,2.2],[3.5,5.3,2.3,2.2],[0,12.4,2.6,2.2]],
-  portes:[{r:[-30,30,-30,-5.6],d:[0,-1],vers:'fantomes',p:[13,-1.4],a:[11.8,-1.4],yaw:-PI/2},{r:[-8,8,14.6,40],d:[0,1],vers:'f_gare',p:[0,-5.8],a:[0,-4.6],yaw:PI},{r:[-30,-6.4,-1.55,-.15],d:[-1,0],vers:'abandon',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0,ret:{p:[-6.3,-.85],a:[-5.2,-.85],yaw:PI/2}},{r:[6.4,30,-1.1,.25],d:[1,0],vers:'abandon',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0,ret:{p:[6.3,-.45],a:[5.2,-.45],yaw:-PI/2}}],
+  portes:[{r:[-30,30,-30,-5.6],d:[0,-1],vers:'fantomes',p:[13,-1.4],a:[11.8,-1.4],yaw:-PI/2},{r:[-8,8,14.6,40],d:[0,1],vers:'f_gare',p:[0,-5.7],a:[0,-4.5],yaw:PI},{r:[-30,-6.4,-1.55,-.15],d:[-1,0],vers:'abandon',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0,ret:{p:[-6.3,-.85],a:[-5.2,-.85],yaw:PI/2}},{r:[6.4,30,-1.1,.25],d:[1,0],vers:'abandon',p:[-1.07,2.45],a:[-1.07,1.35],yaw:0,ret:{p:[6.3,-.45],a:[5.2,-.45],yaw:-PI/2}}],
   spectres:{foule:1.5,l:[[0,-7.4],[.5,-3.5],[-.4,1.5],[.2,8],[0,15],[0,24]],fixes:[[-6.75,-4.0,,PI/2],[-6.7,-3.0,,PI/2],[6.85,-3.0,,-PI/2],[-4.75,-4.1,,-PI/2],[-4.7,-3.0,,-PI/2-.3],[4.85,-3.6,,PI/2],[4.8,-2.5,,PI/2+.2],[-5.35,5,,PI/2],[-3.4,4.6,,-PI/2],[5.4,5.6,,-PI/2],[3.45,5.9,,PI/2],[3.4,4.9,,PI/2],[-3.1,12.2,,-PI/2],[3.1,12.6,,PI/2],
    [-6.55,-3.6,5.74,PI/2-.5],[-6.55,-2.7,5.74,PI/2-.2],[-6.6,.3,5.74,PI/2],[6.75,-3.2,5.74,-PI/2+.4],[6.7,-2.1,5.74,-PI/2+.2],[6.7,.6,5.74,-PI/2],[-1.7,8.15,4.02,.15],[-.6,8.15,4.22,-.1],[.9,8.15,4.22,.1],[2.1,8.15,3.95,-.2],[-1.0,16.7,6.0,.1],[.4,16.7,6.05,0],[1.7,16.7,5.9,-.1]]}},
  // les quais, l'eau noire et la ville d'en face
@@ -106,10 +106,10 @@ export const LIEUX={
   spectres:{l:[[-14,-3.6],[-7,-4.2],[0,-3.0],[7,-4.0],[14,-3.4]],fixes:[[-11.6,.5,,0],[-10.7,.5,,0],[9.2,.45,,0],[12.9,.5,,0],[8.8,-1.9,,PI],[10.1,-1.9,,PI-.2],[12.4,-1.8,,PI+.2],[-11.9,-1.8,,PI],[-5.6,7.6,,PI],[-5.1,4.2,,.3],[-1.4,.6,,PI],[-.7,.65,,PI-.2],[-2.6,5.6,-.68,0],[4.0,4.15,-.68,.4],[11.4,6.4,-.68,-.3]]}},
  // la gare perchée, le train de nuit à quai
  f_gare:{...NUIT,lampes:[[-9.4,-2.6,2.4,2.0],[-3.1,-2.6,2.4,2.0],[3.1,-2.6,2.4,2.0],[9.4,-2.6,2.4,2.0],[0,1.2,1.6,2.6]],
-  portes:[{r:[-30,30,-30,-8.2],d:[0,-1],vers:'f_rue',p:[0,14.2],a:[0,13.0],yaw:0}],
+  portes:[{r:[-30,30,-30,-5.6],d:[0,-1],vers:'f_rue',p:[0,14.2],a:[0,13.0],yaw:0}],
   spectres:{l:[[-14,-4.6],[-7,-4.0],[0,-5.0],[7,-4.2],[14,-4.8]],fixes:[[-9.2,-2.75,,.1],[9.3,-2.85,,-.1],[-8.6,-5.2,,PI],[8.5,-5.3,,PI],[-10.4,.5,,PI],[-7.2,.6,,PI],[-6.5,.5,,PI-.3],[-1.4,.6,,PI],[.9,.55,,PI],[1.7,.5,,PI+.3],[5.4,.6,,PI],[7.4,.5,,PI],[11.6,.6,,PI]]}}};
 // le jour, la ville est abandonnée : ni spectres ni flammes, les lampadaires dorment
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
 
-{const M=new Set(["f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set([]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
