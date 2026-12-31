@@ -91,7 +91,7 @@ export const LIEUX={
   echelles:[{bas:[-.55,-.22],haut:[-.55,1.18],pied:[-.55,-.06,.03],tete:[-.55,.50,2.75],dir:[0,1],n:[1,0],de:0,a:1},{bas:[.62,1.28],haut:[.62,2.55],pied:[.62,1.38,2.831],tete:[.62,1.93,5.5],dir:[0,1],n:[1,0],de:1,a:2}],
   gens:[{k:'panda',x:1.45,y:-.75,a:1.4,s:1.05},{k:'shiba',x:4.35,y:-.7,a:-1.3},{k:'koala',x:3.2,y:-.35,a:.05,s:.95},{k:'chat',x:-3.7,y:1.30,n:1,a:.2},{k:'faucon',x:4.9,y:2.45,n:1,a:-.2},{k:'coq',x:-9.4,y:-1.0,a:.4},{k:'grenouille',x:8.2,y:-.75,a:-.2},{k:'brebis',x:-6.0,y:-1.5,a:.1},{k:'renard',m:'va',v:1.0,l:[[-9.8,-3.8],[-5,-3.8],[-1,-3.4],[4,-3.6],[8.4,-3.4]]},{k:'moineau',m:'va',v:1.1,s:.92,l:[[9.6,-3.7],[6.8,-2.2],[4.6,-3.2],[.6,-3.0]]},{k:'grenouille',m:'va',v:.9,s:.9,l:[[11,-3.4],[12.4,-2.6],[10.2,-3.8]]}]},
  fantomes:{soleil:[.46,-.44,.72],coul:'#a9c0ff',i:1.55,ciel:'#6f86c4',sol:'#3a3442',hi:.85,li:.75,ex:1.0,ombre:.7,vent:.5,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.040,.062,.125,24,40,.85],nuit:1,vapeurs:[[-6.8,5.7,1.35,.35]],lampes:[[-13,5,2.0,1.4],[-7.2,5.4,2.0,1.6],[7.2,5.4,2.0,1.6],[13.4,5,2.0,1.4],[0,8.5,2.8,1.4]],
-  portes:[{r:[-30,-13.15,-9,4],d:[-1,0],vers:'mort2',p:[10.9,-4.2],a:[9.8,-4.1],yaw:-PI/2},{r:[13.15,30,-9,4],d:[1,0],vers:'f_rue',p:[0,-5.7],a:[0,-4.6],yaw:PI},{r:[-6,6,-30,-2.95],d:[0,-1],vers:'f_quais',p:[-13.3,-4.2],a:[-12.1,-4.2],yaw:PI/2},M_(0,15.6,'palais',2.4,BAS)],spectres:{maitre:1}},
+  portes:[{r:[-30,-13.15,-9,4],d:[-1,0],vers:'mort2',p:[10.9,-4.2],a:[9.8,-4.1],yaw:-PI/2},{r:[13.15,30,-9,4],d:[1,0],vers:'f_rue',p:[0,-5.7],a:[0,-4.6],yaw:PI},{r:[-6,6,-30,-2.95],d:[0,-1],vers:'f_quais',p:[-10.1,-2.9],a:[-8.9,-2.9],yaw:PI/2},M_(0,15.6,'palais',2.4,BAS)],spectres:{maitre:1}},
  palais:{...IN,soleil:[-.40,-.66,.62],coul:'#a9c0ff',i:1.6,ciel:'#7f8fc8',sol:'#3a3442',hi:.9,li:.7,ex:1.0,om:8,zoom:1.15,marche:1.6,course:3.6,nuit:1,lampes:[[0,1.0,1.6,2.2],[-2.75,.9,1.6,2.2],[2.75,.9,1.6,2.2]],vapeurs:[[0,1.2,1.4,.18]],poussiere:[-5,5,-4,4,.3,5],
   portes:[{r:[-30,30,-30,-3.45],d:[0,-1],vers:'<'}],spectres:{foule:0,l:[[0,-3],[0,0],[0,1]],fixes:[[0,3.55,1.15,0],[-1.5,-.45,,PI],[1.5,-.45,,PI],[-2.5,-1.75,,PI],[2.5,-1.75,,PI],[-3.6,1.0,,PI/2],[3.6,1.0,,-PI/2],[-3.9,2.9,.5,.4],[3.9,2.9,.5,-.4]]}},
  abandon:{...IN,soleil:[.34,-.66,.66],coul:'#a9c0ff',i:1.5,ciel:'#7f95cc',sol:'#3a3442',hi:.95,li:.6,ex:1.0,nuit:1,lampes:[[-1.35,-.55,.45,1.8]],poussiere:[-3.8,3.6,-2,2.9,.3,2.6],portes:[SORTIE],spectres:{foule:0,l:[[-1,1.5],[0,0],[0,-2]],fixes:[[1.45,-.55,,0],[2.6,-1.75,-.25,-PI/2],[-2.7,-1.6,,PI/2+.4]]}},
@@ -102,7 +102,7 @@ export const LIEUX={
    [-6.55,-3.6,5.74,PI/2-.5],[-6.55,-2.7,5.74,PI/2-.2],[-6.6,.3,5.74,PI/2],[6.75,-3.2,5.74,-PI/2+.4],[6.7,-2.1,5.74,-PI/2+.2],[6.7,.6,5.74,-PI/2],[-1.7,8.15,4.02,.15],[-.6,8.15,4.22,-.1],[.9,8.15,4.22,.1],[2.1,8.15,3.95,-.2],[-1.0,16.7,6.0,.1],[.4,16.7,6.05,0],[1.7,16.7,5.9,-.1]]}},
  // les quais, l'eau noire et la ville d'en face
  f_quais:{...NUIT,lampes:[[-11.2,-2.2,2,1.9],[-7.6,-.8,2,1.6],[.6,-.8,2,1.6],[5.4,-.8,2,1.6],[11,-2.2,2,2.2]],
-  portes:[G_(-13.5,'fantomes',[-1,-3.0],[-1,-1.9]),],
+  portes:[G_(-9.9,'fantomes',[-1,-3.0],[-1,-1.9]),],
   spectres:{l:[[-14,-3.6],[-7,-4.2],[0,-3.0],[7,-4.0],[14,-3.4]],fixes:[[-11.6,.5,,0],[-10.7,.5,,0],[9.2,.45,,0],[12.9,.5,,0],[8.8,-1.9,,PI],[10.1,-1.9,,PI-.2],[12.4,-1.8,,PI+.2],[-11.9,-1.8,,PI],[-5.6,7.6,,PI],[-5.1,4.2,,.3],[-1.4,.6,,PI],[-.7,.65,,PI-.2],[-2.6,5.6,-.68,0],[4.0,4.15,-.68,.4],[11.4,6.4,-.68,-.3]]}},
  // la gare perchée, le train de nuit à quai
  f_gare:{...NUIT,lampes:[[-9.4,-2.6,2.4,2.0],[-3.1,-2.6,2.4,2.0],[3.1,-2.6,2.4,2.0],[9.4,-2.6,2.4,2.0],[0,1.2,1.6,2.6]],
@@ -112,4 +112,4 @@ export const LIEUX={
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
 
-{const M=new Set(["palais", "f_quais", "f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["f_gare", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
