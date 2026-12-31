@@ -50,12 +50,12 @@ export const LIEUX={
   gens:[{k:'moineau',x:6.6,y:-2.6,a:-.4,s:.9},{k:'grenouille',x:-4.6,y:-2.2,a:.5,s:.95},{k:'renard',m:'va',v:1.0,l:[[9.6,-4.1],[5.4,-4.2],[3.0,-4.0]]}],
   gardiens:[['vert',-7.4,-2.6,1.0,1.0],['or',8.6,-2.0,.8,.9]]},
  magie1:{...MAGIE,
-  portes:[{r:[-30,30,-30,-7.7],d:[0,-1],vers:'foret',p:[.35,6.3],a:[.3,5.2],yaw:0},{r:[-1.6,2.4,7.2,30],d:[0,1],vers:'magie2',p:[.6,-7.0],a:[.2,-5.9],yaw:PI}],
-  flammes:[[-.2,-7.0],[-1.2,-5.8],[-3.6,-4.2],[-3.2,-1.8],[-.4,-.6],[1.6,.8],[1.2,3.0],[.2,5.4],[.4,7.4]],
+  portes:[{r:[-30,30,-30,-5.25],d:[0,-1],vers:'foret',p:[.35,6.3],a:[.3,5.2],yaw:0},{r:[-1.6,2.4,7.2,30],d:[0,1],vers:'magie2',p:[.2,-4.7],a:[.2,-3.6],yaw:PI}],
+  flammes:[[-1.4,-5.4],[-3.6,-4.2],[-3.2,-1.8],[-.4,-.6],[1.6,.8],[1.2,3.0],[.2,5.4],[.4,7.4]],
   gardiens:[['bleu',3.2,-3.0,1.1,1.2],['violet',-6.4,-3.4,.9,1.0],['vert',4.4,-5.6,.75,.9]]},
  magie2:{...MAGIE,coul:'#ffe6bc',i:2.3,ciel:'#a4bdb6',brume:[.26,.34,.31,22,24,.88],
-  portes:[{r:[-30,30,-30,-7.0],d:[0,-1],vers:'magie1',p:[.4,6.8],a:[.3,5.6],yaw:0},{r:[-1.0,1.0,3.9,30],d:[0,1],vers:'sanctuaire',p:[-.4,-6.0],a:[-1.1,-5.2],yaw:PI}],
-  flammes:[[.5,-6.6],[.1,-5.4],[.3,-3.0],[.2,-1.0]],
+  portes:[{r:[-30,30,-30,-4.45],d:[0,-1],vers:'magie1',p:[.4,6.9],a:[.3,5.8],yaw:0},{r:[-1.0,1.0,3.9,30],d:[0,1],vers:'sanctuaire',p:[-.4,-6.0],a:[-1.1,-5.2],yaw:PI}],
+  flammes:[[.3,-4.4],[.1,-3.6],[.3,-2.0],[.2,-.3]],
   gardiens:[['violet',-5.0,-4.0,1.05,1.1],['corail',4.8,-3.8,.9,1.0]]},
  maison_ext:{soleil:[-.62,-.50,.42],coul:'#ffca92',i:3.7,ciel:'#a9bbd4',sol:'#6c6442',hi:1.05,li:0,ex:.95,ombre:1,vent:1,marche:1.7,course:4.6,zoom:1.2,om:9,brume:[.40,.37,.32,21,30,.75],
   petales:[-4,9,-8,3,0,5],feuilles:1,vapeurs:[[.95,.25,6.05,1]],
@@ -74,10 +74,10 @@ export const LIEUX={
  echoppe:{...IN,lampes:[[-2.75,-.55,.4,1.5]],feu:[-2.8,-.55,.25,.10],niveaux:mezz,echelles:[{...echMezz,de:0,a:1}],portes:[porteInt('bourg',[7.85,6.6],[7.85,5.7])],
   gens:[{k:'potier',x:-.3,y:.52,a:0},{k:'fermiere',x:.75,y:1.25,a:2.7},{k:'gamin',x:-1.55,y:-1.75,a:2.4}]},
  foret:{soleil:[-.20,-.40,.78],coul:'#ffe0b4',i:2.5,ciel:'#b4c8c0',sol:'#4a4a36',hi:1.10,li:0,ex:.92,ombre:.75,vent:.7,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.32,.38,.32,22,20,.92],feuilles:.6,petales:[-12,12,-8,6,0,6],poussiere:[-11,11,-7,5,.3,5],vapeurs:[],
-  portes:[G_(-10.95,'b_temple',[12.4,-4.8],[11.3,-4.6]),{r:[10.95,30,-9,0],d:[1,0],vers:'riviere',p:[-10.9,-4.2],a:[-9.8,-4.0],yaw:PI/2},{r:[-1.4,2.2,6.6,30],d:[0,1],vers:'magie1',p:[-.1,-7.2],a:[-1.0,-6.1],yaw:PI}],gardiens:[['or',-4.6,-1.6,1.1,1.1],['violet',7.8,-4.6,.8,.9]],flammes:[[-1.0,-3.4],[.2,-1.6],[.6,1.0],[.3,3.6],[.35,6.0]],
+  portes:[G_(-10.95,'b_temple',[12.4,-4.8],[11.3,-4.6]),{r:[10.95,30,-9,0],d:[1,0],vers:'riviere',p:[-10.9,-4.2],a:[-9.8,-4.0],yaw:PI/2},{r:[-1.4,2.2,6.6,30],d:[0,1],vers:'magie1',p:[-1.2,-5.4],a:[-2.0,-4.6],yaw:PI}],gardiens:[['or',-4.6,-1.6,1.1,1.1],['violet',7.8,-4.6,.8,.9]],flammes:[[-1.0,-3.4],[.2,-1.6],[.6,1.0],[.3,3.6],[.35,6.0]],
   gens:[{k:'renard',x:5.9,y:-2.35,a:.5},{k:'moineau',x:3.3,y:-1.75,a:-.4,s:.9},{k:'bucheron',m:'va',v:.9,l:[[-6.6,-3.5],[-3.2,-3.9],[.4,-2.8],[3.6,-3.0]]}]},
  sanctuaire:{soleil:[-.26,-.42,.78],coul:'#ffe0b4',i:2.4,ciel:'#b4c8c0',sol:'#4a4a36',hi:1.10,li:0,ex:.92,ombre:.75,vent:.6,marche:1.7,course:4.6,zoom:1.15,om:10,brume:[.32,.38,.32,26,17,.92],feuilles:.5,petales:[-9,9,-8,5,0,6],poussiere:[-9,9,-7,4,.3,5],feu:[-5.6,-2.6,.2,.12],vapeurs:[[-5.6,-2.6,.55,.6]],
-  portes:[{r:[-30,30,-30,-6.15],d:[0,-1],vers:'magie2',p:[.1,3.4],a:[.1,2.6],yaw:0}],ermite:{x:-3.0,y:-2.3,a:.55}},
+  portes:[{r:[-30,30,-30,-6.15],d:[0,-1],vers:'magie2',p:[.1,4.2],a:[.1,3.1],yaw:0}],ermite:{x:-3.0,y:-2.3,a:.55}},
  animaux:{soleil:[-.40,-.40,.66],coul:'#ffd2a0',i:2.6,ciel:'#aebccb',sol:'#54493a',hi:1.05,li:0,ex:.95,ombre:.8,vent:.6,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.36,.36,.29,23,19,.90],feuilles:.6,petales:[-12,12,-8,5,0,6],poussiere:[-11,11,-7,4,.3,5],feu:[2.9,-1.4,.3,.14],vapeurs:[[2.9,-1.4,.5,.9],[8.92,1.6,3.2,.8]],
   portes:[G_(-11.2,'cascade',[10.9,-4.1],[9.8,-4.2]),D_(11.2,'a_etang',[-11.1,-4.6],[-10,-4.7]),M_(-10.85,.15,'terrier',.7),M_(7.8,-.1,'terrier',.7),M_(13.5,-.05,'terrier',.7),{...M_(-3.22,1.45,'terrier',.5),n:1,ret:{p:[-3.22,1.2],a:null,et:1}},{...M_(.77,2.68,'terrier',.5),n:2,ret:{p:[.77,2.45],a:null,et:2}}],
   niveaux:[{z:2.831,sol:[[-4.42,1.10,.80,1.74],[-.25,1.10,.80,2.10],[3.32,5.95,1.97,2.98]],pont:[[.62,1.72,3.75,2.72,.40,.10,.26]]},{z:5.581,sol:[[-.78,2.28,2.16,2.98]]}],
@@ -103,4 +103,4 @@ export const LIEUX={
 for(const n of['fantomes','f_rue','f_quais','f_gare'])LIEUX[n+'_j']={...LIEUX[n],...JOUR,spectres:{...LIEUX[n].spectres,k:n}};
 for(const n in LIEUX)LIEUX[n].portes=LIEUX[n].portes.filter(p=>p.vers=='<'||LIEUX[p.vers]);
 
-{const M=new Set(["b_canal", "b_temple", "a_etang", "a_marche", "foyer", "terrier", "temple", "magie1", "magie2", "abandon", "f_quais", "f_gare", "fantomes_j", "f_rue_j", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
+{const M=new Set(["b_canal", "b_temple", "a_etang", "a_marche", "foyer", "terrier", "temple", "abandon", "f_quais", "f_gare", "fantomes_j", "f_rue_j", "f_quais_j", "f_gare_j"]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}
