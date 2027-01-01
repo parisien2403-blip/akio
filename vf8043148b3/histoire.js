@@ -63,6 +63,7 @@ export function makeHistoire(d){
   async function prepare(s){const L=H.fini?APRES:(s.acteurs||[]);acteurs=L.map((a,i)=>({b:(i*.37+.21)%1,ph:i*1.7,mv:0,lk:0,s:1,...a,a0:a.a??0,a:a.a??0,i:0,g:0}));if(V_()&&E().cie){acteurs.push({l:'*',k:'hane',suit:1,s:1,b:.4,ph:0,mv:0,lk:0,a:0,a0:0,x:0,y:0})}
     for(const a of acteurs){for(const k of[a.k,a.kj])if(k)troupe(k,a.f)}const t0=Date.now();while(acteurs.some(a=>!troupe(a.k,a.f).pret)&&Date.now()-t0<6000)await new Promise(r=>setTimeout(r,60))}
   const ici=a=>a.l=='*'||a.l==nu(lieu());
+  H.gens=()=>acteurs.filter(a=>ici(a)&&!a.suit&&a.x!==undefined);
   H.dessine=dt=>{for(const k in TR)TR[k].p.begin();const t=W.U.time.value;
     for(const a of acteurs){if(!ici(a))continue;if(a.suit){if(H.lin&&H.lin.x!==undefined)continue;a.x=li.x;a.y=li.y;a.a=li.yaw;a.v_=li.v;a.ph+=dt*li.v*5.2;a.mv=Math.min(1,li.v/.8);if(li.at>0)continue}
       else if(a.ronde)ronde(a,dt);else if(a.balaie){a.a=a.a0+Math.sin(t*.55+a.b*6)*a.balaie;a.mv=0}
