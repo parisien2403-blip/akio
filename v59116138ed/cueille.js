@@ -1,0 +1,15 @@
+// Ce que la nature laisse au bord du chemin : toujours aux mêmes endroits ; ce qu'on cueille repousse le lendemain
+import {SON} from './sons.js';
+import {COINS,pousse,plante,prepare} from './semis.js';
+const MOT={champignons:'Encore pleins de rosée.',chataignes:'Tombées cette nuit.',prunes:'Juste assez mûres.',herbes:'Ça sent bon jusque dans les manches.',miel:'Un rayon tombé de l’arbre. Les abeilles sont parties.',crabe:'Il pince, mais moins vite qu’Akio.',lotus:'Il faut tirer fort.',bambou:'Elles sortent à peine de terre.',kaki:'Sous l’arbre, il n’y avait qu’à se baisser.',poire:'Une branche trop lourde.',mandarine:'Oubliées par les singes.',piment:'Attention aux yeux.',peche:'Tièdes de soleil.',radis:'Celui-là n’était à personne.'},VERBE={champignons:'Cueillir',herbes:'Cueillir',lotus:'Cueillir',piment:'Cueillir',bambou:'Déterrer',radis:'Arracher',crabe:'Attraper'};
+export function makeCueille(d){const{scene,me,bout,temps,cu}=d;let pris={},jour=0,L=[],vu=null,ph=-1;const nu=n=>n.replace(/_j$/,'');
+  const vide=()=>{for(const o of L)scene.remove(o.g);L=[]},pose=l=>{vide();const n=nu(l.n);(COINS[n]||[]).forEach(([k,x,y],i)=>{const g=pousse(k,cu);if(!g)return;plante(g,l,x,y);scene.add(g);L.push({k,x,y,i,n,g,t:0,parti:(pris[n]||[]).includes(i)});g.visible=!L[L.length-1].parti})};
+  const C={prepare:n=>prepare((COINS[nu(n)]||[]).map(o=>o[0])),
+    maj(dt){const l=d.lieu(),n=nu(l.n);if(ph>=0&&temps.phase==0&&ph!=0){jour++;pris={};vu=null}ph=temps.phase;if(vu!==l){vu=l;pose(l)}
+      for(const o of L){const u=o.g.material.uniforms;if(o.part>0){o.part-=dt*3.4;u.op.value=Math.max(0,o.part);o.g.scale.setScalar(.6+.4*Math.max(0,o.part));if(o.part<=0){o.g.visible=false;u.op.value=1;o.g.scale.setScalar(1)}}
+        if(o.g.visible&&!(o.part>0)&&!(me.n||0)){const x=me.x-o.x,y=(me.y-o.y)*1.5,q=Math.hypot(x,y),r=o.g.userData.r;if(q<r&&q>.01)d.pousse(o.x+x/q*r,o.y+y/q*r/1.5)}}},
+    // l'histoire a besoin d'une pousse précise : elle est là, même cueillie le matin
+    remet(n,i){const q=pris[n];if(q&&q.includes(i)){pris[n]=q.filter(j=>j!==i);const o=L.find(o=>o.n==n&&o.i==i);if(o){o.parti=false;o.part=0;o.g.visible=true}}},
+    prend(n,i){(pris[n]||=[]).includes(i)||pris[n].push(i);const o=L.find(o=>o.n==n&&o.i==i);if(o&&!o.parti){o.parti=true;o.part=1}SON.joue('pas_herbe'+(1+(Math.random()*6|0)),.3)},
+    pres(){if(!d.actif())return null;let b=null,m=1.05;for(const o of L){if(o.parti)continue;const D=Math.hypot(me.x-o.x,me.y-o.y);if(D<m){m=D;b=o}}if(!b||d.garde&&d.garde(b.n,b.i))return null;const o=b;return{x:o.x,y:o.y,lib:VERBE[o.k]||'Ramasser',geste:()=>{const ob=bout.objets[o.k];if(!ob||o.k=='baton'){C.prend(o.n,o.i);d.aide('Du bois sec pour le foyer.');return d.sauver()}if((bout.sac[o.k]||0)>=9)return d.aide('Le sac en est déjà plein.');C.prend(o.n,o.i);bout.prend(o.k);d.aide(`${ob.n}. ${MOT[o.k]||''}`);d.sauver()}}},
+    garde:()=>({j:jour,p:pris}),reprise(g){pris={};jour=0;if(g){jour=g.j|0;for(const n in g.p||{})pris[n]=(g.p[n]||[]).filter(i=>COINS[n]&&COINS[n][i])}vu=null},get L(){return L}};return C}

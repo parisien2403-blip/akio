@@ -21,9 +21,9 @@ A:… Je crois. J'avais ton âge. Il y a des choses que je ne sais plus si je m'
 L:Alors invente-m'en d'autres.
 A:Viens. On rentre avant la nuit.`},
 {id:'1b2',but:'Ramasse de quoi faire le feu et la soupe',l:'maison_ext',trouve:[
- {l:'maison_ext',x:5.0,y:-1.2,m:'baton',lib:'Ramasser',dit:`L:Du bois sec ! Enfin… du bois.\nA:Il est mouillé d'un côté.\nL:Alors on brûlera l'autre.`},
- {l:'maison_ext',x:3.6,y:-3.4,m:'herbes',lib:'Cueillir',dit:`A:De la ciboule sauvage. Frotte la tige et sens. Si ça ne sent pas l'oignon, tu n'y touches pas.\nL:Qui t'a appris ça ?\nA:Personne. J'ai été malade deux fois.`},
- {l:'maison_ext',x:-2.6,y:-3.6,m:'champignons',lib:'Cueillir',dit:`L:Un champignon ! Il a un chapeau, comme nous.\nA:Et comme nous, il vaut mieux savoir qui c'est avant de l'inviter à table.\nL:Celui-là est gentil. Il sent la noisette.\nA:… C'est vrai. Prends-le.`}]},
+ {l:'maison_ext',x:.19,y:-4.28,c:2,m:'baton',lib:'Ramasser',dit:`L:Du bois sec ! Enfin… du bois.\nA:Il est mouillé d'un côté.\nL:Alors on brûlera l'autre.`},
+ {l:'maison_ext',x:4.61,y:-1.46,c:1,m:'herbes',lib:'Cueillir',dit:`A:De la ciboule sauvage. Frotte la tige et sens. Si ça ne sent pas l'oignon, tu n'y touches pas.\nL:Qui t'a appris ça ?\nA:Personne. J'ai été malade deux fois.`},
+ {l:'maison_ext',x:-2.77,y:-3.74,c:0,m:'champignons',lib:'Cueillir',dit:`L:Un champignon ! Il a un chapeau, comme nous.\nA:Et comme nous, il vaut mieux savoir qui c'est avant de l'inviter à table.\nL:Celui-là est gentil. Il sent la noisette.\nA:… C'est vrai. Prends-le.`}]},
 {id:'1c',but:'Rapporte le poisson à la maison',ht:['maison_ext',2],l:'maison_int',t:1.3,dit:`
 L:Raconte encore. Le temps d'avant.
 A:Tu le connais par cœur.
@@ -102,8 +102,8 @@ L:On va les ramasser !
 A:… On va les ramasser.`},
 {id:'2d',but:'Ramasse les trois sacs de riz',l:'chemin',trouve:[
  {l:'chemin',x:-6.6,y:-4.1,m:'rizsac',lib:'Ramasser',dit:`L:Un ! Il est lourd comme toi le matin.`},
- {l:'chemin',x:4.2,y:-3.5,m:'rizsac',lib:'Ramasser',dit:`A:Celui-là est ouvert. Il y a autre chose que du riz dedans.\nL:Des graines de tournesol ? Qui mange ça, au village ?\nA:Personne. Personne au village.`},
- {l:'chemin',x:9.3,y:-4.3,m:'rizsac',lib:'Ramasser',dit:`L:Et trois ! Il y a un moineau assis dessus. Il dit que c'est à lui.\nA:Lin. Tu ne parles pas au moineau.\nL:Il a commencé.`}]},
+ {l:'chemin',x:2.57,y:-4.2,m:'rizsac',lib:'Ramasser',dit:`A:Celui-là est ouvert. Il y a autre chose que du riz dedans.\nL:Des graines de tournesol ? Qui mange ça, au village ?\nA:Personne. Personne au village.`},
+ {l:'chemin',x:8.67,y:-3.11,m:'rizsac',lib:'Ramasser',dit:`L:Et trois ! Il y a un moineau assis dessus. Il dit que c'est à lui.\nA:Lin. Tu ne parles pas au moineau.\nL:Il a commencé.`}]},
 {id:'2e',but:'Rends les sacs au charretier',l:'chemin',p:[-1,-2.6],r:2.2,gain:5,dit:`
 charretier:Les trois ! Et fermés, avec ça. Enfin… presque tous.
 A:Les graines de tournesol, c'est pour qui ?
@@ -317,7 +317,7 @@ A:Reste ici. Je fais le tour de la maison.`},
 {id:'3b',but:'Fais le tour de la maison',lin:0,l:'maison_ext',trouve:[
  {l:'maison_ext',x:-.5,y:-2.42,m:'plume',lib:'Examiner',dit:`A:La même qu'hier. Plantée au même endroit, toute droite.\nA:On dirait qu'on l'a enfoncée avec soin. Comme on plante un bâton pour tenir une fleur.`},
  {l:'maison_ext',x:-4.15,y:-2.9,m:'plume',lib:'Examiner',dit:`A:Une deuxième, près du sentier de la rivière. Et des pas autour. Petits. Des pas de gamin.\nA:Ce n'est pas un soldat qui a fait ça.`},
- {l:'maison_ext',x:5.4,y:-3.6,m:'plume',lib:'Examiner',dit:`A:Trois. Elles font une ligne. Elles partent de la porte et elles s'éloignent, vers les bois.\nA:Comme pour montrer un chemin.`}],puis:`
+ {l:'maison_ext',x:4.7,y:-3.2,m:'plume',lib:'Examiner',dit:`A:Trois. Elles font une ligne. Elles partent de la porte et elles s'éloignent, vers les bois.\nA:Comme pour montrer un chemin.`}],puis:`
 A:Une ligne qui part de chez nous… Ce n'est pas une menace. C'est…`,fx:'cri'},
 {id:'3c',but:'Lin a crié. Cours à la rivière !',non:'Lin a crié, du côté de l’eau !',linA:['peche',1.0,-.9,2.9],l:'peche',p:[1,-1],r:3.6,cache:0,calme:/peche/,acteurs:[{l:'peche',k:'corbeau_chef',x:1.9,y:-.1,a:.1,s:1.2},{l:'peche',k:'corbeau_hache',x:3.1,y:-1.6,a:-.5,s:1.14},{l:'peche',k:'corbeau_hache',x:-.9,y:-.3,a:.5,s:1.14},{l:'peche',k:'corbeau_lame',x:-2.4,y:-1.4,a:.9,s:.86}],dit:`
 A:LIN !
@@ -488,8 +488,8 @@ K:Il ne veut pas de mal à ta sœur. Il veut qu'elle pose une question à sa pla
 A:Il me manque une leçon.
 K:La plus longue. Redescends au ruisseau, là où les flammes t'ont trouvé. Cette fois, ce sont elles qui te posent une question.`},
 {id:'4g2',but:'Cherche de quoi dîner autour de l’Arbre-Mère',l:'sanctuaire',trouve:[
- {l:'sanctuaire',x:.9,y:-4.3,m:'champignons',lib:'Cueillir',dit:`K:Prends les bruns. Les blancs sont pour les gens que je n'aime pas.\nA:Vous en avez déjà servi ?\nK:Une fois. À un percepteur. Il a parlé trois jours avec ses chaussures. Il allait beaucoup mieux, après.`},
- {l:'sanctuaire',x:-4.9,y:-4.0,m:'radis',lib:'Arracher',dit:`A:Il y a un nom gravé sur ce piquet. « Ren ».\nK:C'est son radis. Ton père est venu planter ça quand tu es né. Il disait qu'un enfant, il faut le nourrir de partout.\nA:Il repousse tout seul ?\nK:Tous les ans. Je n'ai rien à faire. Je crois que c'est lui qui s'en occupe.`}],puis:`
+ {l:'sanctuaire',x:5.75,y:-1.35,c:0,m:'champignons',lib:'Cueillir',dit:`K:Prends les bruns. Les blancs sont pour les gens que je n'aime pas.\nA:Vous en avez déjà servi ?\nK:Une fois. À un percepteur. Il a parlé trois jours avec ses chaussures. Il allait beaucoup mieux, après.`},
+ {l:'sanctuaire',x:-2.62,y:-1.83,c:1,m:'radis',lib:'Arracher',dit:`A:Il y a un nom gravé sur ce piquet. « Ren ».\nK:C'est son radis. Ton père est venu planter ça quand tu es né. Il disait qu'un enfant, il faut le nourrir de partout.\nA:Il repousse tout seul ?\nK:Tous les ans. Je n'ai rien à faire. Je crois que c'est lui qui s'en occupe.`}],puis:`
 K:Mange. Et pendant que tu as la bouche pleine, écoute.
 K:Tu te demandes si ta sœur aurait été prise, si tu avais mieux dormi. Mieux couru. Mieux deviné.
 A:… Oui.
@@ -605,9 +605,9 @@ hibou:Hou… Une chose, louveteau. Ils sont passés quarante. Le lendemain, un s
 A:Un corbeau, tout seul ?
 faucon:Il sème des plumes. Exprès. Comme s'il voulait qu'on le trouve, et pas qu'on le trouve. Les jeunes sont comme ça.`},
 {id:'5d',but:'Suis les plumes noires',l:'mort1',trouve:[
- {l:'mort1',x:-3.2,y:-4.4,m:'plume',lib:'Examiner',dit:`A:Plantée toute droite. Comme chez nous.`},
- {l:'mort1',x:1.4,y:-3.6,m:'plume',lib:'Examiner',dit:`A:Il y a une tache, sur celle-là. Du sang. Il est blessé.`},
- {l:'mort1',x:5.2,y:-4.4,m:'plume',lib:'Examiner',dit:`A:Des petits pas. Les mêmes qu'autour de la maison. C'est lui. C'est lui qui a planté la première.`}]},
+ {l:'mort1',x:-3.2,y:-3.4,m:'plume',lib:'Examiner',dit:`A:Plantée toute droite. Comme chez nous.`},
+ {l:'mort1',x:.7,y:-2.7,m:'plume',lib:'Examiner',dit:`A:Il y a une tache, sur celle-là. Du sang. Il est blessé.`},
+ {l:'mort1',x:4.9,y:-3.1,m:'plume',lib:'Examiner',dit:`A:Des petits pas. Les mêmes qu'autour de la maison. C'est lui. C'est lui qui a planté la première.`}]},
 {id:'5e',but:'Approche-toi du corbeau blessé',l:'mort1',p:[8.4,-3.4],r:2.0,acteurs:[{l:'mort1',k:'hane',x:8.4,y:-2.9,a:-.4,bas:2}],dit:`
 N:Un jeune corbeau, adossé à la vieille lanterne. Pas d'armure : une vieille tunique rapiécée, trop grande pour lui, et une plume claire plantée dans ses cheveux.
 H:N'approche pas ! J'ai une lame !
@@ -721,9 +721,9 @@ A:Une ville. Une vraie ville.
 A:Il y a quelqu'un ?
 N:Le vent tourne une page, quelque part. Des herbes poussent entre les pavés. Les portes sont ouvertes, comme si tout le monde venait de sortir.`},
 {id:'6b',but:'Cherche qui vivait ici',l:'fantomes',trouve:[
- {l:'fantomes',x:-5.4,y:-1.6,m:'bol',lib:'Examiner',dit:`A:Un bol, avec un trou rebouché à la laque et à l'or.\nA:« Ce qui a été cassé n'a pas à se cacher. » Le potier du bourg dit la même chose.`},
- {l:'fantomes',x:3.1,y:-1.9,m:'etoffe',lib:'Examiner',dit:`A:Un bonnet d'enfant. Il y a deux trous, en haut. Ourlés avec soin.\nA:Pour laisser passer des oreilles.`},
- {l:'fantomes',x:8.6,y:-1.5,m:'peigne',lib:'Examiner',dit:`A:Un peigne de buis. Le même que le mien. La même encoche, la même main qui l'a taillé.\nA:C'est ici. C'est ici qu'ils sont venus. Tous ceux qu'on a tués.`}],puis:`
+ {l:'fantomes',x:-5,y:-.5,m:'bol',lib:'Examiner',dit:`A:Un bol, avec un trou rebouché à la laque et à l'or.\nA:« Ce qui a été cassé n'a pas à se cacher. » Le potier du bourg dit la même chose.`},
+ {l:'fantomes',x:3.1,y:-.6,m:'etoffe',lib:'Examiner',dit:`A:Un bonnet d'enfant. Il y a deux trous, en haut. Ourlés avec soin.\nA:Pour laisser passer des oreilles.`},
+ {l:'fantomes',x:7.2,y:-.4,m:'peigne',lib:'Examiner',dit:`A:Un peigne de buis. Le même que le mien. La même encoche, la même main qui l'a taillé.\nA:C'est ici. C'est ici qu'ils sont venus. Tous ceux qu'on a tués.`}],puis:`
 A:« Une ville où il ne fait jamais jour. » C'est ce qu'elle a dit, la dame de la rivière.
 A:Alors il faut que j'attende la nuit.`},
 {id:'6c',but:'Assieds-toi au pied des marches et attends la nuit',l:'fantomes',trouve:[{l:'fantomes',x:0,y:-.6,m:'',lib:'Attendre la nuit',dit:`
@@ -788,7 +788,7 @@ Z:C'est gentil. Mais c'est une lanterne sans nom. On ne peut pas rentrer, avec u
 2 A:… Oui. Tu as raison. Alors je vais le chercher.
 Z:Il y a quelqu'un qui le sait. Je l'entends, la nuit, qui le dit. Il le dit très doucement, comme si ça lui faisait mal. Ça vient du grand palais noir.`}]},
 {id:'6f',but:'Retrouve trois choses que tes parents aimaient',l:'f_rue',trouve:[
- {l:'f_quais',x:4.2,y:-2.4,m:'poisson',lib:'Regarder',dit:`
+ {l:'f_quais',x:4.2,y:-1.2,m:'poisson',lib:'Regarder',dit:`
 N:Un panier de pêcheur, au bord de l'eau noire. Les poissons dedans sont en lumière.
 N:Sur l'anse, des encoches. Une par jour. Et une plus grande, avec deux mots gravés : « Lin. Trois kilos. »
 A:Il pesait Lin dans le panier à poissons.
