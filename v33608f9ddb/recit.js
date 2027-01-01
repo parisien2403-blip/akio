@@ -851,7 +851,7 @@ A:Lin aurait collé son nez à la vitre.
 N:En face de lui, un vieux monsieur transparent lui tend une moitié de mandarine. Elle ne pèse rien. Il la prend quand même, et il dit merci.
 A:Une grenouille m'avait vu ici. En rêve. Elle a dit que j'avais l'air bien.
 N:C'est vrai, d'ailleurs. Ça ne durera pas. Mais c'est vrai.`},
-{id:'6j',but:'Descends et cherche le vieil empereur, au pied de l’arbre',l:'arbre2',p:[2.9,-1.5],r:2.3,acteurs:[{l:'arbre2',k:'moren',x:3.0,y:-.5,a:-.3,f:1}],dit:`
+{id:'6j',but:'Descends et cherche le vieil empereur, au pied de l’arbre',l:'arbre2',p:[2.9,-1.5],r:2.3,acteurs:[{l:'arbre2',k:'aren',x:3.0,y:-.5,a:-.3,f:.93}],dit:`
 E:Tu es vivant. Tu t'es trompé de train, mon garçon.
 A:Vous êtes Aren. L'empereur du partage.
 E:Ce nom-là me fait honte. Assieds-toi, ou va-t'en, mais ne reste pas debout devant moi. Je ne suis plus l'empereur de personne.
@@ -1091,7 +1091,7 @@ M:« Papa, demain je t'attends. »`}]},
 L:Maintenant je peux l'appeler. J'ai ce qu'il aimait.
 L:Monsieur Aren ? C'est Lin. Votre fils est là. Il ne dort pas.
 N:Les sceaux collés aux piliers se décollent, un par un, et tombent sans bruit. Toutes les flammes de la salle penchent du même côté.`},
-{id:'8d',but:'…',auto:1,t:1.2,l:'k_trone',calme:/k_(trone|chambre)/,acteurs:[{l:'k_trone',k:'moren',x:.15,y:4.72,a:-.3,s:1.12},{l:'k_trone',k:'moren',x:-1.15,y:3.1,a:2.6,s:1.1,f:1}],ames:[['k_trone',-1.1,3.3]],dit:`
+{id:'8d',but:'…',auto:1,t:1.2,l:'k_trone',calme:/k_(trone|chambre)/,acteurs:[{l:'k_trone',k:'moren',x:.15,y:4.72,a:-.3,s:1.12},{l:'k_trone',k:'aren',x:-1.15,y:3.1,a:1.7,s:1.1,f:.93}],ames:[['k_trone',-1.1,3.3]],dit:`
 M:…
 E:Tu as grandi.
 M:Non. Non, tu n'as pas le droit de commencer par ça.
@@ -1203,7 +1203,7 @@ H:Akio ! Regarde ! On me laisse porter des plats ! Les gens me disent « merci �
 A:Et tu réponds quoi ?
 H:« Merci. » Je répète. Mais là, c'est exprès.
 L:Et lui ? Il est tout seul.
-N:Au bout de la table, sur les marches, un homme sans couronne tient un vieux manteau sur ses genoux. Il a de la poussière de pierre plein les mains. Personne ne s'assoit près de lui.
+N:Au bout de la table, sur les marches, un homme sans gardes tient un vieux manteau sur ses genoux. Il a de la poussière de pierre plein les mains. Personne ne s'assoit près de lui.
 N:Personne ne le chasse non plus.
 macaque:…
 macaque:Oh, et puis zut.
