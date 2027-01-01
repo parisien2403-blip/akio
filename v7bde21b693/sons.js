@@ -1,7 +1,7 @@
 // Les bruits du monde : nature, pas, villages, armée. Vrais enregistrements libres de droits (voir s/CREDITS.md)
 const SOLS=['terre','herbe','feuilles','pierre','bois','eau','tatami','pont'],TAU=Math.PI*2;
 // la musique reste devant : fonds de nature et bruits isolés en retrait
-const FOND=.36,ISOL=.55;let ac=null,maitre=null,rev=null;const BUF={},EN={};
+const FOND=.36,ISOL=.55;let ac=null,GE=1,maitre=null,rev=null;const BUF={},EN={};
 const charge=n=>BUF[n]||=fetch('s/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b)).catch(()=>null);
 const al=a=>a[Math.random()*a.length|0],entre=(a,b)=>a+Math.random()*(b-a);
 // boucles : [nom, volume] ; isolés : [liste, volume, attente min, attente max] ; points : [nom, x, y, volume, portée]
@@ -18,9 +18,10 @@ const DED=/^(i_\w+|maison_int|temple|auberge|echoppe|foyer|terrier|palais|abando
 const INTS={i_auberge:'auberge',i_echoppe:'echoppe',i_poissonnerie:'b_canal',i_pecheur:'foyer',i_the:'foyer',i_herboriste:'foyer',i_grenouille:'terrier',i_loutre:'terrier',i_tanuki:'auberge',i_ecureuil:'terrier',i_lapin:'terrier',i_hibou:'terrier'};
 function heure(b,nuit){const A=AMB[b]||AMB[INTS[b]]||{b:[]},I=A.i||[];if(/^k_/.test(b)&&!nuit)return{b:A.b,i:I.filter(q=>q!==COR&&q[0][0]!='corbeaux')};if(!nuit||JOURV[b]||DED.test(b)||/^k_/.test(b))return A;const R=[OIS,FERME,METIER,GENS];return{b:[['nuit',.62],...A.b.filter(q=>q[0]!='foret').map(q=>q[0]=='village'?['village',q[1]*.40]:q)],i:[...I.filter(q=>!R.includes(q)&&q!==BETES&&q!==NUITB),NUITB]}}
 export const SON={
-  init(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();maitre=ac.createGain();maitre.gain.value=0;maitre.connect(ac.destination);maitre.gain.setTargetAtTime(1,ac.currentTime+.2,.8);
+  init(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();maitre=ac.createGain();maitre.gain.value=0;maitre.connect(ac.destination);maitre.gain.setTargetAtTime(GE,ac.currentTime+.2,.8);
     document.addEventListener('visibilitychange',()=>document.hidden?ac.suspend():ac.resume());const r=()=>{if(ac.state!='running'&&!document.hidden)ac.resume()};['pointerup','touchend','keydown'].forEach(e=>addEventListener(e,r,true));for(const s of SOLS)if(s!='eau'&&s!='tatami')for(let i=1;i<7;i++)charge('pas_'+s+i)},
   // un bruit, éventuellement placé dans la largeur de l'image
+  volume(g){GE=g;maitre&&maitre.gain.setTargetAtTime(g,ac.currentTime,.05)},
   joue(n,v=.5,pan=0,r=1){if(!ac)return;charge(n).then(b=>{if(!b||!ac)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=r;g.gain.value=v;s.connect(g);if(ac.createStereoPanner&&pan){const p=ac.createStereoPanner();p.pan.value=Math.max(-.9,Math.min(.9,pan));g.connect(p);p.connect(maitre)}else g.connect(maitre);s.start()})},
   lieu(n,nuit=SON.nuit){SON.nuit=nuit;if(!ac)return;const j=/_j$/.test(n),b=n.replace(/_j$/,''),A=j&&JOURV[b]?{b:[['vent',.55],['foret',.30]],i:[COR]}:heure(b,nuit);SON.a=A;SON.t=(A.i||[]).map(q=>entre(q[2]*.4,q[3]*.7));const v={};for(const[k,x]of A.b)v[k]=x*FOND;
     for(const k in EN)if(!v[k]){const e=EN[k];delete EN[k];e.mort=1;if(e.g){e.g.gain.cancelScheduledValues(0);e.g.gain.setTargetAtTime(0,ac.currentTime,.45);setTimeout(()=>{try{e.s.stop()}catch(_){}},2600)}}
