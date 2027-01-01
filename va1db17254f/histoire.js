@@ -58,20 +58,18 @@ export function makeHistoire(d){
     async depart(){SON.joue('train2',.34);acteurs=[];await pause(2200);d.ames(null)}};
   // ---------- les personnages du récit
   const TR={};let acteurs=[];const gr=new T.Group();scene.add(gr);
-  const troupe=(k,f)=>TR[k+(f?'*':'')]||=(()=>{const g=new T.Group(),p=new Peuple(g,{[k]:4});gr.add(g);const o={p,pret:false};p.charge().then(()=>{if(f)g.traverse(m=>{if(m.material)spectral(m.material);m.castShadow=false});o.pret=true});return o})();
-  const HE={};const revenant=k=>HE[k]||=(()=>{const c=d.parent(k);c.root.traverse(m=>{if(m.isMesh||m.isSkinnedMesh){spectral(m.material);m.castShadow=false}});gr.add(c.root);return c})();
+  const troupe=(k,f)=>TR[k+(f?'*':'')]||=(()=>{const g=new T.Group(),p=new Peuple(g,{[k]:4});gr.add(g);const o={p,pret:false};p.charge().then(()=>{if(f)g.traverse(m=>{if(m.material)spectral(m.material,f);m.castShadow=false});o.pret=true});return o})();
   // ce qu'il faut charger et poser pour l'étape
   async function prepare(s){const L=H.fini?APRES:(s.acteurs||[]);acteurs=L.map((a,i)=>({b:(i*.37+.21)%1,ph:i*1.7,mv:0,lk:0,s:1,...a,a0:a.a??0,a:a.a??0,i:0,g:0}));if(V_()&&E().cie){acteurs.push({l:'*',k:'corbeau_lame',kj:'archer',suit:1,s:.86,b:.4,ph:0,mv:0,lk:0,a:0,a0:0,x:0,y:0})}
-    for(const a of acteurs){if(a.heros)revenant(a.heros);else for(const k of[a.k,a.kj])if(k)troupe(k,a.f)}const t0=Date.now();while(acteurs.some(a=>!a.heros&&!troupe(a.k,a.f).pret)&&Date.now()-t0<6000)await new Promise(r=>setTimeout(r,60))}
+    for(const a of acteurs){for(const k of[a.k,a.kj])if(k)troupe(k,a.f)}const t0=Date.now();while(acteurs.some(a=>!troupe(a.k,a.f).pret)&&Date.now()-t0<6000)await new Promise(r=>setTimeout(r,60))}
   const ici=a=>a.l=='*'||a.l==nu(lieu());
-  H.dessine=dt=>{for(const k in TR)TR[k].p.begin();for(const k in HE)HE[k].root.visible=false;const t=W.U.time.value;
+  H.dessine=dt=>{for(const k in TR)TR[k].p.begin();const t=W.U.time.value;
     for(const a of acteurs){if(!ici(a))continue;if(a.suit){if(H.lin&&H.lin.x!==undefined)continue;a.x=li.x;a.y=li.y;a.a=li.yaw;a.v_=li.v;a.ph+=dt*li.v*5.2;a.mv=Math.min(1,li.v/.8);if(li.at>0)continue}
       else if(a.ronde)ronde(a,dt);else if(a.balaie){a.a=a.a0+Math.sin(t*.55+a.b*6)*a.balaie;a.mv=0}
-      const D=Math.hypot(me.x-a.x,me.y-a.y),z=haut(a.x,a.y),w=ang(Math.atan2(me.x-a.x,-(me.y-a.y))-a.a);if(!a.garde&&!a.suit){if(D<2.6&&Math.abs(w)<2.4)a.a=ang(a.a+w*Math.min(1,dt*2.2));else a.a=ang(a.a+ang(a.a0-a.a)*Math.min(1,dt*1.2))}
+      const D=Math.hypot(me.x-a.x,me.y-a.y),z=haut(...(a.sol||[a.x,a.y])),w=ang(Math.atan2(me.x-a.x,-(me.y-a.y))-a.a);if(!a.garde&&!a.suit){if(D<2.6&&Math.abs(w)<2.4)a.a=ang(a.a+w*Math.min(1,dt*2.2));else a.a=ang(a.a+ang(a.a0-a.a)*Math.min(1,dt*1.2))}
       a.lk+=((D<3.6&&Math.abs(w)<1.7&&!a.garde?Math.max(-.9,Math.min(.9,w)):0)-a.lk)*Math.min(1,dt*3);
-      if(a.heros){const c=revenant(a.heros);c.root.visible=true;c.st.idl=null;c.st.it=6;c.update(dt,V(a.x,z+.04+.025*Math.sin(t*1.3+a.b*9),-a.y),a.a,0,0,0,a.lk);c.root.scale.setScalar(a.heros=='mere'?1.05:1.16)}
-      else{const k=a.kj&&!temps.nuit?a.kj:a.k,q=troupe(k,a.f);if(q.pret)q.p.put(k,D<4?3:9,a.x,z+(a.f?.05+.03*Math.sin(t*1.2):0)+Math.abs(Math.cos(a.ph))*.024*a.mv-(a.bas?.16:0),-a.y,a.a,a.s,{ph:a.ph,mv:a.mv,b:a.b,look:a.lk,nod:.05*Math.max(0,Math.sin(t*1.4+a.b*40))+(a.bas?.25:0),br:.05*Math.sin(t*1.1+a.b*30),tilt:a.bas?.16:.03*a.mv,sy:1+.006*Math.sin(t*1.8+a.b*20)})}
-      if(!a.suit&&!a.f&&!a.heros&&D<.44&&D>.01)d.pousse(a.x+(me.x-a.x)*.44/D,a.y+(me.y-a.y)*.44/D)}
+      {const k=a.kj&&!temps.nuit?a.kj:a.k,q=troupe(k,a.f);if(q.pret)q.p.put(k,D<4?3:9,a.x,z+(a.f?.05+.03*Math.sin(t*1.2):0)+Math.abs(Math.cos(a.ph))*.024*a.mv-(a.bas?.16:0),-a.y,a.a,a.s,{ph:a.ph,mv:a.mv,b:a.b,look:a.lk,nod:.05*Math.max(0,Math.sin(t*1.4+a.b*40))+(a.bas?.25:0),br:.05*Math.sin(t*1.1+a.b*30),tilt:a.bas?.16:.03*a.mv,sy:1+.006*Math.sin(t*1.8+a.b*20)})}
+      if(!a.suit&&!a.f&&D<.44&&D>.01)d.pousse(a.x+(me.x-a.x)*.44/D,a.y+(me.y-a.y)*.44/D)}
     for(const k in TR)TR[k].p.end();objets(t);if(ep&&ep.maj3)ep.maj3(dt,t);d.cone(ombres())};
   const ronde=(a,dt)=>{const q=a.ronde,n=q.length;if(a.x===undefined){a.x=q[0][0];a.y=q[0][1];a.j=1;a.sg=1;a.p_=0}if(a.p_>0){a.p_-=dt;a.mv+=(0-a.mv)*Math.min(1,dt*6);const c=q[a.j];if(a.p_<.9){const w=Math.atan2(c[0]-a.x,-(c[1]-a.y));a.a=ang(a.a+ang(w-a.a)*Math.min(1,dt*4))}return}const c=q[a.j],dx=c[0]-a.x,dy=c[1]-a.y,D=Math.hypot(dx,dy);if(D<.1){if(a.tour)a.j=(a.j+1)%n;else{if(a.j+a.sg<0||a.j+a.sg>=n)a.sg*=-1;a.j+=a.sg}a.p_=a.tour?.5:2.2;return}a.x+=dx/D*a.v*dt;a.y+=dy/D*a.v*dt;a.a=ang(a.a+ang(Math.atan2(dx,-dy)-a.a)*Math.min(1,dt*5));a.ph+=dt*a.v*5.2/a.s;a.mv+=(1-a.mv)*Math.min(1,dt*6)};
   // ---------- passer sans être vu : chaque garde a un champ de vision, la jauge monte tant qu'il nous voit
@@ -153,4 +151,4 @@ export function makeHistoire(d){
   Object.defineProperty(H,'e',{get:()=>V_()?S[H.i].id:99});H.passe=()=>finit();H.epreuve=()=>ep;H.acteurs=()=>acteurs;H.cible=()=>V_()?cible():null;
   return H}
 // une présence : bleue, légère, à demi effacée
-function spectral(m){if(Array.isArray(m))return m.forEach(spectral);if(m.userData.sp)return;m.userData.sp=1;const o=m.onBeforeCompile,k=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';m.onBeforeCompile=(s,r)=>{o&&o.call(m,s,r);const f=s.fragmentShader,i=f.lastIndexOf('}');s.fragmentShader=f.slice(0,i)+`{float e_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(e_>.90)discard;float l_=dot(gl_FragColor.rgb,vec3(.3,.55,.15));gl_FragColor.rgb=mix(vec3(l_)*vec3(.50,.92,1.55),gl_FragColor.rgb,.12)*1.15+vec3(.020,.085,.190);}`+f.slice(i)};m.customProgramCacheKey=()=>k()+'sp';m.needsUpdate=true}
+function spectral(m,f=1){const co=(f<1?f:.12).toFixed(2);if(Array.isArray(m))return m.forEach(x=>spectral(x,f));if(m.userData.sp)return;m.userData.sp=1;const o=m.onBeforeCompile,k=m.customProgramCacheKey?m.customProgramCacheKey.bind(m):()=>'';m.onBeforeCompile=(s,r)=>{o&&o.call(m,s,r);const f=s.fragmentShader,i=f.lastIndexOf('}');s.fragmentShader=f.slice(0,i)+`{float e_=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))));if(e_>${f<1?'2.':'.90'})discard;float l_=dot(gl_FragColor.rgb,vec3(.3,.55,.15));gl_FragColor.rgb=mix(vec3(l_)*vec3(.50,.92,1.55),gl_FragColor.rgb,${co})*1.15+vec3(.020,.085,.190)*${(f<1?.7:1).toFixed(2)};}`+f.slice(i)};m.customProgramCacheKey=()=>k()+'sp'+co;m.needsUpdate=true}

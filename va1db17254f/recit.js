@@ -29,7 +29,7 @@ L:Raconte encore. Le temps d'avant.
 A:Tu le connais par cœur.
 L:Justement. Comme ça je peux vérifier.
 A:Le vieil empereur voulait que les hommes et les animaux partagent tout. Les chemins, l'eau, les fêtes.
-A:Des familles sont nées de ce partage. La nôtre aussi. Papa était un homme, Maman une louve.
+A:Des familles sont nées de ce partage. La nôtre aussi. Papa était un homme. Maman avait des oreilles de louve.
 L:Et après ?
 A:Son fils, Moren, a pris le trône. Il a chassé les animaux. Et il a fait tuer tous ceux qui nous ressemblent.
 L:Tous ?
@@ -162,7 +162,7 @@ aieule:Tu es venu. Bien. Assieds la petite à l'ombre.
 aieule:Tu as regardé les gardes en passant. Il ne faut pas. On regarde ses pieds, ici.
 A:Vous avez dit que vous aviez quelque chose à moi.
 aieule:J'ai gardé ceci huit ans dans une boîte à thé. Tends la main.
-N:C'est un peigne de buis, usé d'un côté. Quelques poils blancs y sont encore pris.
+N:C'est un peigne de buis, usé d'un côté. Quelques poils gris, très doux, y sont encore pris.
 A:…
 L:Ça sent…
 L:Akio. Ça sent la maison.
@@ -801,11 +801,11 @@ N:C'est leur maison. Pas une maison qui ressemble. La leur. Le même feu, la mê
 N:Quatre bols sont posés par terre. Deux grands, deux petits. Ils sont propres. On les lave encore.
 A:Ils mettent la table pour nous.
 A:Tous les soirs, ils mettent la table pour nous.`}]},
-{id:'6g',but:'Monte au grand palais des lanternes',l:'palais',p:[0,-2.1],r:1.3,esprits:1,acteurs:[{l:'palais',heros:'pere',x:-.55,y:-.62,a:.15},{l:'palais',heros:'mere',x:.50,y:-.62,a:-.15}],ames:[['palais',0,-.5]],dit:`
+{id:'6g',but:'Monte au grand palais des lanternes',l:'palais',p:[0,-2.1],r:1.3,esprits:1,acteurs:[{l:'palais',k:'ren',x:-.55,y:-.62,a:.15,s:1.06,f:.72},{l:'palais',k:'sayo',x:.50,y:-.62,a:-.15,f:.72}],ames:[['palais',0,-.5]],dit:`
 N:La foule s'écarte. Au fond de la salle, deux personnes se tiennent debout, très près l'une de l'autre, comme des gens qui n'osent pas y croire.
 S:Ren. Ren, dis-moi que tu le vois aussi.
 P:Je le vois.
-N:L'homme a le visage d'Akio. Le même, en plus calme. La louve, à côté de lui, est aussi blanche que Lin.
+N:Lui, un chapeau de paille dans le dos et une barbe de trois jours. Elle, des oreilles de louve sous un foulard, et un panier de fleurs qui ne fanent plus.
 A:…
 P:Tu es grand.
 A:Papa.
@@ -830,7 +830,7 @@ P:Le nôtre, c'était de rester. On n'a pas pu. Pardonne-nous.
 S:Tu as gardé mon peigne.
 A:Une vieille dame du bourg l'a gardé. Pendant huit ans.
 S:Ume ! Cette vieille bourrique. Dis-lui que je danse encore.`},
-{id:'6h',but:'Demande à tes parents comment ramener Lin',auto:1,t:.5,l:'palais',esprits:1,acteurs:[{l:'palais',heros:'pere',x:-.55,y:-.62,a:.15},{l:'palais',heros:'mere',x:.50,y:-.62,a:-.15}],ames:[['palais',0,-.5]],dit:`
+{id:'6h',but:'Demande à tes parents comment ramener Lin',auto:1,t:.5,l:'palais',esprits:1,acteurs:[{l:'palais',k:'ren',x:-.55,y:-.62,a:.15,s:1.06,f:.72},{l:'palais',k:'sayo',x:.50,y:-.62,a:-.15,f:.72}],ames:[['palais',0,-.5]],dit:`
 A:Moren veut qu'elle parle à son père. C'est pour ça qu'il l'a prise.
 P:Alors il n'aura rien. Aren ne répond pas.
 A:Il est ici ? Le vieil empereur ?
@@ -879,7 +879,7 @@ E:Parce qu'il aurait fallu lui dire le reste.
 N:Il en choisit un. Le plus petit, le plus mal plié. Et celui-là, quand Akio le prend, pèse vraiment quelque chose.
 E:C'est le premier. Il avait écrit dedans. Ne l'ouvre pas : c'est à lui.
 E:Dis-lui que je viendrai. Si ta sœur m'appelle, cette fois, je viendrai. Tu as ma parole. Elle ne vaut pas cher, mais c'est tout ce qui me reste.`},
-{id:'6k',but:'Reprends le train vers la ville',l:'f_gare',vers:'arbre',pv:[-12,-1.5],p:[2,-1.8],r:6,t:1,acteurs:[{l:'f_gare',heros:'pere',x:.55,y:-1.9,a:.8},{l:'f_gare',heros:'mere',x:-.35,y:-2.1,a:.8}],esprits:1,dit:`
+{id:'6k',but:'Reprends le train vers la ville',l:'f_gare',vers:'arbre',pv:[-12,-1.5],p:[2,-1.8],r:6,t:1,acteurs:[{l:'f_gare',k:'ren',x:.55,y:-1.9,a:.8,s:1.06,f:.72},{l:'f_gare',k:'sayo',x:-.35,y:-2.1,a:.8,f:.72}],esprits:1,dit:`
 S:Tu l'as vu. Ça se voit : tu as sa tristesse sur les manches.
 A:Il viendra.
 P:Le palais est au bout de ce quai. Nous, on s'arrête ici. Les morts n'entrent pas chez Moren. Il a mis des sceaux partout. Pour qu'ils ne reviennent pas.
@@ -1209,7 +1209,7 @@ macaque:…
 macaque:Oh, et puis zut.
 N:Une noisette vole au-dessus des têtes. Elle rebondit sur le genou de Moren, et roule dans sa manche.
 N:Il la regarde longtemps. Et cette fois, il la mange.`},
-{id:'8i',noir:'Ce soir-là, à la maison',h:3,place:['maison_ext',[4.4,1.2],3.14],ok:/^(maison_|peche)/,non:'On vous attend au bord de l’eau.',but:'Rejoins la rive, derrière la maison',l:'peche',p:[1.35,.2],r:2.8,calme:/peche/,esprits:1,acteurs:[{l:'peche',heros:'pere',x:.2,y:.9,a:.5},{l:'peche',heros:'mere',x:1.1,y:1.15,a:.1}],ames:[['peche',.6,2.0]],dit:`
+{id:'8i',noir:'Ce soir-là, à la maison',h:3,place:['maison_ext',[4.4,1.2],3.14],ok:/^(maison_|peche)/,non:'On vous attend au bord de l’eau.',but:'Rejoins la rive, derrière la maison',l:'peche',p:[1.7,.9],r:1.9,calme:/peche/,esprits:1,acteurs:[{l:'peche',k:'ren',x:-.45,y:.86,sol:[.25,.98],a:.9,s:1.06,f:.72},{l:'peche',k:'sayo',x:.25,y:.98,a:.8,f:.72}],ames:[['peche',.6,2.0]],dit:`
 L:Ils sont là. Tu les vois ?
 A:Oui. Cette fois, je les vois.
 S:Ma toute petite. Viens me faire voir ces joues.
