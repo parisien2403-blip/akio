@@ -35,6 +35,8 @@ export function makeHistoire(d){
   H.sansAkio=()=>V_()&&!!P_().sansA&&!neuf;
   H.absente=()=>V_()&&!E().lin&&!P_().linA;
   H.ermite=()=>H.fini?false:!V_()||!!E().erm;
+  // ceux qui parlent à cette étape : on ne commence pas sans eux
+  H.noms=()=>{const s=V_()&&P_();return s?[...new Set([...((s.intro||'')+'\n'+(s.dit||'')+'\n'+(s.puis||'')).matchAll(/^\s*(?:\d+ )?([a-z]\w+):/gm)].map(m=>m[1]))]:[]};const pasLa=()=>H.noms().some(k=>d.vient(k))||acteurs.some(a=>ici(a)&&!a.suit&&!troupe(a.k,a.f).pret);
   H.calme=l=>{const s=V_()&&P_();return!!(s&&s.calme&&s.calme.test(nu(l)))};
   H.sans=()=>V_()&&P_().sans||(H.fini?[]:null);
   H.parole=(k,n)=>{if(!H.absente())return null;const L=SEUL[HOMMES.has(k)?'homme':'bete'];return L[n%L.length]};
@@ -106,15 +108,16 @@ export function makeHistoire(d){
   H.pres=()=>{if(!V_()||occupe||ep&&ep.fige)return null;const s=P_(),l=nu(lieu());if(ep&&ep.pres){const p=ep.pres();if(p)return p}
     if(s.paie&&l==s.l&&Math.hypot(me.x-s.p[0],me.y-s.p[1])<s.r){return{x:s.x[0],y:s.x[1],lib:`Payer ${s.paie} pièces`,geste:()=>{if(d.pieces()<s.paie)return dire(s.manque);d.paie(s.paie,s.prend);finit()}}}
     for(const[i,q]of(s.trouve||[]).entries()){if(q.l!=l||H.sub.includes(i)||Math.hypot(me.x-q.x,me.y-q.y)>(q.rr||1.35))continue;return{x:q.x,y:q.y,lib:q.lib,geste:async()=>{if(q.son)SON.joue(q.son,.4);if(q.c!==undefined)d.cue().prend(q.l,q.c);await dire(q.dit);if(!V_()||P_()!==s)return;H.sub.push(i);if(H.sub.length>=s.trouve.length)finit();else{but();decor();sauver()}}}}
-    if(s.quest&&l==s.l)for(const[i,q]of s.quest.entries()){if(H.sub.includes(i))continue;const o=gens(q);const x=o?o.x:q.x,y=o?o.y:q.y;if(Math.hypot(me.x-x,me.y-y)>(q.rr||1.5))continue;return{x,y,lib:'Parler',geste:async()=>{if(refuse(s))return;d.causeur(o);await dire(q.dit);if(!V_()||P_()!==s)return;H.sub.push(i);if(H.sub.length>=s.nq)finit();else{but();sauver()}}}}
+    if(s.quest&&l==s.l)for(const[i,q]of s.quest.entries()){if(H.sub.includes(i))continue;const o=gens(q);if(!o&&d.vient(q.k))continue;const x=o?o.x:q.x,y=o?o.y:q.y;if(Math.hypot(me.x-x,me.y-y)>(q.rr||1.5))continue;return{x,y,lib:'Parler',geste:async()=>{if(refuse(s))return;d.causeur(o);await dire(q.dit);if(!V_()||P_()!==s)return;H.sub.push(i);if(H.sub.length>=s.nq)finit();else{but();sauver()}}}}
     return null};
   // ---------- à chaque image
-  H.maj=dt=>{const l0=lieu(),l=nu(l0);H.hud&&H.hud(dt);if(H.fini&&!V_())decor();if(!V_()||neuf||occupe)return;if(H.i+l0!=vuL){vuL=H.i+l0;H.t=0;const s=P_();if(s.ht&&l==s.ht[0]&&temps.phase!=s.ht[1]){temps.va(s.ht[1],500);heure()}cle='';etat()}
+  H.maj=dt=>{const l0=lieu(),l=nu(l0);H.hud&&H.hud(dt);if(H.fini&&!V_())decor();if(!V_()||neuf||occupe)return;if(H.i+l0!=vuL){vuL=H.i+l0;H.t=0;H.att=0;const s=P_();if(s.ht&&l==s.ht[0]&&temps.phase!=s.ht[1]){temps.va(s.ht[1],500);heure()}cle='';etat()}
     if(ep&&ep.maj&&(ep.fige||d.libre())){ep.maj(dt);if(!ep||ep.fige)return}if(!d.libre())return;const s=P_();H.t+=dt;
     if(s.ombre){if(l==s.l){if(vu(dt)>=1){H.jauge=0;pris();return}const q=s.ombre.sortie;if(Math.hypot(me.x-q[0],me.y-q[1])<q[2]||s.ombre.y&&me.y>s.ombre.y){H.jauge=0;finit()}}return}H.jauge=0;
     if(H.t<(s.t??.7))return;if(s.paie||s.trouve||s.quest){if(s.paie)but();return}
     if(s.peche){if(d.poissons()>base){if(!H.pris){H.pris=1;H.t=-1.2}else{H.pris=0;const p=d.pec();p&&p.on&&p.fin();finit()}}return}
     if(s.auto){finit();return}if(l!=s.l)return;if(s.p&&Math.hypot(me.x-s.p[0],me.y-s.p[1])>(s.r||2.4))return;
+    if(H.att<20&&pasLa()){H.att+=dt;return}
     if(s.mue){if(d.loup()==(s.mue=='l')&&!d.enMue())finit();return}if(refuse(s))return;
     if(s.ep){if(!ep){if(s.intro&&!H.sub.includes('i')){H.sub.push('i');dire(s.intro)}else{ep=EP[s.ep](s);ep.decor&&ep.decor()}}return}
     finit()};
