@@ -57,9 +57,7 @@ export const LIEUX={
   gardiens:[['bleu',-7.6,-1.8,1.0,1.0],['vert',-5.2,-5.6,.75,.9]]},
  // derrière la maison d'Akio : la rivière et l'arbre couché d'où l'on pêche
  peche:{...BOIS,brume:[.36,.42,.40,24,26,.86],lampes:[[-5.2,-3.1,1.72,1.4]],
-  portes:[D_(11.2,'maison_ext',[-5.9,-1.75],[-4.5,-2.5])],
-  gens:[{k:'loutre',x:4.9,y:-2.5,a:-.7},{k:'grenouille',x:-7.6,y:-2.1,a:.6,s:.9}],
-  gardiens:[['rose',7.6,-4.6,.85,.9]]},
+  portes:[D_(11.2,'maison_ext',[-5.9,-1.75],[-4.5,-2.5])]},
  riviere:{...BOIS,brume:[.36,.42,.40,24,26,.86],
   portes:[G_(-11,'foret',[10.8,-3.9],[9.7,-3.9]),D_(11,'cascade',[-10.9,-4.2],[-9.8,-4.2])],
   gens:[{k:'ancien',x:-7.6,y:-1.9,a:.5},{k:'fermiere',x:8.6,y:-2.4,a:-.6}],

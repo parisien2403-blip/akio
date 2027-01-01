@@ -9,7 +9,7 @@ export const COINS={
  bois2:[['champignons',-7.46,-1.1],['bambou',-3.9,-3.37],['chataignes',8.57,-1.49],['bambou',4.49,-2.73],['champignons',-3.6,1.89]],
  chemin:[['herbes',-8.16,-2.83],['kaki',-3.56,-1.79],['piment',-2.04,-4.77],['mandarine',.5,-.72],['herbes',3.45,.27]],
  foret:[['champignons',7.85,7.11],['miel',-.65,-1.08],['champignons',-.13,3.44],['herbes',4.6,-3.4]],
- riviere:[['crabe',4.9,-2.6],['lotus',4.01,-3.94],['champignons',-3.6,-3.2]],
+ riviere:[['crabe',4.9,-2.6],['lotus',4.01,-3.94],['champignons',7,-3.4]],
  cascade:[['bambou',-7.48,.81],['herbes',4.3,-2.39],['crabe',8.3,-3.26]],
  a_etang:[['lotus',-3.62,-3.15],['prunes',-7.1,-2.4],['herbes',1.29,-3.46],['crabe',-8.65,5.68]],
  animaux:[['peche',-.08,.05],['prunes',-4.3,-1.07],['chataignes',.64,-1.78]],
