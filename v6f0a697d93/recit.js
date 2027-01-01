@@ -1,7 +1,7 @@
 // Le récit : chaque étape dit où aller, quoi faire, et ce qui se dit.
 // Dialogues : « A: » Akio, « L: » Lin, « N: » le récit, sinon la personne en face.
 // « ? a | b » propose un choix ; les lignes « 1 … » et « 2 … » qui suivent répondent à l'un ou à l'autre.
-export const TAG={A:['Akio','akio'],L:['Lin','lin'],N:['',''],H:['Hane','corbeau_lame'],K:['Maître Kogen','sage'],M:['Moren','moren'],G:['La générale Ibara','generale'],I:['Ibara, chef des corbeaux','corbeau_chef'],P:['Ren, votre père','pere'],S:['Sayo, votre mère','mere'],E:['Le vieil empereur','aren'],O:['Le maître des lumières','ours'],D:['Une voix dans l’eau','mere'],X:['Un garde','lancier'],Y:['Un garde','cornu'],C:['Un corbeau','corbeau_hache'],R:['Le renard','renard'],T:['Tomi, la tisserande','g_servante'],J:['Goro','g_bucheron'],U:['Maître Ueda','g_ancien'],Z:['Mika','g_chat'],lancier:['Kuro, un garde','lancier'],ecarlate:['Une sentinelle','ecarlate'],rempart:['Le sergent','rempart'],ombre:['Aki, de la garde de nuit','ombre']};
+export const TAG={A:['Akio','akio'],L:['Lin','lin'],N:['',''],H:['Hane','hane'],K:['Maître Kogen','sage'],M:['Moren','moren'],G:['La générale Ibara','generale'],I:['Ibara, chef des corbeaux','corbeau_chef'],P:['Ren, votre père','pere'],S:['Sayo, votre mère','mere'],E:['Le vieil empereur','aren'],O:['Le maître des lumières','ours'],D:['Une voix dans l’eau','mere'],X:['Un garde','lancier'],Y:['Un garde','cornu'],C:['Un corbeau','corbeau_hache'],R:['Le renard','renard'],T:['Tomi, la tisserande','g_servante'],J:['Goro','g_bucheron'],U:['Maître Ueda','g_ancien'],Z:['Mika','mika'],lancier:['Kuro, un garde','lancier'],ecarlate:['Une sentinelle','ecarlate'],rempart:['Le sergent','rempart'],ombre:['Aki, de la garde de nuit','ombre']};
 const CHEZ=/^maison_/,VILLAGES=/^(maison_|peche|bois|chemin|b_|bourg|temple|foret|riviere|cascade|animaux|a_|i_|auberge|echoppe|foyer|terrier)/;
 export const S=[
 // ---------------------------------------------------------------- 1. Loin de tous
@@ -608,7 +608,8 @@ faucon:Il sème des plumes. Exprès. Comme s'il voulait qu'on le trouve, et pas 
  {l:'mort1',x:-3.2,y:-4.4,m:'plume',lib:'Examiner',dit:`A:Plantée toute droite. Comme chez nous.`},
  {l:'mort1',x:1.4,y:-3.6,m:'plume',lib:'Examiner',dit:`A:Il y a une tache, sur celle-là. Du sang. Il est blessé.`},
  {l:'mort1',x:5.2,y:-4.4,m:'plume',lib:'Examiner',dit:`A:Des petits pas. Les mêmes qu'autour de la maison. C'est lui. C'est lui qui a planté la première.`}]},
-{id:'5e',but:'Approche-toi du corbeau blessé',l:'mort1',p:[8.4,-3.4],r:2.0,acteurs:[{l:'mort1',k:'corbeau_lame',x:8.4,y:-2.9,a:-.4,s:.86,bas:1}],dit:`
+{id:'5e',but:'Approche-toi du corbeau blessé',l:'mort1',p:[8.4,-3.4],r:2.0,acteurs:[{l:'mort1',k:'hane',x:8.4,y:-2.9,a:-.4,bas:2}],dit:`
+N:Un jeune corbeau, adossé à la vieille lanterne. Pas d'armure : une vieille tunique rapiécée, trop grande pour lui, et une plume claire plantée dans ses cheveux.
 H:N'approche pas ! J'ai une lame !
 A:Elle est à côté de toi, ta lame.
 H:… Je sais où elle est.
@@ -636,7 +637,7 @@ H:Et la même nuit, j'ai planté la plume. Parce que j'avais honte. Mais j'avais
 A:…
 H:Tu peux me frapper. J'y ai droit.
 A:Lève-toi. Tu connais la route.`},
-{id:'5e2',noir:'Un petit feu, entre deux arbres morts',l:'mort1',place:['mort1',[7.5,-3.6],1.0],auto:1,t:1.2,feux:[['mort1',8.1,-3.9]],acteurs:[{l:'mort1',k:'corbeau_lame',x:8.5,y:-3.2,a:-.9,s:.86,bas:1}],dit:`
+{id:'5e2',noir:'Un petit feu, entre deux arbres morts',l:'mort1',place:['mort1',[7.5,-3.6],1.0],auto:1,t:1.2,feux:[['mort1',8.1,-3.9]],acteurs:[{l:'mort1',k:'hane',x:8.9,y:-3.1,a:-.9,bas:2}],dit:`
 H:Tu as fait ce bandage ? C'est bien serré.
 A:Lin se casse quelque chose toutes les semaines. J'ai de l'entraînement.
 H:Elle m'a parlé, pendant le vol. J'avais… Disons que je n'aime pas beaucoup la hauteur.
@@ -748,7 +749,7 @@ O:Tu as le nez de l'un et le sale caractère de l'autre. J'aurais dû voir.
 O:On ne cherche pas un mort, petit. On l'appelle. Et on ne l'appelle pas par son nom : tout le monde connaît son nom. On l'appelle par ce qu'il aimait.
 A:Je ne sais pas ce qu'ils aimaient. J'avais huit ans.
 O:Alors demande à la ville. Les quais, la grande rue, la maison au volet fendu. Il reste toujours un peu d'eux dans ce qu'ils ont touché.`},
-{id:'6e2',but:'Retrouve ceux dont tu as allumé la lanterne',ok:/^(mort2|fantomes|f_(?!gare|train)|abandon|palais)/,l:'f_rue',acteurs:[{l:'fantomes',k:'servante',x:-4.4,y:-1.5,a:.6,f:1},{l:'f_rue',k:'bucheron',x:-1.6,y:-2.2,a:.5,f:1},{l:'f_rue',k:'ancien',x:1.9,y:3.6,a:-.5,f:1},{l:'f_quais',k:'chat',x:-3.2,y:-1.7,a:.4,f:1,s:.92}],trouve:[
+{id:'6e2',but:'Retrouve ceux dont tu as allumé la lanterne',ok:/^(mort2|fantomes|f_(?!gare|train)|abandon|palais)/,l:'f_rue',acteurs:[{l:'fantomes',k:'servante',x:-4.4,y:-1.5,a:.6,f:1},{l:'f_rue',k:'bucheron',x:-1.6,y:-2.2,a:.5,f:1},{l:'f_rue',k:'ancien',x:1.9,y:3.6,a:-.5,f:1},{l:'f_quais',k:'mika',x:-1.1,y:-1.8,a:.2,f:.9,s:.86}],trouve:[
  {l:'fantomes',x:-4.4,y:-1.5,m:'',lib:'Parler',dit:`
 T:C'est toi qui as rallumé ma lanterne ? J'ai senti la chaleur d'ici. Là, entre les épaules.
 A:Vous êtes Tomi. « Elle riait en dormant. »
@@ -772,7 +773,7 @@ U:J'apprenais à lire à tout le monde. Aux enfants des hommes, aux enfants des 
 A:Vous avez connu Moren ?
 U:Il venait écouter sous ma fenêtre. Il n'osait pas entrer. Un jour j'ai laissé une chaise vide, près de la porte. Il est resté dehors, à côté de la chaise.
 U:On me demande souvent si je le hais. Je suis un vieux professeur : je compte mes erreurs avant celles des autres. J'aurais dû sortir et m'asseoir dehors, moi aussi.`},
- {l:'f_quais',x:-3.2,y:-1.7,m:'',lib:'Parler',dit:`
+ {l:'f_quais',x:-1.1,y:-1.8,m:'',lib:'Parler',dit:`
 Z:Tu me vois ?
 A:Oui. Je te vois très bien.
 Z:Personne ne sait comment je m'appelle. Le monsieur des lanternes m'a demandé, mais j'ai oublié. J'étais trop petite. Je crois que ça commence comme « miel ».
@@ -919,11 +920,12 @@ N:Dehors, très loin derrière les murs, un train siffle. L'empereur tourne la t
 L:Ça, c'est mon frère.
 M:Comment le sais-tu ?
 L:Il est toujours en retard.`},
-{id:'7a',titre:[7,'Le palais'],h:2,place:['f_gare',[8.5,-3.2],1.57],but:'Retrouve Hane devant la grande porte',ok:/^(f_gare|k_porte)/,non:'Hane t’attend dehors, près de la porte.',l:'k_porte',p:[-8.6,-3.6],r:2.6,calme:/k_porte/,reste:'h',acteurs:[{l:'k_porte',k:'corbeau_lame',kj:'archer',x:-7.9,y:-2.9,a:-.6,s:.88},{l:'k_porte',k:'lancier',x:-2.25,y:6.7,a:.12,s:1.14},{l:'k_porte',k:'cornu',x:2.25,y:6.7,a:-.12,s:1.14}],dit:`
+{id:'7a',titre:[7,'Le palais'],h:2,place:['f_gare',[8.5,-3.2],1.57],but:'Retrouve Hane devant la grande porte',ok:/^(f_gare|k_porte)/,non:'Hane t’attend dehors, près de la porte.',l:'k_porte',p:[-8.6,-3.6],r:2.6,calme:/k_porte/,reste:'h',acteurs:[{l:'k_porte',k:'hane',x:-7.9,y:-2.9,a:-.6},{l:'k_porte',k:'lancier',x:-2.25,y:6.7,a:.12,s:1.14},{l:'k_porte',k:'cornu',x:2.25,y:6.7,a:-.12,s:1.14}],dit:`
 H:Psst. Ici.
-A:Hane ? Tu as… une tête.
-H:C'est ma tête de jour. Ne te moque pas, j'ai un nez ridicule.
-A:Et moi j'ai vu une ville pleine de fantômes, alors ton nez, tu sais.
+A:Hane ? Il fait encore jour, et tu as gardé ton bec ?
+H:Depuis que j'ai désobéi, je n'arrive plus à remettre ma tête d'homme. Je crois surtout que je n'en ai plus envie.
+A:Et les gardes ?
+H:Ils voient un gamin qui balaie. Personne ne regarde un gamin qui balaie.
 H:Bon. Écoute. J'ai compté les rondes. Le soir, ils sont fatigués : ils ont encore des yeux d'hommes, et ils ne regardent que devant eux.
 H:Mais quand la nuit tombe, ce sont des corbeaux. Et là, ils voient une souris bâiller. Il faut passer maintenant.
 A:Et Lin ?
@@ -998,7 +1000,7 @@ rempart:Ne me dis rien. Si tu me dis quelque chose, il faudra que je le répète
 2 rempart:… Derrière ma paillasse. Un petit. Je l'ai sorti du feu, en ce temps-là. Ne me demande pas pourquoi.
 rempart:« Belle nuit, belle nuit, nous rentrons… »
 H:« … les plumes lourdes et le cœur long. » C'est ça, la suite ? Sergent, vous connaissez la SUITE ?
-rempart:File, gamin. Et redresse ton casque. Si tu dois trahir, trahis proprement.`},
+rempart:File, gamin. Et redresse ta plume. Si tu dois trahir, trahis proprement.`},
  {x:4.9,y:1.6,rr:2,k:'ombre',dit:`
 ombre:Moi, je n'ai rien vu. Je dors. Ça s'entend, non ? Ronf.
 H:Merci, Aki.
@@ -1110,7 +1112,7 @@ E:Je sais. Je les connais. Je suis assis avec eux. Cela, je ne peux pas le porte
 E:Mais je peux rester, cette fois. Jusqu'à ce que tu te lèves.
 N:L'empereur de Shenrai pose son front sur ses genoux, et il pleure comme pleurent les enfants : sans tenir compte de qui regarde.
 L:Il dit qu'il va partir, maintenant. Il dit qu'il t'attendra. Derrière la porte. C'est lui qui attendra, ce coup-ci.`},
-{id:'8e',but:'Écoute ce que Moren a décidé',auto:1,t:1.2,l:'k_trone',calme:/k_(trone|chambre)/,acteurs:[{l:'k_trone',k:'moren',x:.15,y:4.72,a:0,s:1.12},{l:'k_trone',k:'corbeau_chef',x:-1.75,y:3.05,a:.5,s:1.2},{l:'k_trone',k:'corbeau_lame',x:1.7,y:2.7,a:-.6,s:.88}],dit:`
+{id:'8e',but:'Écoute ce que Moren a décidé',auto:1,t:1.2,l:'k_trone',calme:/k_(trone|chambre)/,acteurs:[{l:'k_trone',k:'moren',x:.15,y:4.72,a:0,s:1.12},{l:'k_trone',k:'corbeau_chef',x:-1.75,y:3.05,a:.5,s:1.2},{l:'k_trone',k:'hane',x:1.7,y:2.7,a:-.6}],dit:`
 M:Générale.
 I:Votre Majesté.
 M:Votre serment. Je vous l'ai arraché avec quatre cents enfants dans la balance. Il est nul. Vous êtes libres, tous. Partez, si vous voulez.
@@ -1195,7 +1197,7 @@ potier:Ah. Et le palais m'a passé commande. Un seul bol. Un seul. Ça faisait d
 bucheron:Je me suis excusé auprès d'un arbre, ce matin. Il m'a répondu.
 A:Qu'est-ce qu'il a dit ?
 bucheron:« Pardon, c'est occupé. » Il y avait un panda roux dedans. Il m'a aidé à porter les planches.`}]},
-{id:'8h',but:'La grande table est mise : rejoins la fête',ok:/^(b_|bourg|chemin|i_)/,l:'bourg',p:[-.3,-2.6],r:2.6,fete:1,table:1,acteurs:[{l:'bourg',k:'loutre',x:-.9,y:-.78,a:.1},{l:'bourg',k:'coq',x:.75,y:-.74,a:-.1},{l:'bourg',k:'ecureuil',x:-2.1,y:-.80,a:.1},{l:'bourg',k:'pandaroux',x:-3.2,y:-.76,a:.1},{l:'bourg',k:'macaque',x:1.9,y:-.80,a:-.1},{l:'bourg',k:'brebis',x:-4.4,y:-.80,a:.1},{l:'bourg',k:'shiba',x:3.1,y:-.74,a:-.1},{l:'bourg',k:'panda',x:4.3,y:-.80,a:-.2},{l:'bourg',k:'moren',x:-6.5,y:-1.55,a:1.2,s:1.05},{l:'bourg',k:'archer',x:2.3,y:-2.35,a:-2.2,s:.88}],dit:`
+{id:'8h',but:'La grande table est mise : rejoins la fête',ok:/^(b_|bourg|chemin|i_)/,l:'bourg',p:[-.3,-2.6],r:2.6,fete:1,table:1,acteurs:[{l:'bourg',k:'loutre',x:-.9,y:-.78,a:.1},{l:'bourg',k:'coq',x:.75,y:-.74,a:-.1},{l:'bourg',k:'ecureuil',x:-2.1,y:-.80,a:.1},{l:'bourg',k:'pandaroux',x:-3.2,y:-.76,a:.1},{l:'bourg',k:'macaque',x:1.9,y:-.80,a:-.1},{l:'bourg',k:'brebis',x:-4.4,y:-.80,a:.1},{l:'bourg',k:'shiba',x:3.1,y:-.74,a:-.1},{l:'bourg',k:'panda',x:4.3,y:-.80,a:-.2},{l:'bourg',k:'moren',x:-6.5,y:-1.55,a:1.2,s:1.05},{l:'bourg',k:'hane',x:2.3,y:-2.35,a:-2.2}],dit:`
 L:Il y a tout le monde ! IL Y A TOUT LE MONDE !
 macaque:Une table d'un bout à l'autre du bourg. J'avais fini par croire que je l'avais inventée.
 coq:J'ai compté. Il manque encore des toits. Mais il en manque moins qu'hier.
@@ -1231,7 +1233,7 @@ L:Toutes !
 S:Alors tout va bien.
 N:Ils ne disparaissent pas. Ils s'en vont, comme des gens normaux, en se tenant par la main. Elle se retourne une fois. Lui, deux.
 N:Au loin, un train siffle.`,fx:'depart'},
-{id:'8j',noir:'Le lendemain matin',h:0,place:['maison_int',[.25,.35],0],lin:1,l:'maison_int',t:1,acteurs:[{l:'maison_int',k:'archer',x:1.5,y:-.3,a:-.5,s:.88}],dit:`
+{id:'8j',noir:'Le lendemain matin',h:0,place:['maison_int',[.25,.35],0],lin:1,l:'maison_int',t:1,acteurs:[{l:'maison_int',k:'hane',x:1.5,y:-.3,a:-.5}],dit:`
 L:Akio ? Tu dors les yeux ouverts ?
 A:Je réfléchis.
 H:Mon ventre aussi réfléchit.
@@ -1248,4 +1250,4 @@ export const SEUL={homme:[['Ta petite sœur n’est pas avec toi ?','A:… Non. 
 // Une fois l'histoire finie
 export const GENERIQUE=['Akio, entre deux mondes','Une histoire de La Maison Bouks','Merci d’avoir joué'];
 // Le royaume, une fois l'histoire finie : les animaux sont revenus au bourg, le renard garde l'Arbre-Mère
-export const APRES=[{l:'sanctuaire',k:'renard',x:-3.0,y:-2.3,a:.55,s:.9},{l:'bourg',k:'loutre',x:-.9,y:-.78,a:.1},{l:'bourg',k:'macaque',x:1.9,y:-.80,a:-.1},{l:'bourg',k:'brebis',x:-4.4,y:-.80,a:.1},{l:'bourg',k:'moren',x:-6.5,y:-1.55,a:1.2,s:1.05},{l:'b_temple',k:'shiba',x:-2.8,y:-3.0,a:.6},{l:'b_temple',k:'panda',x:3.2,y:-2.9,a:-.5},{l:'b_canal',k:'coq',x:-5.2,y:-4.4,a:.5},{l:'chemin',k:'archer',x:2.4,y:-4.2,a:-.4,s:.88}];
+export const APRES=[{l:'sanctuaire',k:'renard',x:-3.0,y:-2.3,a:.55,s:.9},{l:'bourg',k:'loutre',x:-.9,y:-.78,a:.1},{l:'bourg',k:'macaque',x:1.9,y:-.80,a:-.1},{l:'bourg',k:'brebis',x:-4.4,y:-.80,a:.1},{l:'bourg',k:'moren',x:-6.5,y:-1.55,a:1.2,s:1.05},{l:'b_temple',k:'shiba',x:-2.8,y:-3.0,a:.6},{l:'b_temple',k:'panda',x:3.2,y:-2.9,a:-.5},{l:'b_canal',k:'coq',x:-5.2,y:-4.4,a:.5},{l:'chemin',k:'hane',x:2.4,y:-4.2,a:-.4}];
