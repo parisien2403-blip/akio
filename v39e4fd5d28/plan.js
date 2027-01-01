@@ -10,13 +10,13 @@ const nu=n=>(n||'').replace(/_j$/,''),PARENT={};for(const k in DANS)for(const i 
 export const dehors=n=>{n=nu(n);return PARENT[n]||n};
 // grands noms, visibles de loin  ; les salles du palais ne s'écrivent que si l'on y est
 const GRAND=new Set(['maison_ext','bourg','foret','animaux','fantomes','arbre2']),SALLE=/^k_(galerie|trone|armes|cachots|chambre|jardin|caserne|cour)$/;
-const PAYS=[['Pays des hommes',.285,.20],['Pays des animaux',.625,.335],['Ville oubliée',.845,.84],['Palais des corbeaux',.905,.035]];
+const PAYS=[['Pays des hommes',.295,.745],['Pays des animaux',.70,.765],['Palais des corbeaux',.865,.085]];
 const $=i=>document.getElementById(i);
 export function makePlan({ou,but}){
-  const P={z:1.75,f:''};let el=null,inn=null;
+  const P={z:2.1,f:''};let el=null,inn=null;
   P.ou=()=>{const o=ou(),n=nu(o.n),d=PARENT[n]||n;return{n,d,dans:n!=d,u:o.u,v:o.v}};
   P.ici=()=>{const o=P.ou();return o.dans?`${NOM[o.n]||NOM[o.d]}, ${(NOM[o.d]||'').replace(/^L/,'l')}`:NOM[o.d]||''};P.place=()=>{};
-  const pos=(n,u=.5)=>{const q=C.L[n]||C.L.maison_ext;return[q[0]+(u-.5)*1.7/47.6,q[1]]};
+  const pos=(n,u=.5)=>{const q=C.L[n]||C.L.maison_ext;return[q[0]+(u-.5)*.034,q[1]]};
   P.html=()=>{const o=P.ou(),B=dehors(but()),g=C.L[B]&&B!=o.d?pos(B):null,m=pos(o.d,o.dans||SALLE.test(o.d)?.5:o.u);
     return`<li class="cadre"><div id="ck"><div id="ci"><img class="fo" src="plan/carte.webp" alt="Carte de Shenrai">${PAYS.map(([t,x,y])=>`<span class="pays" style="left:${x*100}%;top:${y*100}%">${t}</span>`).join('')}${Object.keys(C.L).filter(n=>!SALLE.test(n)||n==o.d).map(n=>{const[x,y]=C.L[n];return`<span data-x="${x}" data-y="${y}" class="no${GRAND.has(n)?' gr':''}${n==o.d?' la':''}" style="left:${x*100}%;top:${y*100}%">${NOM[n]}</span>`}).join('')}${g?`<img class="but" src="s/etoile.webp" alt="But" style="left:${g[0]*100}%;top:${g[1]*100}%">`:''}<span class="ak" style="left:${m[0]*100}%;top:${m[1]*100}%"><i><img src="v_akio_h.webp" alt="Akio"></i></span></div></div><div class="zo"><button type="button" data-z="1" aria-label="Agrandir">+</button><button type="button" data-z="-1" aria-label="Réduire">−</button><button type="button" data-z="0" aria-label="Me retrouver"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.500"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button></div></li>`};
   // chaque nom se range autour de son lieu, là où il ne gêne ni un autre nom, ni Akio, ni l'étoile ; faute de place, il attend qu'on s'approche
@@ -34,6 +34,6 @@ export function makePlan({ou,but}){
     el.onpointerdown=e=>{D.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType=='mouse')el.setPointerCapture(e.pointerId);if(D.size==2){const[a,b]=[...D.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);z0=P.z}};
     el.onpointermove=e=>{const p=D.get(e.pointerId);if(!p)return;const r=el.getBoundingClientRect();if(D.size==1){el.scrollLeft-=e.clientX-p[0];el.scrollTop-=e.clientY-p[1]}D.set(e.pointerId,[e.clientX,e.clientY]);if(D.size==2){const[a,b]=[...D.values()];zoome(z0*Math.hypot(a[0]-b[0],a[1]-b[1])/Math.max(20,d0),(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top)}};
     el.onpointerup=el.onpointercancel=e=>D.delete(e.pointerId);el.onwheel=e=>{e.preventDefault();const r=el.getBoundingClientRect();zoome(P.z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)};
-    el.parentNode.querySelector('.zo').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const z=+b.dataset.z;if(z)zoome(P.z*(z>0?1.45:1/1.45),el.clientWidth/2,el.clientHeight/2);else{P.z=Math.max(P.z,1.75);P.centre()}}};
+    el.parentNode.querySelector('.zo').onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const z=+b.dataset.z;if(z)zoome(P.z*(z>0?1.45:1/1.45),el.clientWidth/2,el.clientHeight/2);else{P.z=Math.max(P.z,2.1);P.centre()}}};
   addEventListener('resize',()=>{if($('ck')&&$('ck').clientHeight)P.centre()});
   return P}
