@@ -17,14 +17,15 @@ export const COINS={
  sanctuaire:[['champignons',5.75,-1.35],['radis',-2.62,-1.83],['herbes',.83,.76],['champignons',-8.09,-1.37]],
  mort1:[['champignons',2.9,-.9]],mort2:[['champignons',2.67,-2.87]]};
 const GROS={rizsac:1,lanterne:1,plume:1.1,poisson:1.2,bol:1.25};
-const PL=new T.PlaneGeometry(1,1),TX={},LD=new T.TextureLoader();
+export const PL=new T.PlaneGeometry(1,1),TX={},LD=new T.TextureLoader();
 export const aTaille=k=>!!TA[k];
 const image=k=>TX[k]||=(()=>{const t=LD.load('c/'+k+'.webp');t.colorSpace=T.NoColorSpace;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=4;return t})();
 export const prepare=L=>L.forEach(k=>TA[k]&&image(k));
 // la motte fait face à l'image du décor ; elle garde ses propres couleurs, juste un peu plus claires ou plus sombres selon l'endroit
-const VS=`uniform vec2 tai,anc;varying vec2 u;void main(){u=uv;vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);float e=length(modelMatrix[0].xyz);p.xy+=(uv-vec2(anc.x,anc.y))*tai*e;vec4 c=projectionMatrix*p;float av=mix(.42,.05,smoothstep(0.,anc.y+.25,uv.y));vec4 q=projectionMatrix*vec4(p.xy,p.z+av,1.);gl_Position=vec4(c.xy,q.z/q.w*c.w,c.w);}`;
+export const VS=`uniform vec2 tai,anc;varying vec2 u;void main(){u=uv;vec4 p=modelViewMatrix*vec4(0.,0.,0.,1.);float e=length(modelMatrix[0].xyz);p.xy+=(uv-vec2(anc.x,anc.y))*tai*e;vec4 c=projectionMatrix*p;float av=mix(.42,.05,smoothstep(0.,anc.y+.25,uv.y));vec4 q=projectionMatrix*vec4(p.xy,p.z+av,1.);gl_Position=vec4(c.xy,q.z/q.w*c.w,c.w);}`;
+export const TON=`vec3 ton(vec3 c){c*=1.12*ex*ec;float l=dot(c,vec3(.25,.65,.10));c=max(mix(vec3(l),c,.80),0.)*vec3(.93,.90,.87);vec3 x=c*(1.+c*.10)/(1.+c*.62);c=mix(1.-exp(-c*1.45),x*1.18,.5);c=pow(clamp(c,0.,1.),vec3(1./2.2));return mix(c,c*c*(3.-2.*c),.18);}`;
 const FS=`uniform sampler2D im;uniform float cl,op,ex,ec;uniform vec3 te;varying vec2 u;
-vec3 ton(vec3 c){c*=1.12*ex*ec;float l=dot(c,vec3(.25,.65,.10));c=max(mix(vec3(l),c,.80),0.)*vec3(.93,.90,.87);vec3 x=c*(1.+c*.10)/(1.+c*.62);c=mix(1.-exp(-c*1.45),x*1.18,.5);c=pow(clamp(c,0.,1.),vec3(1./2.2));return mix(c,c*c*(3.-2.*c),.18);}
+${TON}
 void main(){vec4 t=texture2D(im,u);float a=t.a*op;if(a<.02)discard;vec3 v=clamp(t.rgb*te*pow(cl,1./2.2),0.,.94),c=pow(v,vec3(2.2));for(int i=0;i<5;i++)c*=pow((v+.006)/(ton(c)+.006),vec3(1.7));gl_FragColor=vec4(c*a,a);}`;
 export function pousse(k,cu){const q=TA[k];if(!q)return null;
   const G_=GROS[k]||1.32,m=new T.Mesh(PL,new T.ShaderMaterial({vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneMinusSrcAlphaFactor,uniforms:{im:{value:image(k)},tai:{value:new T.Vector2(q[0]*G_,q[1]*G_)},anc:{value:new T.Vector2(q[2],q[3])},cl:{value:1},op:{value:1},te:{value:new T.Vector3(1,1,1)},ex:cu.ex,ec:cu.ec}}));

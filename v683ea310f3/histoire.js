@@ -99,7 +99,6 @@ export function makeHistoire(d){
     if(s.trouve||s.quest&&l==s.l){const L=s.trouve?s.trouve.map((q,i)=>({...q,i})):s.quest.map((q,i)=>{const o=gens(q);return{...q,i,l:s.l,x:o?o.x:q.x,y:o?o.y:q.y}});const R=L.filter(q=>!H.sub.includes(q.i));const I=R.filter(q=>q.l==l).sort((a,b)=>Math.hypot(a.x-me.x,a.y-me.y)-Math.hypot(b.x-me.x,b.y-me.y));if(I[0])return[I[0].x,I[0].y];return R[0]?sur(route(l,R[0].l)):null}
     if(ep&&ep.cible&&l==s.l)return ep.cible();const but_=s.vers||s.l;if(l==but_&&s.pv)return s.pv;if(l==s.l)return s.ep||s.cache?null:s.p||null;return sur(route(l,s.l))};
   const sur=p=>{if(!p)return null;let[x,y]=p;const dx=me.x-x,dy=me.y-y;return[x,y]};
-  const repere=()=>{if(!rep){const m=modele('lanterne');if(!m)return;rep=m;rep.scale.setScalar(1.55);rep.frustumCulled=false;scene.add(rep)}const p=V_()&&d.libre()?cible():null,t=W.U.time.value;rep.visible=!!p&&Math.hypot(me.x-p[0],me.y-p[1])>.9;if(p){rep.position.set(p[0],haut(p[0],p[1])+1.62+.06*Math.sin(t*2.2),-p[1]);rep.rotation.y=.3*Math.sin(t*1.3)}};
   const gens=q=>{let b=null,m=q.suit?99:1.6;for(const o of d.gens())if(o.k==q.k){const D=Math.hypot(o.x-q.x,o.y-q.y);if(D<m){m=D;b=o}}return b};
   // ---------- le bouton d'action : parler, examiner, payer
   const refuse=s=>{if(s.forme=='l'&&!d.loup()){const n=performance.now();if(n-msg>5000){msg=n;aide('Ici, personne ne répond à un visage d’homme. Deviens loup.')}return true}return false};
@@ -109,7 +108,7 @@ export function makeHistoire(d){
     if(s.quest&&l==s.l)for(const[i,q]of s.quest.entries()){if(H.sub.includes(i))continue;const o=gens(q);const x=o?o.x:q.x,y=o?o.y:q.y;if(Math.hypot(me.x-x,me.y-y)>(q.rr||1.5))continue;return{x,y,lib:'Parler',geste:async()=>{if(refuse(s))return;d.causeur(o);await dire(q.dit);if(!V_()||P_()!==s)return;H.sub.push(i);if(H.sub.length>=s.nq)finit();else{but();sauver()}}}}
     return null};
   // ---------- à chaque image
-  H.maj=dt=>{const l0=lieu(),l=nu(l0);H.hud&&H.hud(dt);repere();if(H.fini&&!V_())decor();if(!V_()||neuf||occupe)return;if(H.i+l0!=vuL){vuL=H.i+l0;H.t=0;const s=P_();if(s.ht&&l==s.ht[0]&&temps.phase!=s.ht[1]){temps.va(s.ht[1],500);heure()}cle='';etat()}
+  H.maj=dt=>{const l0=lieu(),l=nu(l0);H.hud&&H.hud(dt);if(H.fini&&!V_())decor();if(!V_()||neuf||occupe)return;if(H.i+l0!=vuL){vuL=H.i+l0;H.t=0;const s=P_();if(s.ht&&l==s.ht[0]&&temps.phase!=s.ht[1]){temps.va(s.ht[1],500);heure()}cle='';etat()}
     if(ep&&ep.maj&&(ep.fige||d.libre())){ep.maj(dt);if(!ep||ep.fige)return}if(!d.libre())return;const s=P_();H.t+=dt;
     if(s.ombre){if(l==s.l){if(vu(dt)>=1){H.jauge=0;pris();return}const q=s.ombre.sortie;if(Math.hypot(me.x-q[0],me.y-q[1])<q[2]||s.ombre.y&&me.y>s.ombre.y){H.jauge=0;finit()}}return}H.jauge=0;
     if(H.t<(s.t??.7))return;if(s.paie||s.trouve||s.quest){if(s.paie)but();return}
