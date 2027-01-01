@@ -17,15 +17,26 @@ const vus=new Set();export const avance=async L=>{for(const k of L){if(CACHE[k]|
 export const charge=k=>CACHE[k]||=lisK(k).catch(e=>{delete CACHE[k];throw e});
 const lisK=k=>(async()=>{const D=(await tente(n=>import('./pe_'+k+'.js'+(n?'?r='+n:'')))).default,tx=async s=>{const t=await tente(()=>TL.loadAsync('pe_'+k+s+'.webp'));t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;t.premultiplyAlpha=false;return t},[a,b]=await Promise.all([tx('0'),tx('1')]);const o={g:[lit(D[0]),lit(D[1]),lit(D[2],1)],t:[a,b],b:D.b};D[0].d=D[1].d=D[2].d='';return o})();
 const ART=`{float s_=sin(st.x),c_=cos(st.x),mv=st.y;vec3 p=transformed;float L=wt.x,aL=abs(L);
+#ifdef GESTE
+ float wy=wt.y;if(abs(wy)>.2){float e_=clamp((abs(wy)-.25)/.75,0.,1.),h_=gA.w*.5*st2.z,f_=gB.w*.5*st2.z;vec4 qa=vec4(gA.xyz*sin(h_),cos(h_)),qb=vec4(gB.xyz*sin(f_),cos(f_));qb=normalize(mix(qa,dot(qa,qb)<0.?-qb:qb,e_));
+  vec3 v_=p-gE,w_=gE-gS;p=gS+w_+2.*cross(qa.xyz,cross(qa.xyz,w_)+qa.w*w_)+v_+2.*cross(qb.xyz,cross(qb.xyz,v_)+qb.w*v_);objN+=2.*cross(qb.xyz,cross(qb.xyz,objN)+qb.w*objN);wy=sign(wy)*(1.-st2.z);}
+#else
+ float wy=wt.y;
+#endif
+
  if(aL>.004){float q=sign(L),k=max(0.,-c_*q)*.95*mv*smoothstep(.75,.98,aL)*smoothstep(bq.y+.06,bq.y-.06,p.y);float y=p.y-bq.y,z=p.z;p.y=bq.y+y*cos(k)+z*sin(k);p.z=z*cos(k)-y*sin(k)*-1.;float a=-s_*.56*mv*L;y=p.y-bq.x;z=p.z;p.y=bq.x+y*cos(a)-z*sin(a);p.z=y*sin(a)+z*cos(a);}
- if(abs(wt.y)>.004){float a=(s_*.46*mv+st2.x)*wt.y-.05*abs(wt.y)*mv,y=p.y-bq.z,z=p.z;p.y=bq.z+y*cos(a)-z*sin(a);p.z=y*sin(a)+z*cos(a);}
+ if(abs(wy)>.004){float a=(s_*.46*mv+st2.x)*wy-.05*abs(wy)*mv,y=p.y-bq.z,z=p.z;p.y=bq.z+y*cos(a)-z*sin(a);p.z=y*sin(a)+z*cos(a);}
  if(wt.z>.004){float a=st2.y*wt.z,y=p.y-bq.w,z=p.z;p.y=bq.w+y*cos(a)-z*sin(a);p.z=y*sin(a)+z*cos(a);a=st.w*wt.z;float x=p.x;z=p.z;p.x=x*cos(a)+z*sin(a);p.z=z*cos(a)-x*sin(a);
   objN=vec3(objN.x*cos(a)+objN.z*sin(a),objN.y,objN.z*cos(a)-objN.x*sin(a));}
  if(wt.w>.004){float e=wt.w*(.6+.8*mv);p.x+=e*.055*sin(uT*1.9+st.z*19.+p.y*2.5);p.z+=e*(.030*sin(uT*1.4+st.z*31.)+.03*s_*mv);p.y+=e*.02*sin(uT*2.3+st.z*11.);}
  transformed=p;}`;
-const mats=(k,o,lv)=>{const B=o.b,u={bq:{value:new T.Vector4(B.hip||0,B.kn||0,B.sh||0,B.nk||0)},hd:{value:new T.Vector4(B.yh||0,B.hs||1,B.cl?1:0,0)},pk:{value:new T.Color().setRGB(...(B.pc||[.8,.6,.5]),T.SRGBColorSpace)},mp:{value:lv<2?o.t[lv]:null}},far=lv==2;
-  const vpre='attribute vec4 wt,st,st2;uniform vec4 bq;varying vec3 vP;varying float vb;varying vec2 vU;'+(far?'attribute vec4 vc;varying vec4 vC;':''),pre='vec3 objN=normal;';
-  const m=patch(new T.MeshLambertMaterial(),{key:'pe'+(far?2:1)+(B.cl?'h':'b')+(B.uni?'u':''),uniforms:u,vpre,vert:pre+'vP=position;vb=st.z;vU=uv;'+(far?'vC=vc;':'')+ART+'\n#ifndef FLAT_SHADED\nvNormal=normalize(normalMatrix*mat3(instanceMatrix)*objN);\n#endif\n',
+// geste du bras (main à la tête, au front) : épaule et coude tournent ensemble
+const GV=B=>B.ge?'\n#define GESTE\nuniform vec3 gS,gE;uniform vec4 gA,gB;\n':'',GU=B=>B.ge?{gS:{value:V(...B.ge.S)},gE:{value:V(...B.ge.E)},gA:{value:new T.Vector4(...B.ge.a)},gB:{value:new T.Vector4(...B.ge.b)}}:{};
+// de temps en temps seulement : le bras monte, reste un instant, redescend
+const MG=(t,b)=>{const c=(t+b*37)%(12+b*5),s=(a,z)=>{const x=Math.max(0,Math.min(1,(c-a)/(z-a)));return x*x*(3-2*x)};return s(6,6.9)*(1-s(9.4,10.5))*(1-.035*(1+Math.sin(t*7.5))*s(6.7,7.1))};
+const mats=(k,o,lv)=>{const B=o.b,u={...GU(B),bq:{value:new T.Vector4(B.hip||0,B.kn||0,B.sh||0,B.nk||0)},hd:{value:new T.Vector4(B.yh||0,B.hs||1,B.cl?1:0,0)},pk:{value:new T.Color().setRGB(...(B.pc||[.8,.6,.5]),T.SRGBColorSpace)},mp:{value:lv<2?o.t[lv]:null}},far=lv==2;
+  const vpre=GV(B)+'attribute vec4 wt,st,st2;uniform vec4 bq;varying vec3 vP;varying float vb;varying vec2 vU;'+(far?'attribute vec4 vc;varying vec4 vC;':''),pre='vec3 objN=normal;';
+  const m=patch(new T.MeshLambertMaterial(),{key:'pe'+(far?2:1)+(B.cl?'h':'b')+(B.uni?'u':'')+(B.ge?'g':''),uniforms:u,vpre,vert:pre+'vP=position;vb=st.z;vU=uv;'+(far?'vC=vc;':'')+ART+'\n#ifndef FLAT_SHADED\nvNormal=normalize(normalMatrix*mat3(instanceMatrix)*objN);\n#endif\n',
     fpre:'varying vec3 vP;varying float vb;varying vec2 vU;uniform vec4 hd;uniform vec3 pk;uniform float uT;'+(far?'varying vec4 vC;':'uniform sampler2D mp;'),tail:far?'gl_FragColor.a=smoothstep(20.,42.,length(vW-uCam));':'gl_FragColor.a=0.;',
     color:`{vec4 t=${far?'vec4(pow(vC.rgb,vec3(2.2)),vC.a)':'texture2D(mp,vU)'};vec3 c=t.rgb;float s1=fract(vb*13.7),k=${B.uni?'0.':'smoothstep(.93,.60,t.a)*step(.30,s1)'},pel=smoothstep(.60,.93,t.a);
      if(k>0.){float i=floor(fract(vb*91.3)*8.);vec3 d=i<1.?vec3(.13,.21,.36):i<2.?vec3(.42,.12,.09):i<3.?vec3(.56,.36,.12):i<4.?vec3(.22,.29,.13):i<5.?vec3(.31,.25,.20):i<6.?vec3(.29,.15,.27):i<7.?vec3(.12,.30,.31):vec3(.60,.50,.35);float l=dot(c,vec3(.30,.55,.15));c=mix(c,mix(d,vec3(dot(d,vec3(.3,.55,.15))),.12)*clamp(l/dot(d,vec3(.3,.55,.15))*mix(1.,.0,.35)+.35,.25,2.1),k*.88);}
@@ -34,16 +45,16 @@ const mats=(k,o,lv)=>{const B=o.b,u={bq:{value:new T.Vector4(B.hip||0,B.kn||0,B.
      ${far?'{float q=smoothstep(16.,60.,length(vW-uCam)),l=dot(c,vec3(.3,.55,.15));c=mix(c,max(c,c/max(l,.02)*.085),.85);c=mix(c,mix(vec3(l),vec3(.16,.24,.20),.55),q*.42);}':''}diffuseColor.rgb=c*(.95+.10*fract(vb*7.3));}`,
     light:'{float ky=max(dot(diffuseColor.rgb,vec3(.333))*uKey,1e-4),r2=smoothstep('+(far?'.02,.42':'.02,.92')+',dot(reflectedLight.directDiffuse,vec3(.333))/ky);reflectedLight.directDiffuse=diffuseColor.rgb*uKeyC*mix(vec3(.11,.12,.155),vec3(.90,.86,.78),r2);reflectedLight.indirectDiffuse*=1.12*mix(.80,1.,smoothstep(0.,.9,vP.y))*(1.+.9*uLi);vec3 Vv=normalize(vViewPosition);float rm=pow(1.-clamp(dot(Vv,normal),0.,1.),3.);reflectedLight.directDiffuse+=diffuseColor.rgb*uSunC*rm*.45*uSunI*r2;}'});
   if(far)return[m];
-  const e=patch(new T.MeshBasicMaterial({side:T.BackSide}),{key:'pek',uniforms:u,vpre,vert:pre+'vN_=vec3(0.);'.replace('vN_=vec3(0.);','')+ART,world:'{vec3 on_=normalize(mat3(instanceMatrix)*normal);float ds_=length(wp_.xyz-cameraPosition);wp_.xyz+=on_*clamp(ds_*.00042,.0010,.0068);}',color:'diffuseColor.rgb=vec3(.050,.028,.023)*(.30+.70*uAmb);',tail:'gl_FragColor.a=0.;'});return[m,e]};
+  const e=patch(new T.MeshBasicMaterial({side:T.BackSide}),{key:'pek'+(B.ge?'g':''),uniforms:u,vpre,vert:pre+'vN_=vec3(0.);'.replace('vN_=vec3(0.);','')+ART,world:'{vec3 on_=normalize(mat3(instanceMatrix)*normal);float ds_=length(wp_.xyz-cameraPosition);wp_.xyz+=on_*clamp(ds_*.00042,.0010,.0068);}',color:'diffuseColor.rgb=vec3(.050,.028,.023)*(.30+.70*uAmb);',tail:'gl_FragColor.a=0.;'});return[m,e]};
 // un groupe d'habitants : L = [{k,...}], dessinés par put()
 export class Peuple{
   constructor(gr,n){this.g=gr;this.M={};this.n=n;this.mx=new T.Matrix4();this.q=new T.Quaternion();this.e=new T.Euler();this.a=V();this.b=V()}
   async charge(vu,ordre=Object.keys(this.n)){const Q=ordre.filter(k=>this.n[k]&&!this.M[k]);for(const k of Q)charge(k).catch(()=>{});for(const k of Q){let o;try{o=await charge(k)}catch(e){continue}if(this.M[k])continue;const n=this.n[k];this.M[k]=[Math.min(n,8),Math.min(n,30),n].map((c,l)=>{const g=o.g[l].clone(),A=['st','st2'].map(a=>{const q=new T.InstancedBufferAttribute(new Float32Array(c*4),4);q.setUsage(T.DynamicDrawUsage);g.setAttribute(a,q);return q}),mt=mats(k,o,l),R=mt.map(m=>new T.InstancedMesh(g,m,c));R[0].castShadow=l<2;R[0].receiveShadow=true;R[0].instanceMatrix.setUsage(T.DynamicDrawUsage);if(R[1])R[1].instanceMatrix=R[0].instanceMatrix;for(const m of R){m.frustumCulled=false;m.count=0;this.g.add(m)}
-      if(l<2)R[0].customDepthMaterial=ombre(o.b);return{R,A,c,n:0}});vu&&vu(k)}return Object.keys(this.n).every(k=>this.M[k])}
+      if(l<2)R[0].customDepthMaterial=ombre(o.b);return{R,A,c,n:0}});this.M[k].ge=!!o.b.ge;vu&&vu(k)}return Object.keys(this.n).every(k=>this.M[k])}
   begin(){for(const k in this.M)for(const l of this.M[k])l.n=0}
   // D distance caméra ; ph,mv marche ; b graine ; look tête ; br bras ; nod
-  put(k,D,x,y,z,yaw,s,o={}){const M=this.M[k];if(!M||false)return;let l=D<5.5?0:D<17?1:2;while(l<2&&M[l].n>=M[l].c)l++;const q=M[l];if(q.n>=q.c)return;this.e.set(o.tilt||0,yaw,o.roll||0,'YXZ');this.mx.compose(this.a.set(x,y,z),this.q.setFromEuler(this.e),this.b.set(s,s*(o.sy||1),s));const i=q.n++;q.R[0].setMatrixAt(i,this.mx);q.A[0].setXYZW(i,o.ph||0,o.mv||0,o.b||0,o.look||0);q.A[1].setXYZW(i,o.br||0,o.nod||0,0,0)}
+  put(k,D,x,y,z,yaw,s,o={}){const M=this.M[k];if(!M||false)return;let l=D<5.5?0:D<17?1:2;while(l<2&&M[l].n>=M[l].c)l++;const q=M[l];if(q.n>=q.c)return;this.e.set(o.tilt||0,yaw,o.roll||0,'YXZ');this.mx.compose(this.a.set(x,y,z),this.q.setFromEuler(this.e),this.b.set(s,s*(o.sy||1),s));const i=q.n++,ge=M.ge?o.ge??MG(U.time.value,o.b||0):0;q.R[0].setMatrixAt(i,this.mx);q.A[0].setXYZW(i,o.ph||0,o.mv||0,o.b||0,(o.look||0)*(1-ge));q.A[1].setXYZW(i,o.br||0,(o.nod||0)*(1-ge),ge,0)}
   end(){for(const k in this.M)for(const l of this.M[k]){for(const m of l.R){m.count=l.n;m.visible=l.n>0}if(l.n){l.R[0].instanceMatrix.needsUpdate=true;l.A[0].needsUpdate=l.A[1].needsUpdate=true}}}}
-const ombre=B=>{const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}),u={value:new T.Vector4(B.hip||0,B.kn||0,B.sh||0,B.nk||0)};m.onBeforeCompile=s=>{s.uniforms.bq=u;s.uniforms.uT=U.time;s.vertexShader='uniform float uT;attribute vec4 wt,st,st2;uniform vec4 bq;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec3 objN=vec3(0.);'+ART)};m.customProgramCacheKey=()=>'peo';return m};
+const ombre=B=>{const gu=GU(B);const m=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking}),u={value:new T.Vector4(B.hip||0,B.kn||0,B.sh||0,B.nk||0)};m.onBeforeCompile=s=>{s.uniforms.bq=u;Object.assign(s.uniforms,gu);s.uniforms.uT=U.time;s.vertexShader=GV(B)+'uniform float uT;attribute vec4 wt,st,st2;uniform vec4 bq;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec3 objN=vec3(0.);'+ART)};m.customProgramCacheKey=()=>'peo'+(B.ge?'g':'');return m};
 // objets fixes (nourriture, charrettes) : même rendu, sans animation
 export async function objet(k){const o=await charge(k);return{g:o.g,m:[mats(k,o,0),mats(k,o,1),mats(k,o,2)]}}
