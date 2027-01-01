@@ -12,6 +12,7 @@ import {HOMMES} from './dialogues.js';
 const {Geo,C,M4,V}=W,$=k=>document.getElementById(k),PI=Math.PI,nu=n=>n.replace(/_j$/,''),ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
 // un texte du récit devient une liste de répliques et de choix
 const typo=s=>s.replace(/'/g,'’').replace(/ ([?!;:»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');
+const $pa=()=>document.getElementById('pa').dataset.manette||'A';
 export const lignes=t=>{const o=[];for(let l of t.trim().split('\n')){l=l.trim();if(!l)continue;const q=o[o.length-1];if(l.startsWith('? '))o.push({q:typo(l.slice(2)).split('|').map(x=>x.trim()),r:[[],[]]});else if(/^[12] /.test(l)&&q&&q.q)q.r[l[0]-1].push(typo(l.slice(2)));else o.push(typo(l))}return o};
 // ce qui dure d'une étape à l'autre tant que rien ne le change
 const ENV=S.map(()=>({}));{const e={h:0,lin:1,ok:null,non:'',reste:'',cie:0,maitre:0,erm:1};S.forEach((s,i)=>{for(const k of['h','lin','ok','non','reste','cie','erm'])if(s[k]!==undefined)e[k]=s[k];if(s.maitrise)e.maitre=1;if(s.h===undefined&&s.ht)e.h=s.ht[1];Object.assign(ENV[i],e)})}
@@ -125,7 +126,7 @@ export function makeHistoire(d){
     souffle(){let t=0,p=0,ok=0,app=false,brille=0;const BUT=17,A=()=>app=true,R=()=>app=false,kd=e=>{if(/^(Space|Enter)$/.test(e.code)){app=e.type=='keydown';e.preventDefault()}};hud.addEventListener('pointerdown',A);addEventListener('pointerup',R);addEventListener('pointercancel',R);addEventListener('keydown',kd);addEventListener('keyup',kd);montre(1,1);H.sombre=.45;
       return{fige:1,cible:()=>null,get etat(){return{t,p,ok}},set app(v){app=v},maj(dt){t+=dt;const c=.5-.5*Math.cos(t*2*PI/5.6);p=Math.max(0,Math.min(1,p+(app?dt:-dt)/2.5));const e=Math.abs(p-c),bon=e<.30;ok=Math.max(0,ok+(bon?dt:-dt*.6));brille+=((bon?1:0)-brille)*Math.min(1,dt*6);ecran(320,372);const x=160,y=160;
           rond(x,y,150,'rgba(8,14,30,.72)');arc(x,y,146,1,'rgba(217,164,65,.25)',5);arc(x,y,146,Math.min(1,ok/BUT),'#f1c765',5);rond(x,y,34+92*c,'rgba(176,222,255,.95)',3.5);rond(x,y,34+92*p,`rgba(255,${200+40*brille|0},${120+70*brille|0},${.30+.35*brille})`);rond(x,y,34+92*p,'#ffe9b8',2);
-          cx.fillStyle='#fdf1d3';cx.font='700 21px "Shippori Mincho",Georgia,serif';cx.textAlign='center';const m=Math.sin(t*2*PI/5.6)>0;cx.strokeStyle='#060a16';cx.lineWidth=4;cx.lineJoin='round';const tx=m?'Pose ton doigt : inspire':'Lâche : souffle';cx.strokeText(tx,x,346);cx.fillText(tx,x,346);if(ok>=BUT)finit()},
+          cx.fillStyle='#fdf1d3';cx.font='700 21px "Shippori Mincho",Georgia,serif';cx.textAlign='center';const m=Math.sin(t*2*PI/5.6)>0;cx.strokeStyle='#060a16';cx.lineWidth=4;cx.lineJoin='round';const tx=m?(document.body.classList.contains('man')?`Garde ${$pa()} appuyé : inspire`:'Pose ton doigt : inspire'):'Lâche : souffle';cx.strokeText(tx,x,346);cx.fillText(tx,x,346);if(ok>=BUT)finit()},
         fin(){hud.removeEventListener('pointerdown',A);removeEventListener('pointerup',R);removeEventListener('pointercancel',R);removeEventListener('keydown',kd);removeEventListener('keyup',kd);montre(0);H.sombre=0}}},
     // trouver sans voir : l'anneau bat plus vite quand on approche
     ecoute(s){let ph=0,att=0;const vus=()=>H.sub.filter(x=>x!='i');const allume=()=>d.ames(vus().map(i=>[s.caches[i][1],s.caches[i][2]]));montre(1);H.sombre=.58;let bat=0;

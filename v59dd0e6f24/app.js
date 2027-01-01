@@ -1,6 +1,6 @@
 // Akio : décors peints à caméra fixe, personnages en 3D par-dessus
 import{SON}from'./sons.js';
-import{makePeche}from'./peche.js';import{makePlan}from'./plan.js';import{makeLampes}from'./lampes.js';import{makeSauvegardes}from'./sauvegardes.js';
+import{makePeche}from'./peche.js';import{makeManette}from'./manette.js';import{makePlan}from'./plan.js';import{makeLampes}from'./lampes.js';import{makeSauvegardes}from'./sauvegardes.js';
 import{makeVoyage}from'./voyage.js';
 import{makeHistoire}from'./histoire.js';
 import{TAG}from'./recit.js';
@@ -138,13 +138,14 @@ let paps=[];
 function peupler(l){for(const p of vies){sV.remove(p);p.geometry.dispose();p.material.dispose()}vies=[];for(const p of paps)scene.remove(p.g);paps=[];if(plu){sV.remove(plu);plu.geometry.dispose();plu.material.dispose();plu=null;pli=0}
   if(l.petales)pts(l.feuilles?Math.round(30*l.feuilles):0,0,...boite(l.petales));if(l.poussiere)pts(150,1,...boite(l.poussiere));if(l.ames&&nuit)for(const a of l.ames)pts(a.n*40,4,[a.p[0],a.p[2],-a.p[1]],[a.R,a.H,a.n]);for(const v of l.vapeurs||[])pts(14,2,[v[0],v[2],-v[1]],[v[3],0,0])}
 // ---------- commandes
+const man=makeManette({bout:()=>bout,son:()=>{try{SON.joue('sac2',.10)}catch(e){}}});
 const inp={x:0,y:0,k:{},id:null,ox:0,oy:0};
 {const c=$('c'),st=$('st'),r=56;const bouge=e=>{let dx=e.clientX-inp.ox,dy=e.clientY-inp.oy;const l=Math.hypot(dx,dy);if(l>r){inp.ox+=dx*(1-r/l)*.35;inp.oy+=dy*(1-r/l)*.35;dx*=r/l;dy*=r/l}st.style.setProperty('--x',dx+'px');st.style.setProperty('--y',dy+'px');inp.x=dx/r;inp.y=dy/r};
  c.addEventListener('pointerdown',e=>{if(inp.id!==null)return;if(window.J_TAP&&J_TAP())return;inp.id=e.pointerId;try{c.setPointerCapture(e.pointerId)}catch(x){}inp.ox=e.clientX;inp.oy=e.clientY;st.style.left=e.clientX+'px';st.style.top=e.clientY+'px';st.classList.add('on');bouge(e)});c.addEventListener('pointermove',e=>{if(e.pointerId===inp.id)bouge(e)});
  const fin=e=>{if(e.pointerId!==inp.id)return;inp.id=null;inp.x=inp.y=0;st.classList.remove('on')};c.addEventListener('pointerup',fin);c.addEventListener('pointercancel',fin);c.addEventListener('lostpointercapture',fin);c.addEventListener('contextmenu',e=>e.preventDefault());
  addEventListener('keydown',e=>{inp.k[e.code]=1;if(/^Arrow|Space/.test(e.code))e.preventDefault()});addEventListener('keyup',e=>{inp.k[e.code]=0});addEventListener('blur',()=>{inp.k={}})}
 function lire(){let x=inp.x,y=inp.y,run=Math.hypot(x,y)>.82;const k=inp.k,kx=(k.ArrowRight||k.KeyD?1:0)-(k.ArrowLeft||k.KeyA?1:0),ky=(k.ArrowDown||k.KeyS?1:0)-(k.ArrowUp||k.KeyW?1:0);if(kx||ky){const l=Math.hypot(kx,ky);x=kx/l;y=ky/l;run=!!(k.ShiftLeft||k.ShiftRight)}
- for(const g of(navigator.getGamepads?navigator.getGamepads():[])||[]){if(!g||!g.connected)continue;let a=g.axes[0]||0,b=g.axes[1]||0;const B=i=>g.buttons[i]&&g.buttons[i].pressed;if(B(14))a=-1;if(B(15))a=1;if(B(12))b=-1;if(B(13))b=1;const l=Math.hypot(a,b);if(l>.2){const m=Math.min(1,l);x=a/l*m;y=b/l*m;run=m>.88||B(0)||B(1)||B(7)}}
+ if(!man.menu)for(const g of(navigator.getGamepads?navigator.getGamepads():[])||[]){if(!g||!g.connected)continue;let a=g.axes[0]||0,b=g.axes[1]||0;const B=i=>g.buttons[i]&&g.buttons[i].pressed;if(B(14))a=-1;if(B(15))a=1;if(B(12))b=-1;if(B(13))b=1;const l=Math.hypot(a,b);if(l>.2){const m=Math.min(1,l);x=a/l*m;y=b/l*m;run=m>.88||B(6)||B(7)}}
  return{x,y,l:Math.min(1,Math.hypot(x,y)),run}}
 // ---------- Akio et Lin
 let hero,lin,ici,loup=false,bout=null;const ang=a=>Math.atan2(Math.sin(a),Math.cos(a)),RA=.21;
@@ -312,7 +313,6 @@ const opt={q:'auto',mus:.65,eff:.65};let fixe=false;function appOpt(){const m=de
  const MI=[...document.querySelectorAll('.mi')],vise=b=>{if(b.getAttribute('aria-disabled')=='true')return;MI.forEach(x=>x.classList.toggle('on',x===b))};for(const b of MI){b.addEventListener('pointerenter',()=>vise(b));b.addEventListener('focus',()=>vise(b));b.addEventListener('pointerdown',()=>vise(b))}
  const bouge=d=>{const L=MI.filter(b=>!b.disabled&&b.getAttribute('aria-disabled')!='true'),i=L.findIndex(b=>b.classList.contains('on'));if(L.length)L[(i+d+L.length)%L.length].focus({preventScroll:true})};
  addEventListener('keydown',e=>{if(document.body.classList.contains('go')||o.classList.contains('on')||cr.classList.contains('on'))return;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();bouge(e.key=='ArrowDown'?1:-1)}});
- {let pv=[];const tour=()=>{if(document.body.classList.contains('go'))return;const p=[...(navigator.getGamepads?.()||[])].find(Boolean);if(p){const k=[p.buttons[13]?.pressed||p.axes[1]>.6,p.buttons[12]?.pressed||p.axes[1]<-.6,p.buttons[0]?.pressed,p.buttons[1]?.pressed];if(k[3]&&!pv[3]){fin();cfin()}else if(!o.classList.contains('on')&&!cr.classList.contains('on')){if(k[0]&&!pv[0])bouge(1);if(k[1]&&!pv[1])bouge(-1);if(k[2]&&!pv[2])MI.find(b=>b.classList.contains('on'))?.click()}pv=k}requestAnimationFrame(tour)};tour()}
  g('l').addEventListener('keydown',e=>{if(!/^Arrow(Up|Down)$/.test(e.key))e.stopPropagation();if(e.key=='Escape'){if(cr.classList.contains('on'))cfin();else if(o.classList.contains('on'))fin()}});}
 (async()=>{let n=0;const N=9,q=async p=>{const r=await p;avance(++n/N*92);return r},ch=(k)=>tex(k+'.webp',{...(k=='noise'?{wrapS:T.RepeatWrapping,wrapT:T.RepeatWrapping}:CLP),colorSpace:k=='noise'?T.NoColorSpace:T.SRGBColorSpace,anisotropy:4}).then(t=>{TEX[k]=t});
   await Promise.all([...['cloth','clothl','face','facew','facel','facelw','noise'].map(k=>q(ch(k))),q(charger('maison_ext')),q(charger(partie()?.lieu||'maison_int').catch(()=>{}))]);cu.nz.value=TEX.noise;
@@ -337,7 +337,7 @@ const opt={q:'auto',mus:.65,eff:.65};let fixe=false;function appOpt(){const m=de
   // sa vidéo du début, puis la partie ; la musique continue, plus bas
   film.debut=()=>film('debut.mp4');
   let parti=false;const jouer=async neuf=>{if(parti)return;parti=true;SON.init();ici&&SON.lieu(ici.n,nuit);document.activeElement?.blur();if(neuf){await film.debut();bout.reprise(15,{});serv.reprise();porte.chapeau=porte.sabre=false;porte.tete=porte.teteL=0;temps.t=240;nuit=false;placer('maison_int',[.25,.35],0);noir=1;fondu={t:0,ok:1};hist.debut();aideDebut()}else{const p=partie();b.disabled=true;try{await reprendre(p)}catch(e){placer('maison_ext',[1.3,-4],.35)}noir=1;fondu={t:0,ok:1}}document.body.classList.add('go');der=performance.now();requestAnimationFrame(boucle);setInterval(sauver,8000);addEventListener('visibilitychange',()=>{if(document.hidden)sauver()});addEventListener('pagehide',sauver)};
-  const aideDebut=()=>aide(matchMedia('(pointer:coarse)').matches?'Glisse le doigt pour marcher. Pousse plus loin pour courir.':'Flèches pour marcher, Maj pour courir, F pour se transformer.');
+  const aideDebut=()=>aide(document.body.classList.contains('man')?'Stick gauche pour marcher. Pousse à fond pour courir.':matchMedia('(pointer:coarse)').matches?'Glisse le doigt pour marcher. Pousse plus loin pour courir.':'Flèches pour marcher, Maj pour courir, F pour se transformer.');
   const sv=makeSauvegardes({partie,place:()=>place,nombre:NP,efface:i=>{try{localStorage.removeItem(cle_(i))}catch(e){}maj_()},copie:i=>{sauver();try{localStorage.setItem(cle_(i),localStorage.getItem(cle_(place)))}catch(e){}},joue:(i,neuf)=>{place=i;try{localStorage.setItem('akio-place',i)}catch(e){}if(neuf)try{localStorage.removeItem(cle_(i))}catch(e){}jouer(neuf)}});
   const L4=()=>[1,2,3,4].filter(i=>partie(i)),maj_=()=>{const q=L4().length>0;q?ld.removeAttribute('aria-disabled'):ld.setAttribute('aria-disabled','true')};bout.sauvegarde=()=>sv.ouvre('s');
   b.onclick=()=>L4().length?sv.ouvre('n'):sv.joue(1,true);ld.onclick=()=>{L4().length&&sv.ouvre('c')};maj_();if(window.RETOUR&&L4().length)document.querySelectorAll('.mi').forEach(x=>x.classList.toggle('on',x===ld));window.READY=1;
