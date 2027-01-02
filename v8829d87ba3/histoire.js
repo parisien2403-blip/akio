@@ -27,6 +27,8 @@ export function makeHistoire(d){
   const dire=(t,o)=>new Promise(ok=>t?d.recit(lignes(t),ok,o):ok());
   // ---------- ce qui découle de l'étape : formes, Lin, portes, décor
   const formes=()=>{if(!V_())return;const e=E();if(e.reste=='h')d.mue(false);else if(e.reste=='l')d.mue(true);else if(!e.maitre)d.mue(temps.nuit)};
+  // l'histoire impose-t-elle sa forme, ici et maintenant ?
+  H.contraint=()=>{if(!V_())return false;const e=E();return e.reste=='l'||e.reste=='h'||!e.maitre&&!!temps.nuit};H.carte=(...a)=>carte(...a);
   H.forme=n=>{if(!V_())return true;formes();return false};
   H.change=f=>{// le bouton au loup : a-t-il la main ?
     if(!V_())return true;const e=E();if(P_().mue)return true;if(e.reste=='l'){aide('Le loup garde la porte. Akio n’arrive plus à revenir.');return false}if(e.reste=='h'){aide(f?'Pas ici. On pourrait le voir.':'');return false}if(!e.maitre&&temps.nuit){aide('La nuit, le loup commande. Akio ne sait pas encore lui dire non.');return false}return true};
@@ -80,7 +82,7 @@ export function makeHistoire(d){
   const ronde=(a,dt)=>{const q=a.ronde,n=q.length;if(a.x===undefined){a.x=q[0][0];a.y=q[0][1];a.j=1;a.sg=1;a.p_=0}if(a.p_>0){a.p_-=dt;a.mv+=(0-a.mv)*Math.min(1,dt*6);const c=q[a.j];if(a.p_<.9){const w=Math.atan2(c[0]-a.x,-(c[1]-a.y));a.a=ang(a.a+ang(w-a.a)*Math.min(1,dt*4))}return}const c=q[a.j],dx=c[0]-a.x,dy=c[1]-a.y,D=Math.hypot(dx,dy);if(D<.1){if(a.tour)a.j=(a.j+1)%n;else{if(a.j+a.sg<0||a.j+a.sg>=n)a.sg*=-1;a.j+=a.sg}a.p_=a.tour?.5:2.2;return}a.x+=dx/D*a.v*dt;a.y+=dy/D*a.v*dt;a.a=ang(a.a+ang(Math.atan2(dx,-dy)-a.a)*Math.min(1,dt*5));a.ph+=dt*a.v*5.2/a.s;a.mv+=(1-a.mv)*Math.min(1,dt*6)};
   // ---------- passer sans être vu : chaque garde a un champ de vision, la jauge monte tant qu'il nous voit
   const LG=3.5,OU=.56;
-  const ombres=()=>{const s=V_()&&P_();if(!s||!s.ombre||nu(lieu())!=s.l||occupe)return[];return acteurs.filter(a=>a.garde&&a.x!==undefined).map(a=>({x:a.x,y:a.y,z:haut(a.x,a.y),a:a.a,L:LG,o:OU,g:a.g}))};
+  const ombres=()=>{const s=V_()&&P_();if(!s||!s.ombre||nu(lieu())!=s.l||occupe||d.combat().on)return[];return acteurs.filter(a=>a.garde&&a.x!==undefined).map(a=>({x:a.x,y:a.y,z:haut(a.x,a.y),a:a.a,L:LG,o:OU,g:a.g}))};
   const vu=dt=>{let m=0;for(const a of acteurs){if(!a.garde||a.x===undefined)continue;const D=Math.hypot(me.x-a.x,me.y-a.y),w=Math.abs(ang(Math.atan2(me.x-a.x,-(me.y-a.y))-a.a)),v=!d.combat().voile&&(D<LG&&w<OU||D<1.7&&me.v>2.9);a.g=Math.max(0,Math.min(1,a.g+dt*(v?(D<1.8?2.2:.95):-1.1)));m=Math.max(m,a.g)}H.jauge=m;return m};
   async function pris(){const s=P_();SON.joue(temps.nuit?'corbeau2':'gong1',.34);H.jauge=0;const o=s.ombre.entree;await carte('','Repéré !',E().ok&&/k_/.test(E().ok.source)?'Hane fait diversion. Vous revenez à l’entrée.':'Akio s’échappe de justesse et revient sur ses pas.',()=>{d.placer(...d.jn(o));for(const a of acteurs)a.g=0},2600);aide(typo(s.regle||'Passe dans le dos des gardes.'))}
   // ---------- ce qu'on trouve par terre
@@ -113,8 +115,8 @@ export function makeHistoire(d){
     return null};
   // ---------- à chaque image
   H.maj=dt=>{const l0=lieu(),l=nu(l0);H.hud&&H.hud(dt);if(H.fini&&!V_())decor();if(!V_()||neuf||occupe)return;if(H.i+l0!=vuL){vuL=H.i+l0;H.t=0;H.att=0;const s=P_();if(s.ht&&l==s.ht[0]&&temps.phase!=s.ht[1]){temps.va(s.ht[1],500);heure()}cle='';etat()}
-    if(ep&&ep.maj&&(ep.fige||d.libre())){ep.maj(dt);if(!ep||ep.fige)return}if(!d.libre())return;const s=P_();H.t+=dt;
-    if(s.ombre){if(l==s.l){if(vu(dt)>=1){H.jauge=0;pris();return}const q=s.ombre.sortie;if(Math.hypot(me.x-q[0],me.y-q[1])<q[2]||s.ombre.y&&me.y>s.ombre.y){H.jauge=0;finit()}}return}H.jauge=0;
+    if(ep&&ep.maj&&(ep.fige||d.libre())){ep.maj(dt);if(!ep||ep.fige)return}if(!d.libre())return;const s=P_();if(!s.ombre&&d.accueil().actif())return;H.t+=dt;
+    if(s.ombre){if(l==s.l){if(d.combat().on||d.accueil().actif())return;if(vu(dt)>=1){H.jauge=0;if(/^k_/.test(l)||!d.loup())pris();else{const G=acteurs.filter(a=>a.garde&&a.x!==undefined);acteurs=acteurs.filter(a=>!G.includes(a));d.accueil().surpris(G,()=>{aide('La voie est libre. File avant qu’il en vienne d’autres !')},async()=>{d.accueil().reset();await prepare(s);pris()})}return}const q=s.ombre.sortie;if(Math.hypot(me.x-q[0],me.y-q[1])<q[2]||s.ombre.y&&me.y>s.ombre.y){H.jauge=0;finit()}}return}H.jauge=0;
     if(H.t<(s.t??.7))return;if(s.paie||s.trouve||s.quest){if(s.paie)but();return}
     if(s.peche){if(d.poissons()>base){if(!H.pris){H.pris=1;H.t=-1.2}else{H.pris=0;const p=d.pec();p&&p.on&&p.fin();finit()}}return}
     if(s.auto){finit();return}if(l!=s.l)return;if(s.p&&Math.hypot(me.x-s.p[0],me.y-s.p[1])>(s.r||2.4))return;

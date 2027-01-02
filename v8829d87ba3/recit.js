@@ -371,13 +371,13 @@ gamin:Je ne dirai rien. Tonnerre non plus. C'est mon cheval. Il est en bois.
 gamin:Il y a des gardes partout, ce matin. Ils fouillent les maisons. La vieille du temple a dit : « Si tu vois un loup qui pleure, amène-le-moi. »
 A:Je ne pleure pas.
 gamin:Non. C'est la rosée.`},
-{id:'3h',but:'Traverse le village du canal sans être vu',regle:'Les gardes ne voient que devant eux. Passe dans leur dos, et ne cours pas trop près.',l:'b_canal',ombre:{entree:['b_canal',[-11.3,-4.3],1.57],sortie:[10.6,-4.9,1.8]},calme:/b_canal/,acteurs:[
+{id:'3h',but:'Traverse le village du canal sans être vu',regle:'Les gardes ne voient que devant eux. Passe dans leur dos, et ne cours pas trop près. S’ils te voient, il faudra te battre.',l:'b_canal',ombre:{entree:['b_canal',[-11.3,-4.3],1.57],sortie:[10.6,-4.9,1.8]},calme:/chemin|b_|bourg/,acteurs:[
  {l:'b_canal',k:'lancier',s:1.1,garde:1,v:.95,ronde:[[-7.6,-4.3],[-7.6,-.9]]},{l:'b_canal',k:'cornu',s:1.1,garde:1,v:.9,ronde:[[8.7,-.9],[8.7,-3.7]]}],dit:`
 A:Ils ne m'ont pas vu. Encore un effort.`},
-{id:'3i',but:'Traverse le bourg sans être vu',l:'bourg',ombre:{entree:['bourg',[-8.0,-3.9],1.57],sortie:[8.2,-3.8,1.8]},calme:/bourg/,acteurs:[
+{id:'3i',but:'Traverse le bourg sans être vu',l:'bourg',ombre:{entree:['bourg',[-8.0,-3.9],1.57],sortie:[8.2,-3.8,1.8]},calme:/chemin|b_|bourg/,acteurs:[
  {l:'bourg',k:'lancier',s:1.1,garde:1,v:.95,ronde:[[-5.2,-3.6],[-1.2,-4.6]]},{l:'bourg',k:'rempart',s:1.1,garde:1,x:2.2,y:-1.6,a:0,balaie:1.0},{l:'bourg',k:'cornu',s:1.1,garde:1,v:.9,ronde:[[6.8,-4.6],[3.6,-3.4]]}],dit:`
 A:Le temple est juste derrière.`},
-{id:'3j',but:'Retrouve l’aïeule au temple',l:'b_temple',p:[1.2,8.9],r:2.5,dit:`
+{id:'3j',but:'Retrouve l’aïeule au temple',l:'b_temple',p:[1.2,8.9],r:2.5,calme:/chemin|b_|bourg/,acteurs:[{l:'b_temple',k:'aieule',x:1.2,y:8.9,a:3.5}],dit:`
 aieule:Viens là. Viens derrière le pilier. Mon pauvre petit.
 A:Ils l'ont prise.
 aieule:Je sais. Tout le village a entendu les ailes.
