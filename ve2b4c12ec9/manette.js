@@ -2,7 +2,7 @@
 const $=i=>document.getElementById(i);
 const LET={x:['A','B','X','Y','LB','RB','LT','RT','Vue','Menu','L3','R3'],p:['✕','○','□','△','L1','R1','L2','R2','Partage','Options','L3','R3'],n:['B','A','Y','X','L','R','ZL','ZR','−','+','L3','R3']};
 // le bouton qui va avec chaque commande à l'écran
-const TOUCHE={pa:0,ma:0,sac:2,w:3,et:4,pl:5,jn:8,oc:10,os:11,cp:1,sx:1,rx:1,bx:1};
+const TOUCHE={cA:0,cE:1,cG:2,fl:1,vo:4,pa:0,ma:0,sac:2,w:3,et:4,pl:5,jn:8,oc:10,os:11,cp:1,sx:1,rx:1,bx:1};
 export function makeManette(d){const M={menu:false};let pv=[],actif=false,genre='',cible=null,cle='',rep=0,sens='',t0=0,gauche=0,im=0;
   const pad=()=>{let b=null;for(const g of(navigator.getGamepads&&navigator.getGamepads())||[])if(g&&g.connected&&g.buttons.length>3&&(!b||g.timestamp>b.timestamp))b=g;return b};
   const marque=g=>{const k=/054c|dualsense|dualshock|playstation|sony/i.test(g.id)?'p':/057e|nintendo|joy-con|pro controller/i.test(g.id)?'n':'x';if(k==genre)return;genre=k;for(const i in TOUCHE){const e=$(i);e&&(e.dataset.manette=LET[k][TOUCHE[i]])}for(const i of['so','bg']){$(i).dataset.g1=LET[k][4];$(i).dataset.g2=LET[k][5]}};
@@ -45,6 +45,8 @@ export function makeManette(d){const M={menu:false};let pv=[],actif=false,genre=
     if(film){if(neuf(1)||neuf(9))$('cp').click();return}
     if(!jeu()&&$('in')){if(neuf(0)||neuf(1)||neuf(9))touche('keydown');return}
     if(!p){if(pan){pan=null;vise(null)}if(!jeu())return;
+      const c=d.combat&&d.combat();if(c&&c.on&&!on('di')){if(neuf(0))c.attaque();if(neuf(1))c.esquive();if(neuf(2))c.garde(1);if(lache(2))c.garde(0);if(neuf(3))presse('w');if(neuf(4))c.voilons();if(neuf(9))d.bout().voirSac('r');return}
+      if(c&&neuf(1)&&d.loup()&&!document.body.classList.contains('assis')&&!on('di'))c.sens();if(c&&neuf(4)&&on('vo')){c.voilons();return}
       if(neuf(0)){M.bas=1;touche('keydown')}if(neuf(1)&&document.body.classList.contains('assis'))$('rx').click();if(neuf(2))d.bout().voirSac();if(neuf(3))presse('w');if(neuf(4))presse('et');if(neuf(5))d.bout().voirSac('p');if(neuf(8))vu($('jn'))&&$('jn').classList.contains('on')?$('jn').click():d.bout().voirSac('p');if(neuf(9))d.bout().voirSac('r');if(neuf(10))presse('oc');if(neuf(11))presse('os');return}
     // la carte se promène au stick et se rapproche avec les gâchettes
     const ck=p.id=='sg'&&p.classList.contains('plan')?$('ck'):null;

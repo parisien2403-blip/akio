@@ -544,7 +544,7 @@ M:Dors, maintenant.
 L:Vous aussi.
 M:Je ne dors pas.
 L:Je sais. Je vous entends marcher. Vous faites le tour, et vous vous arrêtez devant la même porte.`},
-{id:'5a',titre:[5,'La piste des corbeaux'],h:0,place:['foret',[.3,5.2],0],but:'Retourne au village des animaux',ok:/^(foret|riviere|cascade|animaux|a_|mort|terrier|i_(grenouille|loutre|tanuki|ecureuil|lapin|hibou))/,non:'La piste va vers l’est. Pas par là.',l:'animaux',p:[-7.6,-1.6],r:2.4,dit:`
+{id:'5a',titre:[5,'La piste des corbeaux'],h:0,reste:'',place:['foret',[.3,5.2],0],but:'Retourne au village des animaux',ok:/^(foret|riviere|cascade|animaux|a_|mort|terrier|i_(grenouille|loutre|tanuki|ecureuil|lapin|hibou))/,non:'La piste va vers l’est. Pas par là.',l:'animaux',p:[-7.6,-1.6],r:2.4,dit:`
 macaque:Tu es seul.
 A:Ils l'ont prise. Le soir même.
 macaque:… C'est ma faute. Je l'ai laissée parler devant tout le monde. J'étais heureux. On devient imprudent, quand on est heureux.
@@ -608,6 +608,21 @@ faucon:Il sème des plumes. Exprès. Comme s'il voulait qu'on le trouve, et pas 
  {l:'mort1',x:-3.2,y:-3.4,m:'plume',lib:'Examiner',dit:`A:Plantée toute droite. Comme chez nous.`},
  {l:'mort1',x:.7,y:-2.7,m:'plume',lib:'Examiner',dit:`A:Il y a une tache, sur celle-là. Du sang. Il est blessé.`},
  {l:'mort1',x:4.9,y:-3.1,m:'plume',lib:'Examiner',dit:`A:Des petits pas. Les mêmes qu'autour de la maison. C'est lui. C'est lui qui a planté la première.`}]},
+{id:'5d2',but:'Deviens loup, et suis l’odeur avec ton flair',l:'mort1',p:[-.1,-1.5],r:1.5,odeur:{l:'mort1',x:-.1,y:-1.3,c:'#a06bff',t:'Une odeur de mousse et de pluie. Et très loin dessous, de la peur.'},dit:`
+A:Cette odeur… Je l'ai déjà sentie, dans la grande forêt. C'est un gardien.
+N:Rien ne bouge. Puis, sous le vieux portique, le noir se met à respirer.
+A:Non. Tu n'es pas comme ça. Vous êtes ronds, et doux, et de toutes les couleurs…
+N:Quelque chose ouvre les yeux. Ils ne reconnaissent personne.
+A:Qu'est-ce qu'ils t'ont fait ?`},
+{id:'5d3',but:'Calme l’ombre du gardien',l:'mort1',ep:'combat',combat:{x:-.1,y:-.3,ici:[1.2,-3.6],arene:{x:.9,y:-2.75,rx:5.1,ry:2.5}},dit:`
+N:La couleur revient d'un seul coup, comme quand on se souvient d'un mot. Autour de lui, pour la première fois depuis huit ans, l'herbe sort de terre.
+A:Te voilà.
+N:Le gardien pose son front contre le genou d'Akio. Il sent la mousse, et la pluie.
+A:Tu gardais ceux qui sont tombés ici. Et personne n'est venu te relever. C'est ça ?
+N:Un ronronnement très grave, qu'on entend surtout avec les côtes.
+A:Alors les ombres… c'est vous. Tous ceux qu'on a laissés seuls.
+N:Une lueur violette glisse de sa fourrure, et s'enroule autour du poignet d'Akio.`,puis:`
+N:Le voile du gardien : pendant quelques secondes, plus personne ne peut voir Akio. Il servira quand il y aura des gardes.`},
 {id:'5e',but:'Approche-toi du corbeau blessé',l:'mort1',p:[8.4,-3.4],r:2.0,acteurs:[{l:'mort1',k:'hane',x:8.4,y:-2.9,a:-.4,bas:2}],dit:`
 N:Un jeune corbeau, adossé à la vieille lanterne. Pas d'armure : une vieille tunique rapiécée, trop grande pour lui, et une plume claire plantée dans ses cheveux.
 H:N'approche pas ! J'ai une lame !
