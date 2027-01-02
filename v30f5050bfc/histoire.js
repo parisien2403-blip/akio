@@ -19,7 +19,7 @@ const ENV=S.map(()=>({}));{const e={h:0,lin:1,ok:null,non:'',reste:'',cie:0,mait
 const rang=id=>S.findIndex(s=>s.id==id);
 export function makeHistoire(d){
   const {me,li,scene,lieu,haut,temps,heure,sauver}=d,H={i:-1,sub:[],lin:null,t:0,fini:false,sombre:0},V_=()=>H.i>=0,E=()=>ENV[H.i],P_=()=>S[H.i];
-  let vuL='',occupe=false,neuf=false,base=0,rep=null,calme0=false,msg=0,ep=null,obj=[],lum=[],cle='';
+  let vuL='',occupe=false,neuf=false,base=0,rep=null,calme0='false|false',msg=0,ep=null,obj=[],lum=[],cle='';
   const aide=t=>d.aide(t.replace(/^L: /,'Lin : '));
   // ---------- écran de titre : noir, quelques mots, puis retour au jeu
   const carte=(ht,titre,bas,pendant,tps)=>new Promise(ok=>{occupe=true;const c=$('ct');c.innerHTML='';for(const[t,x]of[['small',ht],['strong',titre],['em',bas]])if(x){const e=document.createElement(t);e.textContent=x;c.append(e)}c.classList.add('on');const t0=Date.now();setTimeout(async()=>{try{pendant&&await pendant()}catch(e){console.error(e)}setTimeout(()=>{c.classList.remove('on');setTimeout(()=>{occupe=false;ok()},700)},Math.max(300,(tps||(ht?3600:2300))-(Date.now()-t0)))},750)});
@@ -33,16 +33,16 @@ export function makeHistoire(d){
   H.change=f=>{// le bouton au loup : a-t-il la main ?
     if(!V_())return true;const e=E();if(P_().mue)return true;if(e.reste=='l'){aide('Le loup garde la porte. Akio n’arrive plus à revenir.');return false}if(e.reste=='h'){aide(f?'Pas ici. On pourrait le voir.':'');return false}if(!e.maitre&&temps.nuit){aide('La nuit, le loup commande. Akio ne sait pas encore lui dire non.');return false}return true};
   const but=()=>{const s=V_()&&P_(),b=s&&s.but?(s.but2&&d.pieces()<s.paie?s.but2:s.but)+(s.nq?` (${Math.min(H.sub.length,s.nq)}/${s.nq})`:s.trouve&&s.trouve.length>1?` (${H.sub.length}/${s.trouve.length})`:''):'';if($('hb').textContent!=b)$('hb').textContent=b;$('bu').classList.toggle('on',!!b)};
-  const etat=()=>{const s=V_()&&P_(),p=d.pec();H.lin=null;if(s){if(s.linA)H.lin=s.linA[0]==nu(lieu())?{x:s.linA[1],y:s.linA[2],yaw:s.linA[3]}:false;else if(!E().lin)H.lin=false}if(p)p.force=s&&s.peche?'poisson':'';but();const c=H.calme(lieu());if(c!=calme0){calme0=c;d.regens()}decor()};
+  const etat=()=>{const s=V_()&&P_(),p=d.pec();H.lin=null;if(s){if(s.linA)H.lin=s.linA[0]==nu(lieu())?{x:s.linA[1],y:s.linA[2],yaw:s.linA[3]}:false;else if(!E().lin)H.lin=false}if(p)p.force=s&&s.peche?'poisson':'';but();const c=H.calme(lieu())+'|'+H.plein(lieu());if(c!=calme0){calme0=c;d.regens()}decor()};
   H.sansAkio=()=>V_()&&!!P_().sansA&&!neuf;
   H.absente=()=>V_()&&!E().lin&&!P_().linA;
   H.ermite=()=>H.fini?false:!V_()||!!E().erm;
   // ceux qui parlent à cette étape : on ne commence pas sans eux
   H.noms=()=>{const s=V_()&&P_();return s?[...new Set([...((s.intro||'')+'\n'+(s.dit||'')+'\n'+(s.puis||'')).matchAll(/^\s*(?:\d+ )?([a-z]\w+):/gm)].map(m=>m[1]))]:[]};const pasLa=()=>H.noms().some(k=>d.vient(k))||acteurs.some(a=>ici(a)&&!a.suit&&!troupe(a.k,a.f).pret);
-  H.calme=l=>{const s=V_()&&P_();return!!(s&&s.calme&&s.calme.test(nu(l)))};
+  H.plein=l=>V_()&&(P_().l==nu(l)||!!P_().acteurs&&P_().acteurs.some(a=>a.l==nu(l)));H.calme=l=>{const s=V_()&&P_();return!!(s&&s.calme&&s.calme.test(nu(l)))};
   H.sans=()=>V_()&&P_().sans||(H.fini?[]:null);
   H.parole=(k,n)=>{if(!H.absente())return null;const L=SEUL[HOMMES.has(k)?'homme':'bete'];return L[n%L.length]};
-  H.bloque=v=>{if(!V_())return false;const e=E();v=nu(v);if(e.reste=='l'&&/^(i_(?!grenouille|loutre|tanuki|ecureuil|lapin|hibou)|auberge|echoppe|foyer|temple)/.test(v)){aide('Un loup, en plein jour, chez les hommes ? Mieux vaut rester dehors.');return true}if(!e.ok||e.ok.test(v))return false;aide(e.non||'Pas par là.');return true};
+  H.bloque=v=>{if(!V_())return false;const e=E();v=nu(v);if(v=='i_kogen')v='sanctuaire';if(e.reste=='l'&&/^(i_(?!grenouille|loutre|tanuki|ecureuil|lapin|hibou)|auberge|echoppe|foyer|temple)/.test(v)){aide('Un loup, en plein jour, chez les hommes ? Mieux vaut rester dehors.');return true}if(!e.ok||e.ok.test(v))return false;aide(e.non||'Pas par là.');return true};
   H.gele=()=>V_();H.occupe=()=>occupe||!!(ep&&ep.fige);H.actif=()=>V_();
   // ---------- passer à l'étape suivante
   async function commence(frais){const s=P_(),e=E();H.t=0;H.pris=0;vuL='';cle='';if(ep){ep.fin&&ep.fin();ep=null}H.sombre=0;
@@ -69,7 +69,7 @@ export function makeHistoire(d){
   // ce qu'il faut charger et poser pour l'étape
   async function prepare(s){const L=H.fini?APRES:(s.acteurs||[]);acteurs=L.map((a,i)=>({b:(i*.37+.21)%1,ph:i*1.7,mv:0,lk:0,s:1,...a,a0:a.a??0,a:a.a??0,i:0,g:0}));if(V_()&&E().cie){acteurs.push({l:'*',k:'hane',suit:1,s:1,b:.4,ph:0,mv:0,lk:0,a:0,a0:0,x:0,y:0})}
     for(const a of acteurs){for(const k of[a.k,a.kj])if(k)troupe(k,a.f)}const t0=Date.now();while(acteurs.some(a=>!troupe(a.k,a.f).pret)&&Date.now()-t0<6000)await new Promise(r=>setTimeout(r,60))}
-  const ici=a=>a.l=='*'||a.l==nu(lieu());
+  const ici=a=>(a.l=='*'||a.l==nu(lieu()))&&(!a.qd||a.qd==(d.soir()?'soir':'jour'));
   H.gens=()=>acteurs.filter(a=>ici(a)&&!a.suit&&a.x!==undefined);
   H.dessine=dt=>{for(const k in TR)TR[k].p.begin();const t=W.U.time.value;
     for(const a of acteurs){if(!ici(a))continue;if(a.suit){if(H.lin&&H.lin.x!==undefined)continue;a.x=li.x;a.y=li.y;a.a=li.yaw;a.v_=li.v;a.ph+=dt*li.v*5.2;a.mv=Math.min(1,li.v/.8);if(li.at>0)continue}

@@ -15,7 +15,7 @@ const AMB={maison_ext:{b:[['foret',.5]],i:[OIS,FERME]},maison_int:{b:[['foret',.
 const JOURV={fantomes:1,f_rue:1,f_quais:1,f_gare:1};
 // la nuit, les oiseaux et les marteaux se taisent : grillons, hiboux, loups au loin. Les corbeaux du palais ne crient que la nuit.
 const DED=/^(i_\w+|maison_int|temple|auberge|echoppe|foyer|terrier|palais|abandon|k_(galerie|trone|armes|caserne|chambre|cachots))$/;
-const INTS={i_auberge:'auberge',i_echoppe:'echoppe',i_poissonnerie:'b_canal',i_pecheur:'foyer',i_the:'foyer',i_herboriste:'foyer',i_grenouille:'terrier',i_loutre:'terrier',i_tanuki:'auberge',i_ecureuil:'terrier',i_lapin:'terrier',i_hibou:'terrier'};
+const INTS={i_auberge:'auberge',i_echoppe:'echoppe',i_poissonnerie:'b_canal',i_pecheur:'foyer',i_the:'foyer',i_herboriste:'foyer',i_grenouille:'terrier',i_loutre:'terrier',i_tanuki:'auberge',i_ecureuil:'terrier',i_lapin:'terrier',i_hibou:'terrier',i_kogen:'foyer'};
 function heure(b,nuit){const A=AMB[b]||AMB[INTS[b]]||{b:[]},I=A.i||[];if(/^k_/.test(b)&&!nuit)return{b:A.b,i:I.filter(q=>q!==COR&&q[0][0]!='corbeaux')};if(!nuit||JOURV[b]||DED.test(b)||/^k_/.test(b))return A;const R=[OIS,FERME,METIER,GENS];return{b:[['nuit',.62],...A.b.filter(q=>q[0]!='foret').map(q=>q[0]=='village'?['village',q[1]*.40]:q)],i:[...I.filter(q=>!R.includes(q)&&q!==BETES&&q!==NUITB),NUITB]}}
 export const SON={
   init(){if(ac)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();maitre=ac.createGain();maitre.gain.value=0;maitre.connect(ac.destination);maitre.gain.setTargetAtTime(GE,ac.currentTime+.2,.8);

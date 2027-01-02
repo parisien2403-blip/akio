@@ -185,14 +185,16 @@ for(const[n,e]of Object.entries({riviere:{v:.62,e:.75},peche:{f:[1,-.04],v:.58,e
  ecureuil:{o:[-.9,3.07],z:1.2,lampes:[[-1.2,.5,2.1,1.5],[.9,-.8,1.5,1.5]],gens:[{k:'ecureuil',x:.9,y:-.45,a:-1.1},{k:'ecureuil',x:-1.35,y:-1.5,a:.7,s:.8}]},
  lapin:{o:[1.3,3.89],z:1.12,lampes:[[-1.3,.9,1.5,1.6],[1.2,.5,1.5,1.6],[-.1,-.5,1.5,1.4]],gens:[{k:'lapin',x:1.15,y:-1.75,a:-.5},{k:'souris',x:-1.55,y:.3,a:1.0},{k:'herisson',x:2.55,y:.55,a:-1.2}]},
  hibou:{o:[0,3.0],z:1.15,lampes:[[-1.6,.7,2.0,1.5],[1.6,.7,2.0,1.5],[0,.1,2.5,1.8]],gens:[{k:'hibou',x:-.1,y:-.02,a:0},{k:'cerf',x:1.35,y:-1.5,a:-2.4}]},
+ kogen:{o:[1.25,3.37],z:1.18,feu:[.05,-.35,.24,.11],vapeurs:[[.05,-.35,.95,.22]],lampes:[[-1.35,.95,1.95,1.6],[1.55,.75,2.2,1.5],[.05,-.35,.6,1.6]],ermite:{x:-.95,y:.62,a:.25,soir:1}},
  auberge:{o:[0,3.6],z:1.0,ret:{p:[-7.7,6.6],a:[-7.7,5.7]},feu:[3.3,1.5,.6,.07],vapeurs:[[3.3,1.75,1.1,.28],[4.3,1.75,1.1,.28]],lampes:[[-3.7,-.4,2,1.6],[-1.9,-1,2.2,1.6],[0,.2,2.3,1.6],[3.8,-.4,2,1.6]],gens:[{k:'marchande',x:3.9,y:1.17,a:0},{k:'bucheron',x:-3.3,y:-.12,a:0,as:.24},{k:'ancien',x:-2.5,y:-1.68,a:PI,as:.24},{k:'porteur',x:.0,y:-.57,a:0,as:.24,f:'porteur_assis',pose:['hotte',-.62,-.28,.2]},{k:'moissonneur',x:.7,y:-2.13,a:PI,as:.24},{k:'fermiere',x:3.6,y:-.97,a:0,as:.24},{k:'servante',m:'va',v:.9,l:[[2.1,-.2],[-.9,.3],[-1.35,-1.4],[1.85,-1.5]]}]},
  echoppe:{o:[-2.35,3.3],z:1.2,ret:{p:[7.85,6.6],a:[7.85,5.7]},feu:[2.15,-.4,.3,.12],lampes:[[-2.2,.3,2,1.5],[.3,-.2,2,1.5]],gens:[{k:'potier',x:-.6,y:.35,a:0},{k:'fermiere',x:1.4,y:-.95,a:PI-.3},{k:'gamin',x:-1.9,y:-1.5,a:.7}]}};
 for(const n in D){const d=D[n],[x,y]=d.o;LIEUX['i_'+n]={...IN,vapeurs:[],...d,zoom:d.z,om:8,poussiere:[-3.4,3.4,-2.6,2.4,.3,2.4],portes:[{r:[x-.55,x+.55,y-.35,9],d:[0,1],vers:'<'}]};delete LIEUX['i_'+n].o}
 const V=(p,n)=>{const[x,y]=D[n].o;Object.assign(p,{vers:'i_'+n,p:[x,y-.42],a:[x,y-1.55],yaw:0});if(D[n].ret)p.ret={...D[n].ret,yaw:0}},F=(l,v)=>LIEUX[l].portes.filter(p=>p.vers==v);
 [['b_canal','foyer',['poissonnerie','pecheur']],['b_temple','foyer',['the','herboriste']],['a_etang','terrier',['grenouille','loutre','tanuki']],['bourg','auberge',['auberge']],['bourg','echoppe',['echoppe']]].forEach(([l,v,N])=>F(l,v).forEach((p,i)=>N[i]&&V(p,N[i])));
+LIEUX.sanctuaire.portes.push(M_(.33,.95,'i_kogen',.85));V(LIEUX.sanctuaire.portes.at(-1),'kogen');
 {const P=F('animaux','terrier');V(P[0],'lapin');V(P[2],'ecureuil');V(P[3],'hibou')}}
 
 // heures calculées
-for(const v of 'arbre2_nuit arbre_nuit k_cour_jour'.split(' ')){const i=v.lastIndexOf('_');if(LIEUX[v.slice(0,i)])LIEUX[v.slice(0,i)]['v_'+v.slice(i+1)]=1}
+for(const v of 'arbre2_nuit arbre_nuit i_kogen_nuit k_cour_jour'.split(' ')){const i=v.lastIndexOf('_');if(LIEUX[v.slice(0,i)])LIEUX[v.slice(0,i)]['v_'+v.slice(i+1)]=1}
 
 {const M=new Set([]);for(const n in LIEUX){if(M.has(n))continue;const P=[];for(let p of LIEUX[n].portes){let k=0;const v0=p.vers;while(p&&M.has(p.vers)&&k++<9){const q=LIEUX[p.vers].portes.find(q=>q.vers!='<'&&q.vers!=n&&q.d[0]==p.d[0]&&q.d[1]==p.d[1]);p=q&&q.vers!=n?{...p,vers:q.vers,p:q.p,a:q.a,yaw:q.yaw}:null}if(p&&!M.has(p.vers))P.push(p)}LIEUX[n].portes=P}for(const n of M)delete LIEUX[n]}

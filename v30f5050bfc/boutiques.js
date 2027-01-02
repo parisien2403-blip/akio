@@ -110,7 +110,7 @@ export const VENDEURS={
 const photo=k=>OBJETS[k]||k=='chapeau'?`<img src="o/${k}.webp" width="512" height="512" loading="lazy" alt="">`:'',decoupe=k=>OBJETS[k]||k=='chapeau'?`<img src="s/${k}.webp" width="256" height="256" loading="lazy" alt="">`:'';
 // ce qu'un marchand reprend : ce qu'il vend lui-même, et le poisson frais chez ceux qui cuisinent ; un peu moins cher qu'à l'étal
 const PECHE={poisson:3,carpe:4,anguille:3,crevettes:2},vente=k=>OBJETS[k].s?0:PECHE[k]||Math.floor(OBJETS[k].p/2),reprend=(v,k)=>vente(k)>0&&(v.v.includes(k)||PECHE[k]&&(v.v.some(q=>PECHE[q])||/auberge|nouilles|gril/.test(v.nom)));
-export function makeBoutiques({me,lieu,occupe,dire,sauver,visage=()=>''}){
+export function makeBoutiques({ferme=()=>false,me,lieu,occupe,dire,sauver,visage=()=>''}){
   const B={pieces:15,sac:{},vus:{},ouverte:null,pres:null,main:'',objets:OBJETS,repas:null,guide:null},bo=$('bo'),sg=$('sg'),dit=t=>{$('bt').textContent=t};let ong='m',choix='',qui='';
   const nbp=n=>`${n} pièce${n>1?'s':''}`,niveau=()=>B.pieces<8?0:B.pieces<40?1:2;
   const bourse=()=>{$('pi').textContent=B.pieces;const v='s/bourse'+niveau()+'.webp';for(const i of document.querySelectorAll('.bim'))if(!i.src.endsWith(v))i.src=v;const n=Object.values(B.sac).reduce((a,b)=>a+b,0);$('sn').textContent=n;$('sn').hidden=!n;$('sac').setAttribute('aria-label',`Ouvrir le sac, ${n} objet${n>1?'s':''}`);$('pb').setAttribute('aria-label',`Bourse : ${nbp(B.pieces)}`)};
@@ -144,7 +144,7 @@ export function makeBoutiques({me,lieu,occupe,dire,sauver,visage=()=>''}){
   // ---------- on te donne quelque chose : on le regarde de près
   let suite=null;B.recoit=(k,de,f)=>{const o=OBJETS[k];if(!o)return;B.prend(k);if(PORTE.has(k))B.main='';B.ouverte='don';$('cd').innerHTML=`<section role="dialog" aria-modal="true" aria-label="${o.n}"><small>${de}</small><span class="im">${photo(k)}</span><h3>${o.n}</h3><p>${o.e}${o.s?'':'.'}</p><button type="button" class="pf">Merci</button></section>`;$('cd').classList.add('on');SON.joue('don1',.4);suite=f||null;sauver()};
   $('cd').addEventListener('click',e=>{if(e.target===$('cd')||e.target.closest('button')){B.ouverte=null;$('cd').classList.remove('on');const f=suite;suite=null;f&&f()}});
-  B.maj=()=>{let p=null,d0=9;if(!occupe()&&!B.ouverte)for(const v of VENDEURS[lieu()]||VENDEURS[lieu().replace(/^i_/,'')]||[]){const d=Math.hypot(me.x-v.x,me.y-v.y);if(d<v.r&&d<d0&&(me.n||0)==0){p=v;d0=d}}if(p!==B.pres){B.pres=p;$('ma').classList.toggle('on',!!p)}};
+  B.maj=()=>{let p=null,d0=9;if(!occupe()&&!B.ouverte)for(const v of VENDEURS[lieu()]||VENDEURS[lieu().replace(/^i_/,'')]||[]){const d=Math.hypot(me.x-v.x,me.y-v.y);if(d<v.r&&d<d0&&(me.n||0)==0&&!ferme(v)){p=v;d0=d}}if(p!==B.pres){B.pres=p;$('ma').classList.toggle('on',!!p)}};
   B.retire=k=>{if(!B.sac[k])return;B.sac[k]--;if(!B.sac[k]&&B.main==k)B.main='';bourse()};
   B.prend=k=>{B.sac[k]=Math.min(9,(B.sac[k]||0)+1);if(PORTE.has(k))B.main=k;bourse()};
   B.gagne=(n,muet)=>{B.pieces+=n;muet||SON.joue('piece1',.4);bourse()};
