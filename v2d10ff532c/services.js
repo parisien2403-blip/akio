@@ -15,15 +15,15 @@ export const SERVICES={
  chataignes:{don:'feuilledor',bis:'galette',titre:'Trois poignées de châtaignes',prix:6,de:{l:'a_etang',x:9.4,y:-2.2,nom:'Le tanuki de l’étang'},t:['L’hiver sera long, je le sens dans ma fourrure.','Il reste des châtaignes dans la grande forêt, avant la rivière. Trois poignées, et je dors tranquille.'],obj:'chataignes',cherche:{l:'foret',p:[[-7.71,-2.52],[-2.97,-2.06],[7.6,-3.2]]},ou:'Trois poignées de châtaignes, dans la grande forêt avant la rivière.',rappel:'La grande forêt, avant la rivière. Regarde au bord du chemin.',merci:['Trois belles poignées. Tu manges avec nous, cet hiver, si tu passes.']},
  lanterne:{don:'plumefaucon',bis:'truite',titre:'Une lanterne pour le guetteur',prix:7,de:{l:'animaux',x:-9.4,y:-1.0,nom:'Le coq'},t:['Le faucon veille seul dans la forêt morte, pour que rien n’en sorte la nuit.','Sa lanterne s’est éteinte. Porte-lui celle-ci, si tu as le cœur solide.'],obj:'lanterne',a:{l:'mort1',x:-7.4,y:-2.4,nom:'Le guetteur',t:['Une flamme… Je ne distinguais plus les troncs des ombres.','Tu as marché jusqu’ici pour ça. Prends ces pièces, et ne traîne pas.']},ou:'Une lanterne pour le faucon, dans la forêt morte après le marché des animaux.',rappel:'La forêt morte, juste après le marché. Il se tient près d’une bannière.'}};
 export function makeServices({cu,ici,me,scene,lieu,haut,gagne,dit,sauver,recoit,a}){
-  const S={e:{},f:[],main:''},R0=1.6,mk=[],obj={};
+  const S={e:{},f:[],main:'',tu:{}},R0=1.6,mk=[],obj={};
   const libre=k=>!S.e[k]&&!S.f.slice(-4).includes(k),complet=k=>{const s=SERVICES[k],e=S.e[k];return s.cherche?e.p.length>=s.cherche.p.length:true};
   const d=(x,y)=>Math.hypot(me.x-x,me.y-y),mainMaj=()=>{S.main='';for(const k in S.e)if(SERVICES[k].a||S.e[k].p.length)S.main=SERVICES[k].obj};
   const paye=k=>{delete S.e[k];S.f.push(k);S.f=S.f.slice(-12);mainMaj();gagne(SERVICES[k].prix);const s=SERVICES[k],q=a(s.don)?s.bis:s.don;recoit(q,`${(s.a&&!s.a.lieu?s.a:s.de).nom} te donne aussi`,()=>dit(`+ ${s.prix} pièces`));sauver()};
   // qui est tout près, et qu'a-t-il à dire
   S.pres=()=>{const l=lieu();let b=null,m=R0;const vu=(x,y,f)=>{const q=d(x,y);if(q<m){m=q;b=f()}};
     for(const k in SERVICES){const s=SERVICES[k],e=S.e[k];
-      if(s.de.l==l){if(!e&&libre(k))vu(s.de.x,s.de.y,()=>({...s.de,t:s.t,choix:{oui:`J’y vais · ${s.prix} pièces et un cadeau`,non:'Plus tard',f:()=>{S.e[k]={p:[]};mainMaj();dit('C’est noté dans ton sac.');sauver()}}}));
-        else if(e)vu(s.de.x,s.de.y,()=>s.cherche&&complet(k)?{...s.de,t:s.merci,fin:()=>paye(k)}:{...s.de,t:[s.rappel]})}
+      if(s.de.l==l){if(S.tu[k]>Date.now()&&!(e&&s.cherche&&complet(k)));else if(!e&&libre(k))vu(s.de.x,s.de.y,()=>({...s.de,t:s.t,choix:{oui:`J’y vais · ${s.prix} pièces et un cadeau`,non:'Plus tard',g:()=>{S.tu[k]=Date.now()+9e4},f:()=>{S.e[k]={p:[]};S.tu[k]=Date.now()+9e4;mainMaj();dit('C’est noté dans ton sac.');sauver()}}}));
+        else if(e)vu(s.de.x,s.de.y,()=>s.cherche&&complet(k)?{...s.de,t:s.merci,fin:()=>paye(k)}:{...s.de,t:[s.rappel],fin:()=>{S.tu[k]=Date.now()+9e4}})}
       if(e&&s.a&&s.a.l==l)vu(s.a.x,s.a.y,()=>({...s.a,lib:s.a.lieu?'Déposer':'',fin:()=>paye(k)}));
       if(e&&s.cherche&&s.cherche.l==l)s.cherche.p.forEach((p,i)=>{if(!e.p.includes(i)&&d(p[0],p[1])<1.1)vu(p[0],p[1],()=>({x:p[0],y:p[1],lib:'Ramasser',geste:()=>{e.p.push(i);mainMaj();const n=s.cherche.p.length-e.p.length;dit(n?`Encore ${n}.`:`${s.de.nom} attend.`);sauver()}}))})}
     return b};

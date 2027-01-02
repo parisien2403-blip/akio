@@ -46,11 +46,12 @@ export function makeHistoire(d){
   async function commence(frais){const s=P_(),e=E();H.t=0;H.pris=0;vuL='';cle='';if(ep){ep.fin&&ep.fin();ep=null}H.sombre=0;
     const met=async()=>{if(frais){const h=s.h??e.h;if((s.h!==undefined||s.titre||s.noir)&&temps.phase!=h){temps.va(h,h==3?400:300);heure()}if(s.place){await d.charger(s.place[0]);d.placer(...d.jn(s.place))}}etat();formes();await prepare(s)};
     if(frais&&s.titre)await carte('Chapitre '+s.titre[0],s.titre[1],'',met);else if(frais&&s.noir)await carte('',s.noir,'',met);else await met();
-    neuf=false;if(s.peche)base=d.poissons();if(s.regle)aide(typo(s.regle));sauver()}
+    neuf=false;for(const q of[s,S[H.i+1]])if(q&&q.avant=='tronc')d.precharge('tronc.mp4');if(s.peche)base=d.poissons();if(s.regle)aide(typo(s.regle));sauver()}
   async function suivant(){H.sub=[];if(H.i>=S.length-1)return termine();H.i++;neuf=true;await commence(true)}
   async function finit(){const s=P_();occupe=true;if(ep){ep.fin&&ep.fin();ep=null}H.sombre=0;if(s.avant)await FX[s.avant](s);occupe=false;await dire(s.dit);occupe=true;if(s.gain){d.gagne(s.gain)}if(s.fx&&FX[s.fx])await FX[s.fx](s);occupe=false;await dire(s.puis);occupe=false;await suivant()}
   async function termine(){for(const[i,x]of GENERIQUE.entries())await carte(i?'':'Fin',x,'',i==0?async()=>{H.fini=true}:null,i?3000:5200);H.i=-1;H.fini=true;etat();d.regens();prepare({});sauver();aide('Shenrai t’appartient. Promène-toi où tu veux, sous la forme que tu veux.')}
   const FX={
+    async tronc(){await d.film('tronc.mp4')},
     async corbeaux(){d.ames(null);SON.joue('corbeau2',.5);const r=H.lin||li;for(let k=0;k<5;k++)setTimeout(()=>d.plumes(r.x-.9+.5*k,1.9+.3*(k%2),-(r.y+.3*(k%3))),k*170);setTimeout(()=>SON.joue('corbeau4',.34),900);await pause(1500)},
     async gong(){SON.joue('gong1',.30);await pause(900)},async bruit(){SON.joue('grincement2',.34);setTimeout(()=>SON.joue('corbeau1',.14),700);await pause(1400)},
     async cri(){SON.joue('loup2',.34);setTimeout(()=>SON.joue('corbeau3',.4),800);await pause(1700)},

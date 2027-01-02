@@ -40,11 +40,11 @@ L:Celle qui me parle la nuit, au bord de l'eau.`},
 {id:'1d',noir:'La nuit tombe',h:3,place:['maison_int',[.25,.35],0],lin:0,l:'maison_int',dit:`
 A:Lin ?
 A:Sa couverture est froide. Elle est sortie… sous sa forme de louve, en pleine nuit.`},
-{id:'1e',but:'Retrouve Lin',non:'Les pas de Lin vont vers la rivière.',linA:['peche',1.35,1.05,2.6],l:'peche',p:[1.35,1.05],r:2.5,cache:1,ames:[['peche',.8,2.05]],calme:/peche/,dit:`
+{id:'1e',but:'Retrouve Lin',non:'Les pas de Lin vont vers la rivière.',linA:['peche',1.35,1.05,2.6],l:'peche',p:[1.35,1.05],r:2.5,cache:1,ames:[['peche',.8,2.05]],calme:/peche/,avant:'tronc',dit:`
 L:Oui, madame. Il est gentil. Mais il ronfle.
 A:Lin ! À qui tu parles ?
 L:À elle. Tu ne la vois pas ?
-A:Il n'y a que l'eau.
+A:J'ai vu des lumières. Pas de dame.
 L:Elle a des yeux comme les nôtres. Elle attend avec plein d'autres gens, dans une ville où il ne fait jamais jour.
 A:Elle t'a dit son nom ?
 L:Non. Quand je le demande, elle pleure.`,fx:'corbeaux',puis:`
