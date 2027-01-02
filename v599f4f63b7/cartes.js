@@ -92,7 +92,7 @@ export const LIEUX={
   gens:[{k:'potier',x:-.3,y:.52,a:0},{k:'fermiere',x:.75,y:1.25,a:2.7},{k:'gamin',x:-1.55,y:-1.75,a:2.4}]},
  foret:{soleil:[-.20,-.40,.78],coul:'#ffe0b4',i:2.5,ciel:'#b4c8c0',sol:'#4a4a36',hi:1.10,li:0,ex:.92,ombre:.75,vent:.7,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.32,.38,.32,22,20,.92],feuilles:.6,petales:[-12,12,-8,6,0,6],poussiere:[-11,11,-7,5,.3,5],vapeurs:[],
   portes:[G_(-10.95,'b_temple',[10.2,-3.3],[9.1,-3.4]),{r:[10.95,30,-9,0],d:[1,0],vers:'riviere',p:[-10.9,-4.2],a:[-9.8,-4.0],yaw:PI/2},{r:[-1.4,2.2,6.6,30],d:[0,1],vers:'magie1',p:[-1.2,-5.4],a:[-2.0,-4.6],yaw:PI}],gardiens:[['or',-4.6,-1.6,1.1,1.1],['violet',7.8,-4.6,.8,.9]],flammes:[[-1.0,-3.4],[.2,-1.6],[.6,1.0],[.3,3.6],[.35,6.0]],
-  gens:[{k:'renard',x:5.9,y:-2.35,a:.5},{k:'moineau',x:3.3,y:-1.75,a:-.4,s:.9},{k:'bucheron',m:'va',v:.9,l:[[-6.6,-3.5],[-3.2,-3.9],[.4,-2.8],[3.6,-3.0]]}]},
+  gens:[{k:'bucheron',m:'va',v:.9,l:[[-6.6,-3.5],[-3.2,-3.9],[.4,-2.8],[3.6,-3.0]]}]},
  sanctuaire:{soleil:[-.26,-.42,.78],coul:'#ffe0b4',i:2.4,ciel:'#b4c8c0',sol:'#4a4a36',hi:1.10,li:0,ex:.92,ombre:.75,vent:.6,marche:1.7,course:4.6,zoom:1.15,om:10,brume:[.32,.38,.32,26,17,.92],feuilles:.5,petales:[-9,9,-8,5,0,6],poussiere:[-9,9,-7,4,.3,5],feu:[-5.6,-2.6,.2,.12],vapeurs:[[-5.6,-2.6,.55,.6]],
   portes:[{r:[-30,30,-30,-6.15],d:[0,-1],vers:'magie2',p:[.1,4.2],a:[.1,3.1],yaw:0}],ermite:{x:-3.0,y:-2.3,a:.55}},
  animaux:{soleil:[-.40,-.40,.66],coul:'#ffd2a0',i:2.6,ciel:'#aebccb',sol:'#54493a',hi:1.05,li:0,ex:.95,ombre:.8,vent:.6,marche:1.7,course:4.8,zoom:1.2,om:13,brume:[.36,.36,.29,23,19,.90],feuilles:.6,petales:[-12,12,-8,5,0,6],poussiere:[-11,11,-7,4,.3,5],feu:[2.9,-1.4,.3,.14],vapeurs:[[2.9,-1.4,.5,.9],[8.92,1.6,3.2,.8]],
